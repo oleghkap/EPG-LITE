@@ -27,6 +27,10 @@ EPG-LITE trim.
        d) ручные алиасы (MANUAL_ALIASES) для каналов, у которых на
           iptvx.one совсем другое базовое название (не вариация
           качества/страны), например Discovery Channel -> Discovery.
+          Ключи и значения можно писать как угодно (с большой буквы,
+          с суффиксом качества) — при старте они автоматически
+          приводятся к тому же нормализованному виду, что и обычные
+          названия каналов (см. MANUAL_ALIASES_NORMALIZED).
      Шаги (b) и (c) выполняются ОБА всегда и объединяются: в вашем
      плейлисте один и тот же физический канал часто прописан несколько
      раз под одним tvg-id, но с разными названиями (с суффиксом
@@ -264,11 +268,14 @@ def base_names_compatible(source_name, reference_name):
 # Ручные алиасы для каналов, у которых iptvx.one использует совершенно
 # другое базовое название (не просто другой маркер качества/страны) —
 # автоматическое сопоставление по имени тут в принципе не может сработать.
-# Ключ — нормализованное базовое название ровно как оно получается из
-# channels_trim.txt через normalize_base_name(); значение — набор
-# дополнительных нормализованных базовых названий, под которыми тот же
-# канал известен в iptvx.one. Пополняется вручную по мере обнаружения
-# несовпадений в epg_trim_coverage.txt.
+# Можно писать ключи и значения в любом удобном виде (с большой буквы,
+# с суффиксом качества HD/orig и т.п., с пробелами и скобками) — они
+# НЕ обязаны быть уже нормализованы. При старте скрипта оба приводятся
+# к тому же нормализованному базовому виду, что и обычные названия
+# каналов (см. _normalized_manual_aliases/MANUAL_ALIASES_NORMALIZED
+# ниже), поэтому писать их нужно просто так же, как они выглядят у вас
+# в channels_trim.txt / на сайте iptvx.one. Пополняется вручную по мере
+# обнаружения несовпадений в epg_trim_coverage.txt.
 MANUAL_ALIASES = {
     "discovery channel": {"discovery"},
     "national geographic wild": {"nat geo wild", "natgeo wild"},
@@ -284,6 +291,25 @@ MANUAL_ALIASES = {
     "PG Paradise": {"Paradise"},
     "PG Paradox": {"Paradox"},
 }
+
+
+def _normalized_manual_aliases(raw_aliases):
+    """Приводит ключи и значения MANUAL_ALIASES к тому же нормализованному
+    базовому виду, что normalize_base_name() даёт для обычных названий
+    каналов — чтобы в MANUAL_ALIASES можно было писать названия как
+    угодно (с большой буквы, с суффиксом качества), не думая о регистре
+    и нормализации вручную."""
+    normalized = {}
+
+    for key, values in raw_aliases.items():
+        normalized_key = normalize_base_name(key)
+        normalized_values = {normalize_base_name(value) for value in values}
+        normalized.setdefault(normalized_key, set()).update(normalized_values)
+
+    return normalized
+
+
+MANUAL_ALIASES_NORMALIZED = _normalized_manual_aliases(MANUAL_ALIASES)
 
 
 def local_name(tag):
@@ -518,12 +544,12 @@ def build_reference_index(channels):
             by_base_name.setdefault(base, []).append(title)
 
             # Ручные алиасы: тот же канал регистрируем ещё и под
-            # дополнительными базовыми названиями из MANUAL_ALIASES,
-            # чтобы его нашли по имени, под которым он известен в
-            # iptvx.one (которое в принципе не сводится к обычной
-            # нормализации — другое базовое слово, а не просто другой
-            # маркер качества/страны).
-            for alias_base in MANUAL_ALIASES.get(base, ()):
+            # дополнительными базовыми названиями из
+            # MANUAL_ALIASES_NORMALIZED, чтобы его нашли по имени, под
+            # которым он известен в iptvx.one (которое в принципе не
+            # сводится к обычной нормализации — другое базовое слово,
+            # а не просто другой маркер качества/страны).
+            for alias_base in MANUAL_ALIASES_NORMALIZED.get(base, ()):
                 by_base_name.setdefault(alias_base, []).append(title)
 
         tvg_id = (channel.get("tvg_id") or "").strip()
@@ -551,7 +577,7 @@ def match_reference_titles(channel_id, display_names, by_name, by_base_name, by_
       2. Точное совпадение нормализованного названия.
       3. Совпадение по базовому названию (без HD/FHD/UHD/4K/orig,
          качество не учитывается) при совместимой стране — включая
-         ручные алиасы из MANUAL_ALIASES (регистрируются в
+         ручные алиасы из MANUAL_ALIASES_NORMALIZED (регистрируются в
          build_reference_index, поэтому работают через тот же
          by_base_name без отдельной логики здесь).
 
