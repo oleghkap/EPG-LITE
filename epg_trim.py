@@ -272,17 +272,17 @@ def base_names_compatible(source_name, reference_name):
 MANUAL_ALIASES = {
     "discovery channel": {"discovery"},
     "national geographic wild": {"nat geo wild", "natgeo wild"},
-    "ТНТ International HD": {"ТНТ International (СНГ)"},
+    "ТНТ International": {"ТНТ International (СНГ)"},
     "RTVi HD": {"RTVi Европа"},
     "Euronews Россия": {"Euronews"},
-    "РТР Планета": {"РТР Планета Европа"},
-    "Liberty Дрим Воркс 4K": {"Liberty Dreamworks"},
-    "Liberty Марвел FHD": {"Liberty Marvel"},
-    "Liberty Нетфликс 4K": {"Liberty Netflix"},
-    "Liberty Турк Фильм 4K": {"Liberty ТуркФильм"},
-    "PG Insomnia HD": {"Insomnia HD"},
-    "PG Paradise HD": {"Paradise HD"},
-    "PG Paradox HD": {"Paradox HD"},
+    "РТР Планета": {"РТР-Планета Европа"},
+    "Liberty Дрим Воркс": {"Liberty Dreamworks"},
+    "Liberty Марвел": {"Liberty Marvel"},
+    "Liberty Нетфликс": {"Liberty Netflix"},
+    "Liberty Турк Фильм": {"Liberty ТуркФильм"},
+    "PG Insomnia": {"Insomnia"},
+    "PG Paradise": {"Paradise"},
+    "PG Paradox": {"Paradox"},
 }
 
 
