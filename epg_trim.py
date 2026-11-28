@@ -155,7 +155,7 @@ CHANNEL_TAG_DESCRIPTIONS = {
 # ============================================================
 
 QUALITY_RE = re.compile(
-    r"\b(ultra\s+hd|full\s+hd|fhd|uhd|4k|hevc|h\.?265|h\.?264|hd|sd|orig)\b",
+    r"\b(ultra\s+hd|full\s+hd|fhd|hdr|uhd|4k|hevc|h\.?265|h\.?264|hd|sd|orig)\b",
     re.IGNORECASE,
 )
 COUNTRY_CODES = (
@@ -272,6 +272,17 @@ def base_names_compatible(source_name, reference_name):
 MANUAL_ALIASES = {
     "discovery channel": {"discovery"},
     "national geographic wild": {"nat geo wild", "natgeo wild"},
+    "ТНТ International HD": {"ТНТ International (СНГ)"},
+    "RTVi HD": {"RTVi Европа"},
+    "Euronews Россия": {"Euronews"},
+    "РТР Планета": {"РТР Планета Европа"},
+    "Liberty Дрим Воркс 4K": {"Liberty Dreamworks"},
+    "Liberty Марвел FHD": {"Liberty Marvel"},
+    "Liberty Нетфликс 4K": {"Liberty Netflix"},
+    "Liberty Турк Фильм 4K": {"Liberty ТуркФильм"},
+    "PG Insomnia HD": {"Insomnia HD"},
+    "PG Paradise HD": {"Paradise HD"},
+    "PG Paradox HD": {"Paradox HD"},
 }
 
 
