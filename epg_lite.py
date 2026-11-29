@@ -5,17 +5,17 @@ EPG-LITE lite.
 
 Что делает:
   1. Сам скачивает ваш M3U-плейлист (PLAYLIST_URL) и строит из него
-     СОБСТВЕННЫЙ список каналов — channels_lite.txt, формат:
+     СОБСТВЕННЫЙ список каналов — channels.txt, формат:
          № | CHANNEL | TVG-ID | GRP
      При первом запуске файл создаётся. При каждом следующем запуске
      плейлист скачивается заново и сравнивается с уже сохранённым
-     channels_lite.txt: если ничего не изменилось — файл не
+     channels.txt: если ничего не изменилось — файл не
      перезаписывается; если состав/tvg-id/группы изменились —
      перезаписывается целиком.
   2. Скачивает ТОЛЬКО epg.one (единственный источник EPG).
   3. Оставляет только те каналы источника, которые реально есть в
-     channels_lite.txt. Порядок сопоставления:
-       a) tvg-id из channels_lite.txt == id канала в epg.one (вы сами
+     channels.txt. Порядок сопоставления:
+       a) tvg-id из channels.txt == id канала в epg.one (вы сами
           прописываете в плейлисте tvg-id именно от epg.one — самый
           надёжный способ, используется первым, без эвристик);
        b) точное совпадение названия;
@@ -62,7 +62,7 @@ PLAYLIST_URL_ENV = "PLAYLIST_URL"
 MAX_PLAYLIST_SIZE = 50 * 1024 * 1024
 RAW_PLAYLIST_FILE = "raw_playlist_lite.m3u"
 
-REFERENCE_FILE = "channels_lite.txt"
+REFERENCE_FILE = "channels.txt"
 
 OUTPUT_FILE = "epg_lite.xml.gz"
 RAW_FILE = "raw_epg_lite.xml.gz"
@@ -141,7 +141,7 @@ CHANNEL_TAG_DESCRIPTIONS = {
 
 # ============================================================
 # ПОДБОР ИМЁН КАНАЛОВ
-# tvg-id из channels_lite.txt
+# tvg-id из channels.txt
 # используется как приоритетный способ сопоставления — см. ниже)
 # ============================================================
 
@@ -257,7 +257,7 @@ def local_name(tag):
 
 
 # ============================================================
-# СОБСТВЕННЫЙ СПИСОК КАНАЛОВ: channels_lite.txt
+# СОБСТВЕННЫЙ СПИСОК КАНАЛОВ: channels.txt
 # (№ | CHANNEL | TVG-ID | GRP) — строится и обновляется этим же
 # скриптом из вашего M3U-плейлиста.
 # ============================================================
@@ -365,7 +365,7 @@ def parse_m3u_playlist(path):
 
 
 def render_reference_channels(channels):
-    """Текстовая таблица channels_lite.txt: № | CHANNEL | TVG-ID | GRP."""
+    """Текстовая таблица channels.txt: № | CHANNEL | TVG-ID | GRP."""
     lines = [
         "№    | CHANNEL                                 | TVG-ID                           | GRP            ",
         "-----+-----------------------------------------+----------------------------------+----------------",
@@ -380,7 +380,7 @@ def render_reference_channels(channels):
 
 def sync_reference_channels():
     """
-    Создаёт channels_lite.txt при первом запуске. При следующих запусках
+    Создаёт channels.txt при первом запуске. При следующих запусках
     скачивает плейлист заново и перезаписывает файл только если состав
     каналов/tvg-id/групп реально изменился — иначе оставляет файл как есть
     (не плодим лишние изменения в git).
@@ -428,7 +428,7 @@ def sync_reference_channels():
 
 
 def load_reference_channels(path):
-    """Читает channels_lite.txt обратно: [{title, tvg_id, group}, ...]."""
+    """Читает channels.txt обратно: [{title, tvg_id, group}, ...]."""
     file_path = Path(path)
 
     if not file_path.is_file():
@@ -492,12 +492,12 @@ def build_reference_index(channels):
 
 def match_reference_titles(channel_id, display_names, by_name, by_base_name, by_tvg_id):
     """
-    Возвращает множество названий из channels_lite.txt, которым
+    Возвращает множество названий из channels.txt, которым
     соответствует канал источника (может быть больше одного —
     это нормально и безопасно для простого отбора "нужен / не нужен").
 
     Порядок проверки:
-      1. tvg-id из channels_lite.txt == id канала в epg.one (вы сами
+      1. tvg-id из channels.txt == id канала в epg.one (вы сами
          прописываете в плейлисте tvg-id именно от epg.one — самый
          надёжный способ, без эвристик).
       2. Точное совпадение нормализованного названия.
@@ -1327,7 +1327,7 @@ def main():
         )
 
     try:
-        build_lite_epg(RAW_FILE, OUTPUT_FILE, reference_channels)
+        build_epg(RAW_FILE, OUTPUT_FILE, reference_channels)
     finally:
         if os.path.exists(RAW_FILE):
             os.remove(RAW_FILE)
