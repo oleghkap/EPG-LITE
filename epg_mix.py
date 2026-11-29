@@ -24,8 +24,12 @@ EPG-LITE Mix.
          источника отдельное: tvg-id (у части каналов в плейлисте он
          случайно совпадает с id из iptvx.one) → точное имя → базовое
          имя БЕЗ учёта маркера качества (он у iptvx.one и в плейлисте
-         расставлен непоследовательно) + ручные алиасы MANUAL_ALIASES
-         для каналов, которые iptvx.one называет совсем иначе.
+         расставлен непоследовательно), с отрезанием известных
+         провайдерских приставок бренда (PROVIDER_PREFIXES — PG,
+         StrahTV, Tviksel, FRESH, Red TV), которых у iptvx.one в
+         названии нет, + ручные алиасы MANUAL_ALIASES для каналов,
+         которые iptvx.one называет совсем иначе (не просто без
+         приставки бренда).
   3. Оставляет только те каналы источников, которые реально есть в
      channels_lite.txt (детали сопоставления — см. match_reference_titles
      для epg.one и match_reference_titles_iptvx для iptvx.one выше).
@@ -172,6 +176,28 @@ COUNTRY_SUFFIX_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Провайдерские приставки-бренды, которые ваш плейлист добавляет к
+# названию канала, а iptvx.one — нет (например, в плейлисте канал
+# называется "PG Insomnia HD", а у iptvx.one он же — просто
+# "Insomnia HD"). Используется ТОЛЬКО для сопоставления с iptvx.one
+# (см. build_iptvx_base_name_index) — на epg.one это никак не влияет,
+# там названия с этими приставками не встречаются либо не мешают.
+PROVIDER_PREFIXES = (
+    "StrahTV",
+    "Tviksel",
+    "Red TV",
+    "FRESH",
+    "PG",
+)
+PROVIDER_PREFIX_RE = re.compile(
+    r"^(?:" + "|".join(re.escape(prefix) for prefix in PROVIDER_PREFIXES) + r")\s+",
+    re.IGNORECASE,
+)
+
+
+def strip_provider_prefix(value):
+    return PROVIDER_PREFIX_RE.sub("", value or "", count=1).strip()
+
 
 def normalize_name(value):
     value = (value or "").casefold().replace("ё", "е")
@@ -284,14 +310,15 @@ def base_names_compatible_iptvx(source_name, reference_name):
 
 
 # Ручные алиасы для каналов, у которых iptvx.one использует совершенно
-# другое базовое название (не просто другой маркер качества/страны) —
-# автоматическое сопоставление по имени тут в принципе не может сработать.
-# Используется ТОЛЬКО для iptvx.one (эталонный, "как в lite/trim" список
-# остаётся как есть для epg.one). Можно писать ключи и значения как
-# угодно (с большой буквы, с суффиксом качества) — при старте они
-# автоматически приводятся к нормализованному базовому виду (см.
-# MANUAL_ALIASES_NORMALIZED ниже). Пока пусто — пополняется вручную по
-# мере обнаружения несовпадений в epg_mix_coverage.txt.
+# другое базовое название (не просто другой маркер качества/страны/
+# провайдерской приставки — для приставок есть отдельный общий механизм,
+# см. PROVIDER_PREFIXES выше) — автоматическое сопоставление по имени тут
+# в принципе не может сработать. Используется ТОЛЬКО для iptvx.one
+# (эталонный список остаётся как есть для epg.one). Можно писать ключи и
+# значения как угодно (с большой буквы, с суффиксом качества) — при
+# старте они автоматически приводятся к нормализованному базовому виду
+# (см. MANUAL_ALIASES_NORMALIZED ниже). Пока пусто — пополняется вручную
+# по мере обнаружения несовпадений в epg_mix_coverage.txt.
 MANUAL_ALIASES = {
 }
 
@@ -557,9 +584,17 @@ def build_reference_index(channels):
 def build_iptvx_base_name_index(channels):
     """Базовый индекс по названию ТОЛЬКО для iptvx.one (дополнительный
     источник): тот же принцип, что в build_reference_index(), но
-    дополнительно регистрирует ручные алиасы из MANUAL_ALIASES_NORMALIZED
-    — для каналов, которые iptvx.one называет совсем иначе, чем ваш
-    плейлист."""
+    дополнительно регистрирует:
+      - вариант БЕЗ провайдерской приставки бренда (PROVIDER_PREFIXES —
+        PG, StrahTV, Tviksel, FRESH, Red TV), которой у iptvx.one в
+        названии нет (например, "PG Insomnia HD" -> ключ ещё и под
+        "insomnia");
+      - ручные алиасы из MANUAL_ALIASES_NORMALIZED — для каналов,
+        которые iptvx.one называет совсем иначе (не просто без
+        приставки бренда).
+    Основной ключ (с приставкой, если она есть) тоже остаётся
+    зарегистрированным — на случай, если для какого-то канала iptvx.one
+    вдруг сохраняет её."""
     by_base_name = {}
 
     for channel in channels:
@@ -569,6 +604,12 @@ def build_iptvx_base_name_index(channels):
         base = normalize_base_name(countryless)
         if base:
             by_base_name.setdefault(base, []).append(title)
+
+            without_provider = strip_provider_prefix(countryless)
+            if without_provider != countryless:
+                base_without_provider = normalize_base_name(without_provider)
+                if base_without_provider and base_without_provider != base:
+                    by_base_name.setdefault(base_without_provider, []).append(title)
 
             for alias_base in MANUAL_ALIASES_NORMALIZED.get(base, ()):
                 by_base_name.setdefault(alias_base, []).append(title)
@@ -634,7 +675,8 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
          именно с id iptvx.one — используется первым, без эвристик).
       2. Точное совпадение нормализованного названия.
       3. Совпадение по базовому названию БЕЗ учёта маркера качества
-         (используется by_base_name_iptvx — с ручными алиасами из
+         (используется by_base_name_iptvx — с учётом отрезанных
+         провайдерских приставок и ручных алиасов из
          MANUAL_ALIASES_NORMALIZED), только по совместимости стран.
 
     Шаги 2 и 3 выполняются ОБА всегда и объединяются — не
