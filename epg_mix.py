@@ -5,11 +5,11 @@ EPG-LITE Mix.
 
 Что делает:
   1. Сам скачивает ваш M3U-плейлист (PLAYLIST_URL) и строит из него
-     СОБСТВЕННЫЙ список каналов — channels_lite.txt, формат:
+     СОБСТВЕННЫЙ список каналов — channels.txt, формат:
          № | CHANNEL | TVG-ID | GRP
      При первом запуске файл создаётся. При каждом следующем запуске
      плейлист скачивается заново и сравнивается с уже сохранённым
-     channels_lite.txt: если ничего не изменилось — файл не
+     channels.txt: если ничего не изменилось — файл не
      перезаписывается; если состав/tvg-id/группы изменились —
      перезаписывается целиком.
   2. Скачивает ДВА источника EPG:
@@ -31,7 +31,7 @@ EPG-LITE Mix.
          которые iptvx.one называет совсем иначе (не просто без
          приставки бренда).
   3. Оставляет только те каналы источников, которые реально есть в
-     channels_lite.txt (детали сопоставления — см. match_reference_titles
+     channels.txt (детали сопоставления — см. match_reference_titles
      для epg.one и match_reference_titles_iptvx для iptvx.one выше).
   4. Для оставшихся каналов обрезает программы по датам
      (DAYS_BEFORE/DAYS_AFTER вокруг текущего дня по Москве — сейчас
@@ -76,7 +76,7 @@ PLAYLIST_URL_ENV = "PLAYLIST_URL"
 MAX_PLAYLIST_SIZE = 50 * 1024 * 1024
 RAW_PLAYLIST_FILE = "raw_playlist_lite.m3u"
 
-REFERENCE_FILE = "channels_lite.txt"
+REFERENCE_FILE = "channels.txt"
 
 OUTPUT_FILE = "epg_mix.xml.gz"
 RAW_FILE = "raw_epg_mix.xml.gz"
@@ -346,7 +346,7 @@ def local_name(tag):
 
 
 # ============================================================
-# СОБСТВЕННЫЙ СПИСОК КАНАЛОВ: channels_lite.txt
+# СОБСТВЕННЫЙ СПИСОК КАНАЛОВ: channels.txt
 # (№ | CHANNEL | TVG-ID | GRP) — строится и обновляется этим же
 # скриптом из вашего M3U-плейлиста.
 # ============================================================
@@ -454,7 +454,7 @@ def parse_m3u_playlist(path):
 
 
 def render_reference_channels(channels):
-    """Текстовая таблица channels_lite.txt: № | CHANNEL | TVG-ID | GRP."""
+    """Текстовая таблица channels.txt: № | CHANNEL | TVG-ID | GRP."""
     lines = [
         "№    | CHANNEL                                 | TVG-ID                           | GRP            ",
         "-----+-----------------------------------------+----------------------------------+----------------",
@@ -469,7 +469,7 @@ def render_reference_channels(channels):
 
 def sync_reference_channels():
     """
-    Создаёт channels_lite.txt при первом запуске. При следующих запусках
+    Создаёт channels.txt при первом запуске. При следующих запусках
     скачивает плейлист заново и перезаписывает файл только если состав
     каналов/tvg-id/групп реально изменился — иначе оставляет файл как есть
     (не плодим лишние изменения в git).
@@ -517,7 +517,7 @@ def sync_reference_channels():
 
 
 def load_reference_channels(path):
-    """Читает channels_lite.txt обратно: [{title, tvg_id, group}, ...]."""
+    """Читает channels.txt обратно: [{title, tvg_id, group}, ...]."""
     file_path = Path(path)
 
     if not file_path.is_file():
@@ -620,11 +620,11 @@ def build_iptvx_base_name_index(channels):
 def match_reference_titles(channel_id, display_names, by_name, by_base_name, by_tvg_id):
     """
     epg.one (ОСНОВНОЙ источник) — логика ровно та же, что в epg_lite.py,
-    без изменений. Возвращает множество названий из channels_lite.txt,
+    без изменений. Возвращает множество названий из channels.txt,
     которым соответствует канал источника.
 
     Порядок проверки:
-      1. tvg-id из channels_lite.txt == id канала в epg.one (вы сами
+      1. tvg-id из channels.txt == id канала в epg.one (вы сами
          прописываете в плейлисте tvg-id именно от epg.one — самый
          надёжный способ, без эвристик).
       2. Точное совпадение нормализованного названия.
@@ -670,7 +670,7 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
     """
     iptvx.one (ДОПОЛНИТЕЛЬНЫЙ источник) — своя логика сопоставления:
 
-      1. tvg-id из channels_lite.txt == id канала в iptvx.one (у части
+      1. tvg-id из channels.txt == id канала в iptvx.one (у части
          каналов в плейлисте этот tvg-id случайно/намеренно совпадает
          именно с id iptvx.one — используется первым, без эвристик).
       2. Точное совпадение нормализованного названия.
