@@ -1327,7 +1327,7 @@ def main():
         )
 
     try:
-        build_epg(RAW_FILE, OUTPUT_FILE, reference_channels)
+        build_lite_epg(RAW_FILE, OUTPUT_FILE, reference_channels)
     finally:
         if os.path.exists(RAW_FILE):
             os.remove(RAW_FILE)
