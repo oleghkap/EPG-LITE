@@ -1,0 +1,70 @@
+name: Update EPG Mix
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'epg_mix.py'
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: '7 21 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  update-epg-mix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Run Mix EPG Script
+        env:
+          PLAYLIST_URL: ${{ secrets.PLAYLIST_URL }}
+        run: python epg_mix.py
+
+      - name: Commit and Push Mix EPG files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add channels_lite.txt epg_mix.xml.gz epg_mix_coverage.txt
+
+          if git diff --cached --quiet; then
+            echo "No changes in Mix EPG files."
+            exit 0
+          fi
+
+          git commit -m "Auto-update Mix EPG files [skip ci]"
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+
+            if git push origin HEAD:main; then
+              echo "Mix EPG files successfully pushed."
+              exit 0
+            fi
+
+            echo "Push attempt $attempt failed."
+
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            fi
+          done
+
+          echo "Failed to push Mix EPG files after 3 attempts."
+          exit 1
