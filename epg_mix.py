@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 """
-EPG-LITE lite.
+EPG-LITE Mix.
 
 Что делает:
   1. Сам скачивает ваш M3U-плейлист (PLAYLIST_URL) и строит из него
@@ -12,7 +12,7 @@ EPG-LITE lite.
      channels_lite.txt: если ничего не изменилось — файл не
      перезаписывается; если состав/tvg-id/группы изменились —
      перезаписывается целиком.
-  2. Скачивает ТОЛЬКО epg.one (единственный источник EPG).
+  2. Скачивает epg.one (основной источник EPG) и iptvx.one (дополнительный источник EPG).
   3. Оставляет только те каналы источника, которые реально есть в
      channels_lite.txt. Порядок сопоставления:
        a) tvg-id из channels_lite.txt == id канала в epg.one (вы сами
@@ -64,9 +64,9 @@ RAW_PLAYLIST_FILE = "raw_playlist_lite.m3u"
 
 REFERENCE_FILE = "channels_lite.txt"
 
-OUTPUT_FILE = "epg_lite.xml.gz"
-RAW_FILE = "raw_epg_lite.xml.gz"
-COVERAGE_FILE = "epg_lite_coverage.txt"
+OUTPUT_FILE = "epg_mix.xml.gz"
+RAW_FILE = "raw_epg_mix.xml.gz"
+COVERAGE_FILE = "epg_mix_coverage.txt"
 
 DAYS_BEFORE = 1
 DAYS_AFTER = 1
@@ -92,7 +92,7 @@ REMOVED_PROGRAMME_TAGS = {
 
 # Полный список тегов, которые вообще допускает формат XMLTV внутри
 # <programme> (по спецификации). Нужен только для диагностики в
-# epg_lite_coverage.txt — чтобы показать явно, каких тегов в реальном
+# epg_mix_coverage.txt — чтобы показать явно, каких тегов в реальном
 # фиде epg.one попросту нет (0 раз, 0.00 МБ), а не молчать о них.
 KNOWN_PROGRAMME_TAGS = [
     "title", "sub-title", "desc", "category", "credits", "date", "country",
@@ -279,7 +279,7 @@ def find_m3u_title_separator(value):
 def download_playlist(url, destination, max_size):
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; EPG-LITE-lite/1.0)"},
+        headers={"User-Agent": "Mozilla/5.0 (compatible; EPG-LITE-mix/1.0)"},
     )
 
     with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response:
@@ -547,7 +547,7 @@ def download_file(url, destination):
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; EPG-LITE-lite/1.0)"
+            "User-Agent": "Mozilla/5.0 (compatible; EPG-LITE-mix/1.0)"
         },
     )
 
@@ -812,7 +812,7 @@ def build_lite_epg(source_path, output_path, reference_channels):
     os.makedirs(output_dir, exist_ok=True)
 
     fd, temporary_output = tempfile.mkstemp(
-        prefix="epg_lite_",
+        prefix="epg_mix_",
         suffix=".xml.gz",
         dir=output_dir,
     )
@@ -1083,7 +1083,7 @@ def build_lite_epg(source_path, output_path, reference_channels):
 
     # ========================================================
     # ЕДИНЫЙ ТЕКСТ СТАТИСТИКИ — печатается в консоль воркфлоу И
-    # дублируется в epg_lite_coverage.txt, чтобы всё было в одном месте.
+    # дублируется в epg_mix_coverage.txt, чтобы всё было в одном месте.
     # ========================================================
 
     report_lines = [
