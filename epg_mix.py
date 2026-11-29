@@ -12,30 +12,39 @@ EPG-LITE Mix.
      channels_lite.txt: если ничего не изменилось — файл не
      перезаписывается; если состав/tvg-id/группы изменились —
      перезаписывается целиком.
-  2. Скачивает epg.one (основной источник EPG) и iptvx.one (дополнительный источник EPG).
-  3. Оставляет только те каналы источника, которые реально есть в
-     channels_lite.txt. Порядок сопоставления:
-       a) tvg-id из channels_lite.txt == id канала в epg.one (вы сами
-          прописываете в плейлисте tvg-id именно от epg.one — самый
-          надёжный способ, используется первым, без эвристик);
-       b) точное совпадение названия;
-       c) совпадение по базовому названию без HD/FHD/UHD/4K с учётом
-          страны (без слияния разных регионов/версий).
-     UHD и 4K считаются одним и тем же качеством (QUALITY_EQUIVALENTS) —
-     иначе каналы 4K/UHD часто теряются из-за разной маркировки
-     в плейлисте и в epg.one.
+  2. Скачивает ДВА источника EPG:
+       - epg.one (ОСНОВНОЙ) — обрабатывается ровно так же, как в
+         epg_lite.py: tvg-id → точное имя → базовое имя с ОБЯЗАТЕЛЬНЫМ
+         совпадением маркера качества (UHD/4K считаются одним и тем же,
+         см. QUALITY_EQUIVALENTS). Эта логика не менялась.
+       - iptvx.one (ДОПОЛНИТЕЛЬНЫЙ) — используется ТОЛЬКО для каналов,
+         которые основной источник не смог покрыть передачами (не нашёл
+         вовсе, либо нашёл, но без единой передачи в окне дат) —
+         пересечений с epg.one быть не должно. Сопоставление для этого
+         источника отдельное: tvg-id (у части каналов в плейлисте он
+         случайно совпадает с id из iptvx.one) → точное имя → базовое
+         имя БЕЗ учёта маркера качества (он у iptvx.one и в плейлисте
+         расставлен непоследовательно) + ручные алиасы MANUAL_ALIASES
+         для каналов, которые iptvx.one называет совсем иначе.
+  3. Оставляет только те каналы источников, которые реально есть в
+     channels_lite.txt (детали сопоставления — см. match_reference_titles
+     для epg.one и match_reference_titles_iptvx для iptvx.one выше).
   4. Для оставшихся каналов обрезает программы по датам
      (DAYS_BEFORE/DAYS_AFTER вокруг текущего дня по Москве — сейчас
-     3 дня: вчера/сегодня/завтра).
+     3 дня: вчера/сегодня/завтра) — одно и то же окно для обоих
+     источников.
   5. Удаляет из передач только icon (картинку конкретной
      передачи), а также логотип канала (<icon> внутри <channel> — свои
      логотипы и так подтягиваются из плейлиста). credits, rating,
      star-rating, country, date, episode-num, url сохраняются как есть.
   6. Обрезает длину <desc> до MAX_DESC_CHARS (сейчас 400 символов).
-  7. Каналы без единой передачи в итоговом окне дат ОСТАЮТСЯ в выводе
-     (как есть сейчас у вас с epg.one) — просто отдельно считаются и
-     показываются в статистике и в COVERAGE_FILE, чтобы было видно
-     масштаб проблемы, без выбрасывания таких каналов.
+  7. Каналы без единой передачи в итоговом окне дат ОСТАЮТСЯ в выводе —
+     просто отдельно считаются и показываются в статистике и в
+     COVERAGE_FILE, чтобы было видно масштаб проблемы, без выбрасывания
+     таких каналов.
+  8. Оба источника пишутся в ОДИН итоговый epg_mix.xml.gz (сначала блок
+     epg.one, затем добавочный блок iptvx.one — порядок тегов внутри
+     <tv>...</tv> для XMLTV не важен, плееры сопоставляют по id).
 """
 
 import gzip
@@ -57,6 +66,7 @@ from zoneinfo import ZoneInfo
 # ============================================================
 
 EPG_URL = "http://epg.one/epg2.xml.gz"
+IPTVX_EPG_URL = "https://iptvx.one/epg/epg.xml.gz"
 
 PLAYLIST_URL_ENV = "PLAYLIST_URL"
 MAX_PLAYLIST_SIZE = 50 * 1024 * 1024
@@ -66,6 +76,7 @@ REFERENCE_FILE = "channels_lite.txt"
 
 OUTPUT_FILE = "epg_mix.xml.gz"
 RAW_FILE = "raw_epg_mix.xml.gz"
+RAW_FILE_IPTVX = "raw_epg_mix_iptvx.xml.gz"
 COVERAGE_FILE = "epg_mix_coverage.txt"
 
 DAYS_BEFORE = 1
@@ -75,7 +86,7 @@ DAYS_AFTER = 1
 MAX_DESC_CHARS = 400
 
 # Теги channel-level логотипа (не путать с tvg-id!) — свои логотипы и так
-# подтягиваются из плейлиста, поэтому логотип из epg.one не нужен.
+# подтягиваются из плейлиста, поэтому логотип из источников не нужен.
 REMOVED_CHANNEL_TAGS = {
     "icon",
 }
@@ -92,8 +103,8 @@ REMOVED_PROGRAMME_TAGS = {
 
 # Полный список тегов, которые вообще допускает формат XMLTV внутри
 # <programme> (по спецификации). Нужен только для диагностики в
-# epg_mix_coverage.txt — чтобы показать явно, каких тегов в реальном
-# фиде epg.one попросту нет (0 раз, 0.00 МБ), а не молчать о них.
+# epg_mix_coverage.txt — чтобы показать явно, каких тегов в реальных
+# фидах попросту нет (0 раз, 0.00 МБ), а не молчать о них.
 KNOWN_PROGRAMME_TAGS = [
     "title", "sub-title", "desc", "category", "credits", "date", "country",
     "episode-num", "rating", "star-rating", "icon", "url", "language",
@@ -133,20 +144,18 @@ TAG_DESCRIPTIONS = {
 KNOWN_CHANNEL_TAGS = ["display-name", "icon", "url"]
 
 CHANNEL_TAG_DESCRIPTIONS = {
-    "display-name": "название канала (как в epg.one)",
+    "display-name": "название канала",
     "icon": "логотип канала",
     "url": "ссылка на канал/сайт",
 }
 
 
 # ============================================================
-# ПОДБОР ИМЁН КАНАЛОВ
-# tvg-id из channels_lite.txt
-# используется как приоритетный способ сопоставления — см. ниже)
+# ПОДБОР ИМЁН КАНАЛОВ — общие утилиты для обоих источников
 # ============================================================
 
 QUALITY_RE = re.compile(
-    r"\b(ultra\s+hd|full\s+hd|fhd|uhd|4k|hevc|h\.?265|h\.?264|hd|sd|orig)\b",
+    r"\b(ultra\s+hd|full\s+hd|fhd|hdr|uhd|4k|hevc|h\.?265|h\.?264|hd|sd|orig)\b",
     re.IGNORECASE,
 )
 COUNTRY_CODES = (
@@ -217,7 +226,9 @@ def edge_country_codes(value):
 # же качество и используются непоследовательно (один и тот же канал может
 # называться по-разному в плейлисте и в epg.one). Приводим их к одному
 # маркеру, иначе такие каналы будут ошибочно сочтены разным качеством
-# и отброшены как несовместимые.
+# и отброшены как несовместимые. Используется ТОЛЬКО сопоставлением с
+# epg.one (quality_markers/base_names_compatible) — у iptvx.one качество
+# вообще не участвует в сравнении, см. base_names_compatible_iptvx.
 QUALITY_EQUIVALENTS = {
     "uhd": "4k",
     "ultrahd": "4k",
@@ -235,7 +246,8 @@ def quality_markers(value):
 
 
 def base_names_compatible(source_name, reference_name):
-    """Не объединяем явно разные маркеры качества или разные страны."""
+    """Используется ТОЛЬКО для epg.one (основной источник) — логика не
+    менялась: не объединяем явно разные маркеры качества или страны."""
     if quality_markers(source_name) != quality_markers(reference_name):
         return False
 
@@ -250,6 +262,56 @@ def base_names_compatible(source_name, reference_name):
         return False
 
     return True
+
+
+def base_names_compatible_iptvx(source_name, reference_name):
+    """Используется ТОЛЬКО для iptvx.one (дополнительный источник).
+    Качество не учитываем вовсе (у iptvx.one и в плейлисте оно
+    расставлено непоследовательно — один и тот же канал может быть
+    "orig" в одном месте и "HD" в другом) — объединяем по совпадению
+    базового названия и совместимости по стране."""
+    source_countries = edge_country_codes(source_name)
+    reference_countries = edge_country_codes(reference_name)
+
+    if (
+        source_countries
+        and reference_countries
+        and source_countries.isdisjoint(reference_countries)
+    ):
+        return False
+
+    return True
+
+
+# Ручные алиасы для каналов, у которых iptvx.one использует совершенно
+# другое базовое название (не просто другой маркер качества/страны) —
+# автоматическое сопоставление по имени тут в принципе не может сработать.
+# Используется ТОЛЬКО для iptvx.one (эталонный, "как в lite/trim" список
+# остаётся как есть для epg.one). Можно писать ключи и значения как
+# угодно (с большой буквы, с суффиксом качества) — при старте они
+# автоматически приводятся к нормализованному базовому виду (см.
+# MANUAL_ALIASES_NORMALIZED ниже). Пока пусто — пополняется вручную по
+# мере обнаружения несовпадений в epg_mix_coverage.txt.
+MANUAL_ALIASES = {
+}
+
+
+def _normalized_manual_aliases(raw_aliases):
+    """Приводит ключи и значения MANUAL_ALIASES к тому же нормализованному
+    базовому виду, что normalize_base_name() даёт для обычных названий
+    каналов — чтобы в MANUAL_ALIASES можно было писать названия как
+    угодно, не думая о регистре и суффиксах качества вручную."""
+    normalized = {}
+
+    for key, values in raw_aliases.items():
+        normalized_key = normalize_base_name(key)
+        normalized_values = {normalize_base_name(value) for value in values}
+        normalized.setdefault(normalized_key, set()).update(normalized_values)
+
+    return normalized
+
+
+MANUAL_ALIASES_NORMALIZED = _normalized_manual_aliases(MANUAL_ALIASES)
 
 
 def local_name(tag):
@@ -467,6 +529,8 @@ def load_reference_channels(path):
 
 
 def build_reference_index(channels):
+    """Индекс для epg.one (основной источник) — логика не менялась:
+    никаких ручных алиасов тут нет и не будет."""
     by_name = {}
     by_base_name = {}
     by_tvg_id = {}
@@ -490,11 +554,33 @@ def build_reference_index(channels):
     return by_name, by_base_name, by_tvg_id
 
 
+def build_iptvx_base_name_index(channels):
+    """Базовый индекс по названию ТОЛЬКО для iptvx.one (дополнительный
+    источник): тот же принцип, что в build_reference_index(), но
+    дополнительно регистрирует ручные алиасы из MANUAL_ALIASES_NORMALIZED
+    — для каналов, которые iptvx.one называет совсем иначе, чем ваш
+    плейлист."""
+    by_base_name = {}
+
+    for channel in channels:
+        title = channel["title"]
+
+        countryless = strip_country_suffix(strip_country_prefix(title))
+        base = normalize_base_name(countryless)
+        if base:
+            by_base_name.setdefault(base, []).append(title)
+
+            for alias_base in MANUAL_ALIASES_NORMALIZED.get(base, ()):
+                by_base_name.setdefault(alias_base, []).append(title)
+
+    return by_base_name
+
+
 def match_reference_titles(channel_id, display_names, by_name, by_base_name, by_tvg_id):
     """
-    Возвращает множество названий из channels_lite.txt, которым
-    соответствует канал источника (может быть больше одного —
-    это нормально и безопасно для простого отбора "нужен / не нужен").
+    epg.one (ОСНОВНОЙ источник) — логика ровно та же, что в epg_lite.py,
+    без изменений. Возвращает множество названий из channels_lite.txt,
+    которым соответствует канал источника.
 
     Порядок проверки:
       1. tvg-id из channels_lite.txt == id канала в epg.one (вы сами
@@ -534,6 +620,56 @@ def match_reference_titles(channel_id, display_names, by_name, by_base_name, by_
 
         for candidate_title in by_base_name.get(base, []):
             if base_names_compatible(name, candidate_title):
+                matched.add(candidate_title)
+
+    return matched
+
+
+def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_name_iptvx, by_tvg_id):
+    """
+    iptvx.one (ДОПОЛНИТЕЛЬНЫЙ источник) — своя логика сопоставления:
+
+      1. tvg-id из channels_lite.txt == id канала в iptvx.one (у части
+         каналов в плейлисте этот tvg-id случайно/намеренно совпадает
+         именно с id iptvx.one — используется первым, без эвристик).
+      2. Точное совпадение нормализованного названия.
+      3. Совпадение по базовому названию БЕЗ учёта маркера качества
+         (используется by_base_name_iptvx — с ручными алиасами из
+         MANUAL_ALIASES_NORMALIZED), только по совместимости стран.
+
+    Шаги 2 и 3 выполняются ОБА всегда и объединяются — не
+    останавливаемся после первого же точного совпадения: иначе, если
+    среди записей канала в плейлисте есть ровно одна без суффикса
+    качества, она "съедает" совпадение, а вариант с суффиксом качества
+    (orig/HD/UHD и т.п.) под тем же каналом остаётся несопоставленным —
+    это была реальная проблема в epg_trim.py.
+    """
+    if channel_id:
+        tvg_matches = by_tvg_id.get(channel_id.strip().casefold())
+
+        if tvg_matches:
+            return set(tvg_matches)
+
+    matched = set()
+
+    for name in display_names:
+        if not name:
+            continue
+
+        normalized = normalize_name(name)
+
+        if normalized in by_name:
+            matched.update(by_name[normalized])
+
+    for name in display_names:
+        if not name:
+            continue
+
+        countryless = strip_country_suffix(strip_country_prefix(name))
+        base = normalize_base_name(countryless)
+
+        for candidate_title in by_base_name_iptvx.get(base, []):
+            if base_names_compatible_iptvx(name, candidate_title):
                 matched.add(candidate_title)
 
     return matched
@@ -733,13 +869,205 @@ def get_display_names(element):
 
 
 # ============================================================
-# ОСНОВНАЯ ОБРАБОТКА
+# ОБРАБОТКА ОДНОГО ИСТОЧНИКА (общая для epg.one и iptvx.one)
 # ============================================================
 
-def build_lite_epg(source_path, output_path, reference_channels):
+def process_epg_source(
+    source_path,
+    output,
+    match_titles_fn,
+    title_filter,
+    write_root_tag,
+    shared_tally,
+    window_start,
+    window_end,
+):
+    """
+    Стримит один источник EPG (gzip XMLTV), отбирает <channel>/<programme>
+    по match_titles_fn(channel_id, display_names) -> set(названий) и
+    пишет отобранные элементы в уже открытый gzip-writer output.
+
+    title_filter: если не None, совпавшее название засчитывается только
+    если оно входит в этот набор — используется для второго источника
+    (iptvx.one), чтобы не задваивать каналы, уже покрытые первым
+    источником (epg.one).
+
+    write_root_tag: True для первого (основного) источника — тогда
+    функция сама пишет декларацию XML и открывающий корневой тег <tv ...>
+    (атрибуты берутся из корня ЭТОГО источника) и возвращает закрывающий
+    тег, который вызывающий код допишет в самом конце, после обработки
+    ВСЕХ источников. Для второго источника передаётся False — повторно
+    корневой тег не пишется, все его элементы попадают внутрь уже
+    открытого корня первого источника.
+
+    shared_tally: общий (для всех источников) словарь аккумуляторов для
+    диагностики СОСТАВА итогового файла (байты по тегам и т.п.) — это
+    свойство итогового файла целиком, а не конкретного источника,
+    поэтому он общий.
+
+    Возвращает (stats, closing_tag) — stats это статистика именно этого
+    источника (сколько каналов/передач найдено, отброшено и т.д.);
+    closing_tag не None только если write_root_tag=True.
+    """
+    stats = {
+        "xml_channels_seen": 0,
+        "channels_kept": 0,
+        "channels_dropped": 0,
+        "total_programmes": 0,
+        "kept_programmes": 0,
+        "removed_by_window": 0,
+        "removed_unmatched_channel": 0,
+        "invalid_dates": 0,
+        "removed_metadata": 0,
+        "truncated_desc_count": 0,
+        "removed_channel_logos": 0,
+        "kept_channel_ids": set(),
+        "matched_reference_titles": set(),
+        "channel_id_to_titles": {},
+        "channels_with_kept_programme": set(),
+    }
+
+    root_element = None
+    closing_tag = None
+    depth = 0
+
+    with gzip.open(source_path, "rb") as source:
+        for event, element in ET.iterparse(source, events=("start", "end")):
+
+            if event == "start":
+                depth += 1
+
+                if depth == 1:
+                    root_element = element
+
+                    if write_root_tag:
+                        root_shell = ET.Element(root_element.tag, root_element.attrib)
+                        serialized_root = ET.tostring(
+                            root_shell,
+                            encoding="utf-8",
+                            short_empty_elements=False,
+                        )
+                        opening_tag, closing_part = serialized_root.rsplit(b"</", 1)
+                        output.write(opening_tag)
+                        closing_tag = b"</" + closing_part
+
+                continue
+
+            if depth == 2:
+
+                tag = local_name(element.tag)
+                keep_element = True
+
+                if tag == "channel":
+
+                    stats["xml_channels_seen"] += 1
+                    channel_id = element.get("id", "").strip()
+                    display_names = get_display_names(element)
+
+                    matched_titles = match_titles_fn(channel_id, display_names)
+
+                    if title_filter is not None:
+                        matched_titles = matched_titles & title_filter
+
+                    if matched_titles and channel_id:
+                        keep_element = True
+                        stats["kept_channel_ids"].add(channel_id)
+                        # Накапливаем, а не перезаписываем: источник
+                        # иногда объявляет один и тот же channel_id
+                        # несколько раз подряд.
+                        stats["channel_id_to_titles"].setdefault(channel_id, set()).update(matched_titles)
+                        stats["matched_reference_titles"].update(matched_titles)
+                        stats["channels_kept"] += 1
+
+                        for child in element:
+                            child_tag = local_name(child.tag)
+                            child_bytes = len(ET.tostring(child, encoding="utf-8"))
+                            shared_tally["raw_channel_tag_bytes"][child_tag]["count"] += 1
+                            shared_tally["raw_channel_tag_bytes"][child_tag]["bytes"] += child_bytes
+
+                        stats["removed_channel_logos"] += remove_unneeded_channel_metadata(element)
+
+                        for child in element:
+                            child_tag = local_name(child.tag)
+                            child_bytes = len(ET.tostring(child, encoding="utf-8"))
+                            shared_tally["final_channel_tag_bytes"][child_tag] += child_bytes
+                            shared_tally["channel_children_bytes"] += child_bytes
+                    else:
+                        keep_element = False
+                        stats["channels_dropped"] += 1
+
+                elif tag == "programme":
+
+                    stats["total_programmes"] += 1
+                    channel_id = element.get("channel", "").strip()
+
+                    if channel_id not in stats["kept_channel_ids"]:
+                        keep_element = False
+                        stats["removed_unmatched_channel"] += 1
+
+                    else:
+                        start, stop = get_programme_times(element)
+
+                        if start is None:
+                            stats["invalid_dates"] += 1
+                            keep_element = False
+                        else:
+                            keep_element = programme_is_in_window(
+                                start, stop, window_start, window_end
+                            )
+
+                            if not keep_element:
+                                stats["removed_by_window"] += 1
+
+                        if keep_element:
+                            for child in element:
+                                child_tag = local_name(child.tag)
+                                child_bytes = len(ET.tostring(child, encoding="utf-8"))
+                                shared_tally["raw_tag_bytes"][child_tag]["count"] += 1
+                                shared_tally["raw_tag_bytes"][child_tag]["bytes"] += child_bytes
+
+                            stats["removed_metadata"] += remove_unneeded_metadata(element)
+                            stats["truncated_desc_count"] += truncate_description(
+                                element, MAX_DESC_CHARS
+                            )
+                            stats["kept_programmes"] += 1
+                            stats["channels_with_kept_programme"].add(channel_id)
+
+                            for child in element:
+                                child_tag = local_name(child.tag)
+                                child_bytes = len(ET.tostring(child, encoding="utf-8"))
+                                shared_tally["final_tag_bytes"][child_tag] += child_bytes
+                                shared_tally["programme_children_bytes"] += child_bytes
+
+                if keep_element:
+                    serialized_element = ET.tostring(
+                        element, encoding="utf-8", short_empty_elements=True,
+                    )
+                    if tag == "channel":
+                        shared_tally["output_channel_bytes"] += len(serialized_element)
+                    elif tag == "programme":
+                        shared_tally["output_programme_bytes"] += len(serialized_element)
+                    output.write(serialized_element)
+
+                if root_element is not None:
+                    root_element.remove(element)
+
+                element.clear()
+
+            depth -= 1
+
+    return stats, closing_tag
+
+
+# ============================================================
+# ОСНОВНАЯ ОБРАБОТКА: СМЕШИВАНИЕ ДВУХ ИСТОЧНИКОВ
+# ============================================================
+
+def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
 
     reference_titles = [channel["title"] for channel in reference_channels]
     by_name, by_base_name, by_tvg_id = build_reference_index(reference_channels)
+    by_base_name_iptvx = build_iptvx_base_name_index(reference_channels)
 
     today = datetime.now(MOSCOW).date()
 
@@ -757,7 +1085,7 @@ def build_lite_epg(source_path, output_path, reference_channels):
 
     print()
     print("=" * 55)
-    print("EPG-LITE lite: отбор по каналам + обрезка дат")
+    print("EPG-LITE mix: epg.one + iptvx.one (без пересечений)")
     print("=" * 55)
     print(f"Эталонных каналов ({REFERENCE_FILE}): {len(reference_titles)}")
     print(f"Из них с tvg-id: {len(by_tvg_id)}")
@@ -767,46 +1095,19 @@ def build_lite_epg(source_path, output_path, reference_channels):
     print(f"Продолжительность: {total_window_days} календарных дня(дней)")
     print(f"Обрезка desc: {MAX_DESC_CHARS if MAX_DESC_CHARS else 'выключена'}")
 
-    source_compressed_size = os.path.getsize(source_path)
+    epgone_source_size = os.path.getsize(epgone_path)
+    iptvx_source_size = os.path.getsize(iptvx_path)
 
-    xml_channels_seen = 0
-    channels_kept = 0
-    channels_dropped = 0
-
-    total_programmes = 0
-    kept_programmes = 0
-    removed_by_window = 0
-    removed_unmatched_channel = 0
-    invalid_dates = 0
-    removed_metadata = 0
-    truncated_desc_count = 0
-
-    kept_channel_ids = set()
-    matched_reference_titles = set()
-    channel_id_to_titles = {}
-    channels_with_kept_programme = set()
-    removed_channel_logos = 0
-
-    # Диагностика: сколько МБ занимал бы каждый тег в итоговом файле,
-    # если бы его не резали и не обрезали — меряем ДО удаления тегов и
-    # ДО обрезки desc, но только для передач, которые реально попали
-    # в наше окно дат и наши каналы (то есть релевантно для итогового файла).
-    raw_tag_bytes = defaultdict(lambda: {"count": 0, "bytes": 0})
-    final_tag_bytes = defaultdict(int)
-    raw_channel_tag_bytes = defaultdict(lambda: {"count": 0, "bytes": 0})
-    final_channel_tag_bytes = defaultdict(int)
-
-    # Для полного учёта состава итогового файла: сколько байт реально
-    # занимают содержимое тегов (после всех правок) и сколько — служебная
-    # структура (сами теги <channel>/<programme> и их атрибуты).
-    channel_children_bytes = 0
-    programme_children_bytes = 0
-    output_channel_bytes = 0
-    output_programme_bytes = 0
-
-    root_element = None
-    closing_tag = None
-    depth = 0
+    shared_tally = {
+        "raw_tag_bytes": defaultdict(lambda: {"count": 0, "bytes": 0}),
+        "final_tag_bytes": defaultdict(int),
+        "raw_channel_tag_bytes": defaultdict(lambda: {"count": 0, "bytes": 0}),
+        "final_channel_tag_bytes": defaultdict(int),
+        "channel_children_bytes": 0,
+        "programme_children_bytes": 0,
+        "output_channel_bytes": 0,
+        "output_programme_bytes": 0,
+    }
 
     output_dir = os.path.dirname(os.path.abspath(output_path))
     os.makedirs(output_dir, exist_ok=True)
@@ -819,163 +1120,60 @@ def build_lite_epg(source_path, output_path, reference_channels):
     os.close(fd)
 
     try:
-        with gzip.open(source_path, "rb") as source, \
-             gzip.open(
-                 temporary_output,
-                 "wb",
-                 compresslevel=GZIP_LEVEL,
-             ) as output:
-
+        with gzip.open(temporary_output, "wb", compresslevel=GZIP_LEVEL) as output:
             output.write(b'<?xml version="1.0" encoding="utf-8"?>\n')
 
-            for event, element in ET.iterparse(
-                source,
-                events=("start", "end"),
-            ):
+            # --------------------------------------------------
+            # ИСТОЧНИК 1 (основной): epg.one — логика сопоставления та
+            # же, что в epg_lite.py, без изменений.
+            # --------------------------------------------------
+            print()
+            print(f"Источник 1 (основной): {EPG_URL}")
 
-                if event == "start":
-                    depth += 1
+            stats_epgone, closing_tag = process_epg_source(
+                epgone_path,
+                output,
+                match_titles_fn=lambda channel_id, display_names: match_reference_titles(
+                    channel_id, display_names, by_name, by_base_name, by_tvg_id
+                ),
+                title_filter=None,
+                write_root_tag=True,
+                shared_tally=shared_tally,
+                window_start=window_start,
+                window_end=window_end,
+            )
 
-                    if depth == 1:
-                        root_element = element
+            # Названия, которые УЖЕ получили хотя бы одну передачу от
+            # epg.one — только их не трогаем во втором источнике.
+            titles_with_programme_epgone = {
+                title
+                for channel_id in stats_epgone["channels_with_kept_programme"]
+                for title in stats_epgone["channel_id_to_titles"].get(channel_id, ())
+            }
+            remaining_titles = set(reference_titles) - titles_with_programme_epgone
 
-                        root_shell = ET.Element(
-                            root_element.tag,
-                            root_element.attrib,
-                        )
-                        serialized_root = ET.tostring(
-                            root_shell,
-                            encoding="utf-8",
-                            short_empty_elements=False,
-                        )
-                        opening_tag, closing_part = serialized_root.rsplit(
-                            b"</", 1
-                        )
-                        output.write(opening_tag)
-                        closing_tag = b"</" + closing_part
+            # --------------------------------------------------
+            # ИСТОЧНИК 2 (дополнительный): iptvx.one — только для
+            # каналов, не покрытых источником 1.
+            # --------------------------------------------------
+            print(f"Источник 2 (дополнительный): {IPTVX_EPG_URL}")
+            print(f"Каналов, не покрытых источником 1 (цель для источника 2): {len(remaining_titles)}")
 
-                    continue
+            stats_iptvx, _ = process_epg_source(
+                iptvx_path,
+                output,
+                match_titles_fn=lambda channel_id, display_names: match_reference_titles_iptvx(
+                    channel_id, display_names, by_name, by_base_name_iptvx, by_tvg_id
+                ),
+                title_filter=remaining_titles,
+                write_root_tag=False,
+                shared_tally=shared_tally,
+                window_start=window_start,
+                window_end=window_end,
+            )
 
-                if depth == 2:
-
-                    tag = local_name(element.tag)
-                    keep_element = True
-
-                    if tag == "channel":
-
-                        xml_channels_seen += 1
-                        channel_id = element.get("id", "").strip()
-                        display_names = get_display_names(element)
-
-                        matched_titles = match_reference_titles(
-                            channel_id, display_names, by_name, by_base_name, by_tvg_id
-                        )
-
-                        if matched_titles and channel_id:
-                            keep_element = True
-                            kept_channel_ids.add(channel_id)
-                            # Накапливаем, а не перезаписываем: у epg.one
-                            # иногда один и тот же channel_id объявлен
-                            # несколько раз подряд, и каждое объявление
-                            # может дать свой набор совпавших названий.
-                            channel_id_to_titles.setdefault(channel_id, set()).update(matched_titles)
-                            matched_reference_titles.update(matched_titles)
-                            channels_kept += 1
-
-                            # Сырые теги канала (включая логотип) — ДО удаления,
-                            # для диагностической таблицы по тегам каналов.
-                            for child in element:
-                                child_tag = local_name(child.tag)
-                                child_bytes = len(
-                                    ET.tostring(child, encoding="utf-8")
-                                )
-                                raw_channel_tag_bytes[child_tag]["count"] += 1
-                                raw_channel_tag_bytes[child_tag]["bytes"] += child_bytes
-
-                            removed_channel_logos += remove_unneeded_channel_metadata(element)
-
-                            for child in element:
-                                child_tag = local_name(child.tag)
-                                child_bytes = len(
-                                    ET.tostring(child, encoding="utf-8")
-                                )
-                                final_channel_tag_bytes[child_tag] += child_bytes
-                                channel_children_bytes += child_bytes
-
-                        else:
-                            keep_element = False
-                            channels_dropped += 1
-
-                    elif tag == "programme":
-
-                        total_programmes += 1
-                        channel_id = element.get("channel", "").strip()
-
-                        if channel_id not in kept_channel_ids:
-                            keep_element = False
-                            removed_unmatched_channel += 1
-
-                        else:
-                            start, stop = get_programme_times(element)
-
-                            if start is None:
-                                invalid_dates += 1
-                                keep_element = False
-                            else:
-                                keep_element = programme_is_in_window(
-                                    start, stop, window_start, window_end
-                                )
-
-                                if not keep_element:
-                                    removed_by_window += 1
-
-                            if keep_element:
-                                for child in element:
-                                    child_tag = local_name(child.tag)
-                                    child_bytes = len(
-                                        ET.tostring(child, encoding="utf-8")
-                                    )
-                                    raw_tag_bytes[child_tag]["count"] += 1
-                                    raw_tag_bytes[child_tag]["bytes"] += child_bytes
-
-                                removed_metadata += remove_unneeded_metadata(
-                                    element
-                                )
-                                truncated_desc_count += truncate_description(
-                                    element, MAX_DESC_CHARS
-                                )
-                                kept_programmes += 1
-                                channels_with_kept_programme.add(channel_id)
-
-                                for child in element:
-                                    child_tag = local_name(child.tag)
-                                    child_bytes = len(
-                                        ET.tostring(child, encoding="utf-8")
-                                    )
-                                    final_tag_bytes[child_tag] += child_bytes
-                                    programme_children_bytes += child_bytes
-
-                    if keep_element:
-                        serialized_element = ET.tostring(
-                            element,
-                            encoding="utf-8",
-                            short_empty_elements=True,
-                        )
-                        if tag == "channel":
-                            output_channel_bytes += len(serialized_element)
-                        elif tag == "programme":
-                            output_programme_bytes += len(serialized_element)
-                        output.write(serialized_element)
-
-                    if root_element is not None:
-                        root_element.remove(element)
-
-                    element.clear()
-
-                depth -= 1
-
-            if root_element is None or closing_tag is None:
-                raise ValueError("Не найден корневой элемент XMLTV.")
+            if closing_tag is None:
+                raise ValueError("Не найден корневой элемент XMLTV в источнике epg.one.")
 
             output.write(closing_tag)
 
@@ -995,16 +1193,19 @@ def build_lite_epg(source_path, output_path, reference_channels):
         if checked_elements == 0:
             raise ValueError("Итоговый XML пуст.")
 
-        if channels_kept == 0:
+        total_channels_kept = stats_epgone["channels_kept"] + stats_iptvx["channels_kept"]
+        total_programmes_kept = stats_epgone["kept_programmes"] + stats_iptvx["kept_programmes"]
+
+        if total_channels_kept == 0:
             raise ValueError(
-                f"Ни один канал источника не сопоставлен с {REFERENCE_FILE}. "
-                "Возможно, изменился формат файла или источник недоступен."
+                f"Ни один канал источников не сопоставлен с {REFERENCE_FILE}. "
+                "Возможно, изменился формат файла или источники недоступны."
             )
 
-        if kept_programmes == 0:
+        if total_programmes_kept == 0:
             raise ValueError(
                 "После фильтрации по каналам и датам не осталось ни одной "
-                "передачи — проверьте окно дат и содержимое исходного EPG."
+                "передачи — проверьте окно дат и содержимое исходных EPG."
             )
 
         os.replace(temporary_output, output_path)
@@ -1015,7 +1216,7 @@ def build_lite_epg(source_path, output_path, reference_channels):
         raise
 
     # ========================================================
-    # ПОКРЫТИЕ КАНАЛОВ + КАНАЛЫ БЕЗ ПЕРЕДАЧ
+    # ПОКРЫТИЕ КАНАЛОВ (СУММАРНО ПО ОБОИМ ИСТОЧНИКАМ)
     # ========================================================
 
     title_to_group = {
@@ -1031,36 +1232,40 @@ def build_lite_epg(source_path, output_path, reference_channels):
         for channel in reference_channels
     }
 
-    unmatched_reference_titles = sorted(
-        set(reference_titles) - matched_reference_titles,
+    titles_with_programme_iptvx = {
+        title
+        for channel_id in stats_iptvx["channels_with_kept_programme"]
+        for title in stats_iptvx["channel_id_to_titles"].get(channel_id, ())
+    }
+    titles_with_programme_total = titles_with_programme_epgone | titles_with_programme_iptvx
+
+    matched_any_source = stats_epgone["matched_reference_titles"] | stats_iptvx["matched_reference_titles"]
+    unmatched_anywhere = sorted(
+        set(reference_titles) - matched_any_source,
         key=lambda title: title_to_number.get(title, 0),
     )
-    coverage_ratio = (
-        len(matched_reference_titles) / len(reference_titles)
+    still_without_programme = sorted(
+        set(reference_titles) - titles_with_programme_total,
+        key=lambda title: title_to_number.get(title, 0),
+    )
+    covered_by_iptvx = sorted(
+        titles_with_programme_iptvx,
+        key=lambda title: title_to_number.get(title, 0),
+    )
+
+    coverage_ratio_total = (
+        len(titles_with_programme_total) / len(reference_titles)
+        if reference_titles
+        else 0
+    )
+    coverage_ratio_epgone = (
+        len(titles_with_programme_epgone) / len(reference_titles)
         if reference_titles
         else 0
     )
 
-    # Канал считаем "без передач" только если НИ ОДИН channel_id источника,
-    # сопоставленный с этим названием, не получил ни одной передачи —
-    # а не по отдельному channel_id. У epg.one один и тот же логический
-    # канал иногда представлен несколькими channel_id (например, "рабочий"
-    # и пустой алиас/дубликат с тем же названием); если смотреть только
-    # по channel_id, такой канал ошибочно попадёт в список, хотя через
-    # другой channel_id у него реально есть расписание.
-    titles_with_any_programme = {
-        title
-        for channel_id in channels_with_kept_programme
-        for title in channel_id_to_titles.get(channel_id, ())
-    }
-    titles_without_programmes = sorted(
-        matched_reference_titles - titles_with_any_programme,
-        key=lambda title: title_to_number.get(title, 0),
-    )
-
     # ========================================================
-    # РАЗМЕРЫ ИТОГОВОГО ФАЙЛА (считаем заранее — нужны и для печати,
-    # и для записи в coverage-файл)
+    # РАЗМЕРЫ ИТОГОВОГО ФАЙЛА
     # ========================================================
 
     output_compressed_size = os.path.getsize(output_path)
@@ -1071,19 +1276,8 @@ def build_lite_epg(source_path, output_path, reference_channels):
             for chunk in iter(lambda: output.read(BUFFER_SIZE), b"")
         )
 
-    reduction = (
-        (1 - output_compressed_size / source_compressed_size) * 100
-        if source_compressed_size
-        else None
-    )
-
-        # Считаем, сколько перенесённых XML-тегов <channel> из epg.one остались без передач
-    epg_channels_without_programmes = len(kept_channel_ids - channels_with_kept_programme)
-    titles_with_programmes_count = len(matched_reference_titles) - len(titles_without_programmes)
-
     # ========================================================
-    # ЕДИНЫЙ ТЕКСТ СТАТИСТИКИ — печатается в консоль воркфлоу И
-    # дублируется в epg_mix_coverage.txt, чтобы всё было в одном месте.
+    # ЕДИНЫЙ ТЕКСТ СТАТИСТИКИ
     # ========================================================
 
     report_lines = [
@@ -1097,35 +1291,42 @@ def build_lite_epg(source_path, output_path, reference_channels):
         f"DAYS_BEFORE={DAYS_BEFORE}, DAYS_AFTER={DAYS_AFTER})",
         f"Обрезка desc: {MAX_DESC_CHARS if MAX_DESC_CHARS else 'выключена'} символов",
         "",
-        "ПОТОКИ EPG (теги каналов в XML):",
-        f"Всего в источнике epg.one:       {xml_channels_seen}",
-        f"Перенесено в итоговый файл:      {channels_kept} (уникальных ID: {len(kept_channel_ids)})",
-        f"  - с передачами:                {len(channels_with_kept_programme)}",
-        f"  - пустых (без передач):         {epg_channels_without_programmes}",
-        f"Отброшено (не наши):             {channels_dropped}",
-        f"Удалено логотипов каналов:       {removed_channel_logos}",
+        "ИСТОЧНИК 1 (основной): epg.one",
+        f"  Каналов в источнике:            {stats_epgone['xml_channels_seen']}",
+        f"  Каналов перенесено:             {stats_epgone['channels_kept']}",
+        f"    из них с передачами:          {len(titles_with_programme_epgone)}",
+        f"  Отброшено (не наши):            {stats_epgone['channels_dropped']}",
+        f"  Передач в источнике:            {stats_epgone['total_programmes']}",
+        f"  Передач сохранено:              {stats_epgone['kept_programmes']}",
         "",
-        "ПЕРЕДАЧИ:",
-        f"Всего в источнике epg.one:     {total_programmes}",
-        f"Сохранено в итоговый файл:     {kept_programmes}",
-        f"Удалено (канал не наш):        {removed_unmatched_channel}",
-        f"Удалено (вне окна дат):        {removed_by_window}",
-        f"С некорректной датой:               {invalid_dates}",
-        f"Удалено тегов icon:              {removed_metadata}",
-        f"Обрезано длинных desc:          {truncated_desc_count}",
+        "ИСТОЧНИК 2 (дополнительный, только непокрытое источником 1): iptvx.one",
+        f"  Нужно было покрыть каналов:     {len(remaining_titles)}",
+        f"  Каналов в источнике:            {stats_iptvx['xml_channels_seen']}",
+        f"  Каналов перенесено:             {stats_iptvx['channels_kept']}",
+        f"    из них с передачами:          {len(titles_with_programme_iptvx)}",
+        f"  Отброшено (не наши/не нужны):   {stats_iptvx['channels_dropped']}",
+        f"  Передач в источнике:            {stats_iptvx['total_programmes']}",
+        f"  Передач сохранено:              {stats_iptvx['kept_programmes']}",
         "",
-        "РАЗМЕРЫ:",
-        f"Исходный GZIP:  {source_compressed_size / 1024 / 1024:.2f} МБ",
-        f"Итоговый GZIP:   {output_compressed_size / 1024 / 1024:.2f} МБ",
-        f"Итоговый XML:   {output_uncompressed_size / 1024 / 1024:.2f} МБ",
+        "ИТОГО ПО ОБОИМ ИСТОЧНИКАМ",
+        f"  Эталонных каналов:              {len(reference_titles)}",
+        f"  Покрыто передачами (всего):     {len(titles_with_programme_total)} ({coverage_ratio_total:.1%})",
+        f"    из них источником 1:          {len(titles_with_programme_epgone)} ({coverage_ratio_epgone:.1%})",
+        f"    добавил источник 2:           {len(titles_with_programme_iptvx)}",
+        f"  Не сопоставлено ни с одним:     {len(unmatched_anywhere)}",
+        f"  Всё ещё без передач:            {len(still_without_programme)}",
+        f"  Каналов в итоговом файле:       {total_channels_kept}",
+        f"  Передач в итоговом файле:       {total_programmes_kept}",
+        "",
+        "РАЗМЕРЫ",
+        f"Источник epg.one (GZIP):   {epgone_source_size / 1024 / 1024:.2f} МБ",
+        f"Источник iptvx.one (GZIP): {iptvx_source_size / 1024 / 1024:.2f} МБ",
+        f"Итоговый GZIP:             {output_compressed_size / 1024 / 1024:.2f} МБ",
+        f"Итоговый XML:              {output_uncompressed_size / 1024 / 1024:.2f} МБ",
+        "",
+        f"Готово: {output_path}",
+        "=" * 55,
     ]
-    if reduction is not None:
-        report_lines.append(
-            f"Сжатие относительно исходного GZIP: {reduction:.1f}%"
-        )
-    report_lines.append("")
-    report_lines.append(f"Готово: {output_path}")
-    report_lines.append("=" * 55)
 
     print()
     for line in report_lines:
@@ -1135,29 +1336,38 @@ def build_lite_epg(source_path, output_path, reference_channels):
     # COVERAGE-ФАЙЛ
     # ========================================================
 
-    coverage_path = os.path.join(
-        output_dir or ".", COVERAGE_FILE
-    )
+    coverage_path = os.path.join(output_dir or ".", COVERAGE_FILE)
     with open(coverage_path, "w", encoding="utf-8") as coverage_file:
         coverage_file.write(
-            f"Источник EPG: {EPG_URL}\n\n"
-            f"Эталонных каналов:             {len(reference_titles)}\n"
-            f"Найдено в epg.one:             {len(matched_reference_titles)} ({coverage_ratio:.1%})\n"
-            f"  - с передачами в окне дат:   {titles_with_programmes_count}\n"
-            f"  - без передач в окне дат:     {len(titles_without_programmes)}\n"
-            f"Не найдено в epg.one:            {len(unmatched_reference_titles)}\n\n"
-            f"КАНАЛЫ ИЗ {REFERENCE_FILE} БЕЗ СОВПАДЕНИЯ В epg.one ({len(unmatched_reference_titles)}):\n"
+            f"Источник 1 (основной): {EPG_URL}\n"
+            f"Источник 2 (дополнительный, только непокрытое источником 1): {IPTVX_EPG_URL}\n\n"
+            f"Эталонных каналов:                 {len(reference_titles)}\n"
+            f"Покрыто передачами (всего):        {len(titles_with_programme_total)} ({coverage_ratio_total:.1%})\n"
+            f"  из них источником 1 (epg.one):   {len(titles_with_programme_epgone)} ({coverage_ratio_epgone:.1%})\n"
+            f"  добавил источник 2 (iptvx.one):  {len(titles_with_programme_iptvx)}\n"
+            f"Не сопоставлено ни с одним:        {len(unmatched_anywhere)}\n"
+            f"Всё ещё без передач (оба источника): {len(still_without_programme)}\n\n"
+            f"КАНАЛЫ ИЗ {REFERENCE_FILE}, НЕ НАЙДЕННЫЕ НИ В ОДНОМ ИСТОЧНИКЕ ({len(unmatched_anywhere)}):\n"
         )
-        for title in unmatched_reference_titles:
+        for title in unmatched_anywhere:
             number = title_to_number.get(title, 0)
             tvg_id = title_to_tvg_id.get(title, '')
             group = title_to_group.get(title, '')
             coverage_file.write(f"  {number}. {title} ({tvg_id}, {group})\n")
 
         coverage_file.write(
-            f"\nКАНАЛЫ ИЗ {REFERENCE_FILE} БЕЗ ЕДИНОЙ ПЕРЕДАЧИ В ЭТОМ ОКНЕ ДАТ ({len(titles_without_programmes)}):\n"
+            f"\nКАНАЛЫ БЕЗ ЕДИНОЙ ПЕРЕДАЧИ В ЭТОМ ОКНЕ ДАТ, ПОСЛЕ ОБОИХ ИСТОЧНИКОВ ({len(still_without_programme)}):\n"
         )
-        for title in titles_without_programmes:
+        for title in still_without_programme:
+            number = title_to_number.get(title, 0)
+            tvg_id = title_to_tvg_id.get(title, '')
+            group = title_to_group.get(title, '')
+            coverage_file.write(f"  {number}. {title} ({tvg_id}, {group})\n")
+
+        coverage_file.write(
+            f"\nКАНАЛЫ, ДОБАВЛЕННЫЕ ИСТОЧНИКОМ 2 (iptvx.one) — {len(covered_by_iptvx)}:\n"
+        )
+        for title in covered_by_iptvx:
             number = title_to_number.get(title, 0)
             tvg_id = title_to_tvg_id.get(title, '')
             group = title_to_group.get(title, '')
@@ -1166,26 +1376,25 @@ def build_lite_epg(source_path, output_path, reference_channels):
         # Размер считаем по НЕтронутому содержимому тега (до удаления
         # icon и до обрезки desc) — чтобы было видно, сколько МБ
         # добавил бы каждый тег целиком, если бы его вообще не резали.
-        # "% объёма" — доля от суммы всех тегов ниже, не от размера файла:
-        # это ориентир, что резать в первую очередь, а не точный бюджет.
+        # Цифры объединяют ОБА источника.
+        raw_tag_bytes = shared_tally["raw_tag_bytes"]
+        final_tag_bytes = shared_tally["final_tag_bytes"]
+        raw_channel_tag_bytes = shared_tally["raw_channel_tag_bytes"]
+        final_channel_tag_bytes = shared_tally["final_channel_tag_bytes"]
+
         total_tag_bytes = sum(
             stats["bytes"] for stats in raw_tag_bytes.values()
         ) or 1
 
-        # Показываем ВСЕ теги, которые в принципе допускает XMLTV внутри
-        # <programme> (KNOWN_PROGRAMME_TAGS), плюс любые нестандартные
-        # теги, которые реально встретились у epg.one, но в этот список
-        # не входят. Тег с 0 раз / 0.00 МБ означает, что в вашем фиде
-        # (в пределах окна дат и ваших каналов) его попросту нет.
         all_tag_names = sorted(
             set(KNOWN_PROGRAMME_TAGS) | set(raw_tag_bytes.keys())
         )
-      
+
         coverage_file.write(
-            "\n\nТЕГИ ПЕРЕДАЧ (в файле: да — остаётся как есть; truncated — остаётся, "
-            "но обрезается до MAX_DESC_CHARS;\n"  "нет — удаляется "
-            "целиком (REMOVED_PROGRAMME_TAGS); 0 раз — тега нет в "
-            "вашем фиде epg.one вообще, резать нечего):\n"
+            "\n\nТЕГИ ПЕРЕДАЧ (оба источника вместе; в файле: да — остаётся как есть; "
+            "truncated — остаётся, но обрезается до MAX_DESC_CHARS;\n"
+            "нет — удаляется целиком (REMOVED_PROGRAMME_TAGS); 0 раз — тега нет ни "
+            "в одном из источников в пределах окна дат и ваших каналов):\n"
         )
         coverage_file.write(
             f"{'тег':<16}{'статус':>10}{'раз':>8}{'было МБ':>13}{'в файле МБ':>13}{'% объёма':>10}"
@@ -1200,7 +1409,7 @@ def build_lite_epg(source_path, output_path, reference_channels):
             raw_mb = stats["bytes"] / 1024 / 1024
             final_mb = final_tag_bytes.get(tag_name, 0) / 1024 / 1024
             share = stats["bytes"] / total_tag_bytes if stats["bytes"] else 0.0
-            description = TAG_DESCRIPTIONS.get(tag_name, "нестандартный тег epg.one")
+            description = TAG_DESCRIPTIONS.get(tag_name, "нестандартный тег")
 
             if tag_name == "desc" and MAX_DESC_CHARS is not None:
                 in_output = "обрезан"
@@ -1215,7 +1424,7 @@ def build_lite_epg(source_path, output_path, reference_channels):
             )
 
         # --------------------------------------------------
-        # То же самое для тегов <channel> (логотип, название, url)
+        # То же самое для тегов <channel> (оба источника вместе)
         # --------------------------------------------------
 
         total_channel_tag_bytes = sum(
@@ -1227,8 +1436,8 @@ def build_lite_epg(source_path, output_path, reference_channels):
         )
 
         coverage_file.write(
-            "\nТЕГИ КАНАЛОВ (для всех перенесённых "
-            f"{channels_kept} каналов):\n"
+            "\nТЕГИ КАНАЛОВ (оба источника вместе, для всех перенесённых "
+            f"{total_channels_kept} каналов):\n"
         )
         coverage_file.write(
             f"{'тег':<16}{'статус':>10}{'раз':>8}{'было МБ':>13}{'в файле МБ':>13}{'% объёма':>10}"
@@ -1243,7 +1452,7 @@ def build_lite_epg(source_path, output_path, reference_channels):
             raw_mb = stats["bytes"] / 1024 / 1024
             final_mb = final_channel_tag_bytes.get(tag_name, 0) / 1024 / 1024
             share = stats["bytes"] / total_channel_tag_bytes if stats["bytes"] else 0.0
-            description = CHANNEL_TAG_DESCRIPTIONS.get(tag_name, "нестандартный тег epg.one")
+            description = CHANNEL_TAG_DESCRIPTIONS.get(tag_name, "нестандартный тег")
             in_output = "нет" if tag_name in REMOVED_CHANNEL_TAGS else "да"
 
             coverage_file.write(
@@ -1252,9 +1461,13 @@ def build_lite_epg(source_path, output_path, reference_channels):
             )
 
         # --------------------------------------------------
-        # ПОЛНЫЙ СОСТАВ ИТОГОВОГО ФАЙЛА — на что уходит каждый байт из
-        # output_uncompressed_size, без пропусков (сумма ниже = 100%).
+        # ПОЛНЫЙ СОСТАВ ИТОГОВОГО ФАЙЛА (оба источника вместе)
         # --------------------------------------------------
+
+        channel_children_bytes = shared_tally["channel_children_bytes"]
+        programme_children_bytes = shared_tally["programme_children_bytes"]
+        output_channel_bytes = shared_tally["output_channel_bytes"]
+        output_programme_bytes = shared_tally["output_programme_bytes"]
 
         programme_structural_bytes = output_programme_bytes - programme_children_bytes
         channel_structural_bytes = output_channel_bytes - channel_children_bytes
@@ -1318,19 +1531,27 @@ def main():
     sync_reference_channels()
     reference_channels = load_reference_channels(REFERENCE_FILE)
 
-    print(f"Скачивание EPG: {EPG_URL}")
-
+    print(f"Скачивание EPG (источник 1): {EPG_URL}")
     if not download_file(EPG_URL, RAW_FILE):
         raise RuntimeError(
-            "Не удалось скачать или проверить исходный EPG. "
+            "Не удалось скачать или проверить основной источник EPG (epg.one). "
+            "Итоговый файл не изменён."
+        )
+
+    print(f"Скачивание EPG (источник 2): {IPTVX_EPG_URL}")
+    if not download_file(IPTVX_EPG_URL, RAW_FILE_IPTVX):
+        raise RuntimeError(
+            "Не удалось скачать или проверить дополнительный источник EPG (iptvx.one). "
             "Итоговый файл не изменён."
         )
 
     try:
-        build_lite_epg(RAW_FILE, OUTPUT_FILE, reference_channels)
+        build_mix_epg(RAW_FILE, RAW_FILE_IPTVX, OUTPUT_FILE, reference_channels)
     finally:
         if os.path.exists(RAW_FILE):
             os.remove(RAW_FILE)
+        if os.path.exists(RAW_FILE_IPTVX):
+            os.remove(RAW_FILE_IPTVX)
 
 
 if __name__ == "__main__":
