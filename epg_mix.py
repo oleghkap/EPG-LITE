@@ -320,6 +320,7 @@ def base_names_compatible_iptvx(source_name, reference_name):
 # (см. MANUAL_ALIASES_NORMALIZED ниже). Пока пусто — пополняется вручную
 # по мере обнаружения несовпадений в epg_mix_coverage.txt.
 MANUAL_ALIASES = {
+    "BCU Media HD OLD": {"BCU Media HD"},
 }
 
 
