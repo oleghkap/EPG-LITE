@@ -29,24 +29,38 @@ EPG-LITE Mix.
          StrahTV, Tviksel, FRESH, Red TV), которых у iptvx.one в
          названии нет, + ручные алиасы MANUAL_ALIASES для каналов,
          которые iptvx.one называет совсем иначе (не просто без
-         приставки бренда).
+         приставки бренда), а также для случаев, когда ОДИН И ТОТ ЖЕ
+         физический канал прописан в вашем плейлисте дважды под разными
+         tvg-id с разными суффиксами типа "OLD" (например, BCU Media HD
+         и BCU Media HD OLD) — такие пары тоже регистрируются как
+         алиасы, чтобы программа дублировалась на оба.
   3. Оставляет только те каналы источников, которые реально есть в
      channels.txt (детали сопоставления — см. match_reference_titles
      для epg.one и match_reference_titles_iptvx для iptvx.one выше).
-  4. Для оставшихся каналов обрезает программы по датам
+  4. ВАЖНО для совместимости с ТВ-плеерами: для каналов, добавленных
+     ИСТОЧНИКОМ 2 (iptvx.one), итоговый <channel id="..."> и
+     <programme channel="..."> переписываются на tvg-id ИЗ ВАШЕГО
+     ПЛЕЙЛИСТА (channels.txt), а не оставляются как собственный
+     внутренний id iptvx.one. Иначе плеер сопоставляет программу с
+     каналом строго по tvg-id из M3U == id в XMLTV, а raw-id iptvx.one
+     (например, "5kanal-ru") с этим tvg-id не совпадает — и часть
+     ТВ-приложений (строгих в этом смысле) просто не покажет программу
+     для таких каналов, хотя данные в файле есть. Подробности — см.
+     process_epg_source(title_to_output_id=...) ниже.
+  5. Для оставшихся каналов обрезает программы по датам
      (DAYS_BEFORE/DAYS_AFTER вокруг текущего дня по Москве — сейчас
      3 дня: вчера/сегодня/завтра) — одно и то же окно для обоих
      источников.
-  5. Удаляет из передач только icon (картинку конкретной
+  6. Удаляет из передач только icon (картинку конкретной
      передачи), а также логотип канала (<icon> внутри <channel> — свои
      логотипы и так подтягиваются из плейлиста). credits, rating,
      star-rating, country, date, episode-num, url сохраняются как есть.
-  6. Обрезает длину <desc> до MAX_DESC_CHARS (сейчас 400 символов).
-  7. Каналы без единой передачи в итоговом окне дат ОСТАЮТСЯ в выводе —
+  7. Обрезает длину <desc> до MAX_DESC_CHARS (сейчас 400 символов).
+  8. Каналы без единой передачи в итоговом окне дат ОСТАЮТСЯ в выводе —
      просто отдельно считаются и показываются в статистике и в
      COVERAGE_FILE, чтобы было видно масштаб проблемы, без выбрасывания
      таких каналов.
-  8. Оба источника пишутся в ОДИН итоговый epg_mix.xml.gz (сначала блок
+  9. Оба источника пишутся в ОДИН итоговый epg_mix.xml.gz (сначала блок
      epg.one, затем добавочный блок iptvx.one — порядок тегов внутри
      <tv>...</tv> для XMLTV не важен, плееры сопоставляют по id).
 """
@@ -309,16 +323,27 @@ def base_names_compatible_iptvx(source_name, reference_name):
     return True
 
 
-# Ручные алиасы для каналов, у которых iptvx.one использует совершенно
-# другое базовое название (не просто другой маркер качества/страны/
-# провайдерской приставки — для приставок есть отдельный общий механизм,
-# см. PROVIDER_PREFIXES выше) — автоматическое сопоставление по имени тут
-# в принципе не может сработать. Используется ТОЛЬКО для iptvx.one
-# (эталонный список остаётся как есть для epg.one). Можно писать ключи и
-# значения как угодно (с большой буквы, с суффиксом качества) — при
-# старте они автоматически приводятся к нормализованному базовому виду
-# (см. MANUAL_ALIASES_NORMALIZED ниже). Пока пусто — пополняется вручную
-# по мере обнаружения несовпадений в epg_mix_coverage.txt.
+# Ручные алиасы для iptvx.one. Используются для двух разных ситуаций
+# (ключ и значение можно писать как угодно — с большой буквы, с
+# суффиксом качества — при старте они автоматически приводятся к
+# нормализованному базовому виду, см. MANUAL_ALIASES_NORMALIZED ниже):
+#
+#   1. Канал, который iptvx.one называет совершенно другим базовым
+#      словом (не просто другой маркер качества/страны/провайдерской
+#      приставки — для приставок есть отдельный общий механизм, см.
+#      PROVIDER_PREFIXES выше): ключ — название ровно как в вашем
+#      плейлисте, значение — название(я), под которым(и) канал известен
+#      у iptvx.one.
+#
+#   2. Один и тот же физический канал прописан в вашем плейлисте ДВАЖДЫ
+#      под РАЗНЫМИ tvg-id с разными суффиксами (например, из-за
+#      переименования канала провайдером — "BCU Media HD" и
+#      "BCU Media HD OLD"): ключ — вторая (дублирующая) запись, значение
+#      — основная запись, под которой канал реально находится у
+#      iptvx.one. Тогда программа дублируется на оба tvg-id.
+#
+# Пополняется вручную по мере обнаружения несовпадений/дублей в
+# epg_mix_coverage.txt.
 MANUAL_ALIASES = {
     "BCU Media HD OLD": {"BCU Media HD"},
 }
@@ -591,8 +616,8 @@ def build_iptvx_base_name_index(channels):
         названии нет (например, "PG Insomnia HD" -> ключ ещё и под
         "insomnia");
       - ручные алиасы из MANUAL_ALIASES_NORMALIZED — для каналов,
-        которые iptvx.one называет совсем иначе (не просто без
-        приставки бренда).
+        которые iptvx.one называет совсем иначе, и для дублей вида
+        "канал OLD" -> "канал".
     Основной ключ (с приставкой, если она есть) тоже остаётся
     зарегистрированным — на случай, если для какого-то канала iptvx.one
     вдруг сохраняет её."""
@@ -924,6 +949,7 @@ def process_epg_source(
     shared_tally,
     window_start,
     window_end,
+    title_to_output_id=None,
 ):
     """
     Стримит один источник EPG (gzip XMLTV), отбирает <channel>/<programme>
@@ -942,6 +968,23 @@ def process_epg_source(
     ВСЕХ источников. Для второго источника передаётся False — повторно
     корневой тег не пишется, все его элементы попадают внутрь уже
     открытого корня первого источника.
+
+    title_to_output_id: словарь "название из channels.txt -> tvg-id
+    этого же названия из вашего плейлиста". Если передан, итоговый
+    <channel id="..."> и <programme channel="..."> для совпавших
+    названий переписываются на эти tvg-id — ВМЕСТО собственного id
+    источника. Это нужно для второго (дополнительного) источника:
+    если оставить его собственный id как есть, он не совпадёт с
+    tvg-id, который реально прописан в вашем M3U-плейлисте, и
+    некоторые строгие ТВ-плееры (сопоставляющие программу с каналом
+    только по tvg-id == id) просто не покажут программу для такого
+    канала — именно это и происходило. Для основного источника
+    (epg.one) параметр не передаётся (остаётся None) — его id и так
+    совпадает с tvg-id из плейлиста по построению (см.
+    match_reference_titles, шаг 1), переписывать нечего. Если у
+    совпавших названий вообще нет tvg-id в плейлисте, используется
+    исходный id источника как раньше (резерв на случай сопоставления
+    по имени на стороне плеера).
 
     shared_tally: общий (для всех источников) словарь аккумуляторов для
     диагностики СОСТАВА итогового файла (байты по тегам и т.п.) — это
@@ -967,6 +1010,7 @@ def process_epg_source(
         "kept_channel_ids": set(),
         "matched_reference_titles": set(),
         "channel_id_to_titles": {},
+        "channel_id_to_output_ids": {},
         "channels_with_kept_programme": set(),
     }
 
@@ -1021,6 +1065,29 @@ def process_epg_source(
                         stats["channel_id_to_titles"].setdefault(channel_id, set()).update(matched_titles)
                         stats["matched_reference_titles"].update(matched_titles)
                         stats["channels_kept"] += 1
+
+                        # Какой id реально попадёт в итоговый файл для
+                        # этого channel_id источника: если задан
+                        # title_to_output_id, берём tvg-id из плейлиста
+                        # для совпавших названий (может быть несколько
+                        # РАЗНЫХ tvg-id у одного физического канала —
+                        # тогда ниже будет записано несколько копий);
+                        # если ни у одного совпавшего названия нет
+                        # tvg-id (пусто) — используем id источника как
+                        # раньше (резерв под сопоставление по имени).
+                        if title_to_output_id is not None:
+                            output_ids = {
+                                title_to_output_id.get(matched_title)
+                                for matched_title in matched_titles
+                                if title_to_output_id.get(matched_title)
+                            }
+                        else:
+                            output_ids = set()
+
+                        if not output_ids:
+                            output_ids = {channel_id}
+
+                        stats["channel_id_to_output_ids"].setdefault(channel_id, set()).update(output_ids)
 
                         for child in element:
                             child_tag = local_name(child.tag)
@@ -1083,14 +1150,30 @@ def process_epg_source(
                                 shared_tally["programme_children_bytes"] += child_bytes
 
                 if keep_element:
-                    serialized_element = ET.tostring(
-                        element, encoding="utf-8", short_empty_elements=True,
-                    )
-                    if tag == "channel":
-                        shared_tally["output_channel_bytes"] += len(serialized_element)
-                    elif tag == "programme":
-                        shared_tally["output_programme_bytes"] += len(serialized_element)
-                    output.write(serialized_element)
+                    # channel_id здесь — исходный id ИСТОЧНИКА (для
+                    # <channel> это его собственный "id", для
+                    # <programme> — его собственный "channel"); output_ids
+                    # — на что он переписывается в итоговом файле (может
+                    # быть несколько значений, если несколько разных
+                    # tvg-id из плейлиста указывают на один и тот же
+                    # физический канал источника — тогда пишем копию
+                    # элемента под каждый).
+                    output_ids = stats["channel_id_to_output_ids"].get(channel_id, {channel_id})
+
+                    for output_id in sorted(output_ids):
+                        if tag == "channel":
+                            element.set("id", output_id)
+                        elif tag == "programme":
+                            element.set("channel", output_id)
+
+                        serialized_element = ET.tostring(
+                            element, encoding="utf-8", short_empty_elements=True,
+                        )
+                        if tag == "channel":
+                            shared_tally["output_channel_bytes"] += len(serialized_element)
+                        elif tag == "programme":
+                            shared_tally["output_programme_bytes"] += len(serialized_element)
+                        output.write(serialized_element)
 
                 if root_element is not None:
                     root_element.remove(element)
@@ -1111,6 +1194,14 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     reference_titles = [channel["title"] for channel in reference_channels]
     by_name, by_base_name, by_tvg_id = build_reference_index(reference_channels)
     by_base_name_iptvx = build_iptvx_base_name_index(reference_channels)
+
+    # Нужен заранее (до обработки источника 2): переписывание id для
+    # каналов от iptvx.one на tvg-id из плейлиста, см.
+    # process_epg_source(title_to_output_id=...).
+    title_to_tvg_id = {
+        channel["title"]: (channel.get("tvg_id") or "").strip()
+        for channel in reference_channels
+    }
 
     today = datetime.now(MOSCOW).date()
 
@@ -1168,7 +1259,9 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
 
             # --------------------------------------------------
             # ИСТОЧНИК 1 (основной): epg.one — логика сопоставления та
-            # же, что в epg_lite.py, без изменений.
+            # же, что в epg_lite.py, без изменений. title_to_output_id
+            # не передаём — id и так совпадает с tvg-id из плейлиста
+            # по построению (см. match_reference_titles, шаг 1).
             # --------------------------------------------------
             print()
             print(f"Источник 1 (основной): {EPG_URL}")
@@ -1197,7 +1290,11 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
 
             # --------------------------------------------------
             # ИСТОЧНИК 2 (дополнительный): iptvx.one — только для
-            # каналов, не покрытых источником 1.
+            # каналов, не покрытых источником 1. title_to_output_id
+            # передаём — итоговый id переписывается на tvg-id из
+            # плейлиста (см. process_epg_source), иначе ТВ-плееры,
+            # сопоставляющие строго по tvg-id == id, не покажут
+            # программу для таких каналов.
             # --------------------------------------------------
             print(f"Источник 2 (дополнительный): {IPTVX_EPG_URL}")
             print(f"Каналов, не покрытых источником 1 (цель для источника 2): {len(remaining_titles)}")
@@ -1213,6 +1310,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
                 shared_tally=shared_tally,
                 window_start=window_start,
                 window_end=window_end,
+                title_to_output_id=title_to_tvg_id,
             )
 
             if closing_tag is None:
@@ -1269,10 +1367,6 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     title_to_number = {
         channel["title"]: number
         for number, channel in enumerate(reference_channels, start=1)
-    }
-    title_to_tvg_id = {
-        channel["title"]: (channel.get("tvg_id") or "").strip()
-        for channel in reference_channels
     }
 
     titles_with_programme_iptvx = {
