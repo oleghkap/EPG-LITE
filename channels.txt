@@ -21,7 +21,7 @@
 19   | Суббота! HD                             | 2288                             | Мой Выбор     
 20   | Твое ТВ HD                              | 5441                             | Мой Выбор     
 21   | Ю ТВ orig                               | 898                              | Мой Выбор     
-22   | Amedia Premium HD                       | 1372                             | Мой Выбор     
+22   | Amedia Premium HD orig                  | 1372                             | Мой Выбор     
 23   | VeleS 60fps                             | 8760                             | Мой Выбор     
 24   | Блокбастер HD                           | 2832                             | Мой Выбор     
 25   | Дом Кино Премиум HD                     | 2020                             | Мой Выбор     
@@ -263,7 +263,7 @@
 261  | Amedia Hit orig                         | 2007                             | Кино          
 262  | Amedia Premium                          | 1372                             | Кино          
 263  | Amedia Premium FHD orig                 | 1372                             | Кино          
-264  | Amedia Premium HD orig                  | 1372                             | Кино          
+264  | Amedia Premium HD                       | 1372                             | Кино          
 265  | BCU Action HDR                          | 4748                             | Кино          
 266  | BCU Biography HDR                       | 11880                            | Кино          
 267  | BCU Catastrophe HDR                     | 4749                             | Кино          
@@ -274,7 +274,7 @@
 272  | BCU Criminal HDR                        | 4769                             | Кино          
 273  | BCU Family HDR                          | bcu-family-hdr                   | Кино          
 274  | BCU Fantastic HD                        | 4753                             | Кино          
-275  | BCU Fantasy HDR                         | bcu-fantasy                      | Кино          
+275  | BCU Fantasy HDR                         | bcu-fantasy-hdr                  | Кино          
 276  | BCU FilMystic HD                        | 4754                             | Кино          
 277  | BCU History HDR                         | 4755                             | Кино          
 278  | BCU Kinorating HDR                      | 4758                             | Кино          
