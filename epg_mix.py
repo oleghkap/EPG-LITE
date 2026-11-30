@@ -355,6 +355,8 @@ def base_names_compatible_iptvx(source_name, reference_name):
 # epg_mix_coverage.txt.
 MANUAL_ALIASES = {
     "BCU Media HD OLD": {"BCU Media HD"},
+    "ESPNU HD US": {"ESPN U HD"},
+    "FilmUA Drama UA": {"Film.Ua Drama"},
 }
 
 
