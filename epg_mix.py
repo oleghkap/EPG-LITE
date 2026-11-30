@@ -353,6 +353,7 @@ def base_names_compatible_iptvx(source_name, reference_name):
 #
 # Пополняется вручную по мере обнаружения несовпадений/дублей в
 # epg_mix_coverage.txt.
+
 MANUAL_ALIASES = {
     "BCU Media HD OLD": {"BCU Media HD"},
     "ESPNU HD US": {"ESPN U HD"},
@@ -760,6 +761,83 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
 
 
 # ============================================================
+# ПОИСК КАНДИДАТОВ ДЛЯ MANUAL_ALIASES В IPTVX.ONE
+# ============================================================
+
+STOP_WORDS_FOR_CANDIDATES = {
+    "tv", "тв", "channel", "канал", "hd", "fhd", "uhd", "4k", "orig",
+    "sd", "plus", "live", "sport", "sports", "спорт", "кино", "cinema",
+    "movie", "movies", "music", "музыка", "news", "новости", "kids",
+    "детский", "the", "and", "of", "in", "on", "for", "new",
+    "ru", "ua", "us", "uk", "gb", "de", "it", "fr", "es", "tr", "pl", "by", "kz",
+}
+
+
+def extract_keywords(value):
+    clean = strip_country_suffix(strip_country_prefix(strip_provider_prefix(value)))
+    base = normalize_base_name(clean)
+    words = {
+        word for word in base.split()
+        if len(word) >= 2 and word not in STOP_WORDS_FOR_CANDIDATES and not word.isdigit()
+    }
+    return words
+
+
+def find_iptvx_candidates(unmatched_titles, iptvx_catalog):
+    """
+    Для каждого непокрытого канала ищет в каталоге iptvx.one (только среди
+    каналов, у которых есть хотя бы 1 передача в окне дат) похожие варианты
+    по пересечению ключевых слов и совместимости стран.
+    """
+    word_to_ids = defaultdict(set)
+    for ch_id, info in iptvx_catalog.items():
+        if info["programmes"] == 0:
+            continue
+        for name in info["names"]:
+            for kw in extract_keywords(name):
+                word_to_ids[kw].add(ch_id)
+
+    suggestions = []
+
+    for title in unmatched_titles:
+        ref_keywords = extract_keywords(title)
+        if not ref_keywords:
+            continue
+
+        ref_countries = edge_country_codes(title)
+        candidate_scores = defaultdict(int)
+
+        for kw in ref_keywords:
+            for ch_id in word_to_ids.get(kw, ()):
+                candidate_scores[ch_id] += 1
+
+        if not candidate_scores:
+            continue
+
+        valid_candidates = []
+        for ch_id, score in candidate_scores.items():
+            info = iptvx_catalog[ch_id]
+            compatible_name = None
+            for src_name in info["names"]:
+                src_countries = edge_country_codes(src_name)
+                if not (ref_countries and src_countries and ref_countries.isdisjoint(src_countries)):
+                    compatible_name = src_name
+                    break
+
+            if compatible_name:
+                ratio = score / len(ref_keywords)
+                if ratio >= 0.5 or score >= 2:
+                    valid_candidates.append((score, ratio, info["programmes"], ch_id, compatible_name))
+
+        if valid_candidates:
+            valid_candidates.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+            top = valid_candidates[:3]
+            suggestions.append((title, top))
+
+    return suggestions
+
+
+# ============================================================
 # DOWNLOAD EPG
 # ============================================================
 
@@ -966,6 +1044,7 @@ def process_epg_source(
     window_start,
     window_end,
     title_to_output_id=None,
+    collect_catalog=False,
 ):
     """
     Стримит один источник EPG (gzip XMLTV), отбирает <channel>/<programme>
@@ -1013,6 +1092,7 @@ def process_epg_source(
     """
     stats = {
         "xml_channels_seen": 0,
+        "catalog": defaultdict(lambda: {"names": [], "programmes": 0}),
         "channels_kept": 0,
         "channels_dropped": 0,
         "total_programmes": 0,
@@ -1066,6 +1146,11 @@ def process_epg_source(
                     stats["xml_channels_seen"] += 1
                     channel_id = element.get("id", "").strip()
                     display_names = get_display_names(element)
+                  
+                   if collect_catalog and channel_id and display_names:
+                        for dn in display_names:
+                            if dn not in stats["catalog"][channel_id]["names"]:
+                                stats["catalog"][channel_id]["names"].append(dn)
 
                     matched_titles = match_titles_fn(channel_id, display_names)
 
@@ -1127,21 +1212,25 @@ def process_epg_source(
                     stats["total_programmes"] += 1
                     channel_id = element.get("channel", "").strip()
 
+                    start, stop = get_programme_times(element)
+                    in_window = (
+                        start is not None
+                        and programme_is_in_window(start, stop, window_start, window_end)
+                    )
+
+                    if collect_catalog and in_window and channel_id in stats["catalog"]:
+                        stats["catalog"][channel_id]["programmes"] += 1
+
                     if channel_id not in stats["kept_channel_ids"]:
                         keep_element = False
                         stats["removed_unmatched_channel"] += 1
 
                     else:
-                        start, stop = get_programme_times(element)
-
                         if start is None:
                             stats["invalid_dates"] += 1
                             keep_element = False
                         else:
-                            keep_element = programme_is_in_window(
-                                start, stop, window_start, window_end
-                            )
-
+                            keep_element = in_window
                             if not keep_element:
                                 stats["removed_by_window"] += 1
 
@@ -1327,7 +1416,9 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
                 window_start=window_start,
                 window_end=window_end,
                 title_to_output_id=title_to_tvg_id,
+                collect_catalog=True,
             )
+
 
             if closing_tag is None:
                 raise ValueError("Не найден корневой элемент XMLTV в источнике epg.one.")
@@ -1418,7 +1509,10 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         titles_with_programme_iptvx,
         key=lambda title: title_to_number.get(title, 0),
     )
-
+    alias_suggestions = find_iptvx_candidates(
+        still_without_programme,
+        stats_iptvx["catalog"],
+    )
     coverage_ratio_total = (
         len(titles_with_programme_total) / len(reference_titles)
         if reference_titles
@@ -1557,6 +1651,16 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         coverage_file.write(
             f"\nКАНАЛЫ, ДОБАВЛЕННЫЕ ИСТОЧНИКОМ 2 (iptvx.one) — {len(covered_by_iptvx)}:\n"
         )
+        coverage_file.write(
+            f"\nПОДСКАЗКИ ДЛЯ MANUAL_ALIASES (похожие каналы с передачами в iptvx.one — {len(alias_suggestions)}):\n"
+        )
+        for title, candidates in alias_suggestions:
+            number = title_to_number.get(title, 0)
+            cand_str = "; ".join(
+                f'"{name}" (id: {ch_id}, передач: {prog_cnt})'
+                for _, _, prog_cnt, ch_id, name in candidates
+            )
+            coverage_file.write(f"  {number}. {title} -> {cand_str}\n")
         for title in covered_by_iptvx:
             number = title_to_number.get(title, 0)
             tvg_id = title_to_tvg_id.get(title, '')
