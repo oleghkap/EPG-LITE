@@ -1147,7 +1147,7 @@ def process_epg_source(
                     channel_id = element.get("id", "").strip()
                     display_names = get_display_names(element)
                   
-                   if collect_catalog and channel_id and display_names:
+                if collect_catalog and channel_id and display_names:
                         for dn in display_names:
                             if dn not in stats["catalog"][channel_id]["names"]:
                                 stats["catalog"][channel_id]["names"].append(dn)
