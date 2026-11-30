@@ -195,7 +195,7 @@ COUNTRY_PREFIX_RE = re.compile(
     re.IGNORECASE,
 )
 COUNTRY_SUFFIX_RE = re.compile(
-    rf"\s+(?:{COUNTRY_CODES})\s*$",
+    rf"\s*[\[\(]?\s*(?:{COUNTRY_CODES})\s*[\]\)]?\s*$",
     re.IGNORECASE,
 )
 
@@ -257,8 +257,8 @@ def edge_country_codes(value):
         value,
         re.IGNORECASE,
     )
-    suffix = re.search(
-        rf"\s+({COUNTRY_CODES})$",
+        suffix = re.search(
+        rf"\s*[\[\(]?\s*({COUNTRY_CODES})\s*[\]\)]?$",
         value,
         re.IGNORECASE,
     )
