@@ -360,7 +360,6 @@ MANUAL_ALIASES = {
 }
 
 def _normalized_manual_aliases(raw_aliases):
-def _normalized_manual_aliases(raw_aliases):
     normalized = {}
 
     for key, values in raw_aliases.items():
