@@ -257,7 +257,7 @@ def edge_country_codes(value):
         value,
         re.IGNORECASE,
     )
-        suffix = re.search(
+    suffix = re.search(
         rf"\s*[\[\(]?\s*({COUNTRY_CODES})\s*[\]\)]?$",
         value,
         re.IGNORECASE,
