@@ -1152,7 +1152,7 @@ def process_epg_source(
                             if dn not in stats["catalog"][channel_id]["names"]:
                                 stats["catalog"][channel_id]["names"].append(dn)
 
-                 matched_titles = match_titles_fn(channel_id, display_names)
+                     matched_titles = match_titles_fn(channel_id, display_names)
 
                     if title_filter is not None:
                         matched_titles = matched_titles & title_filter
