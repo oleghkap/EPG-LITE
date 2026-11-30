@@ -1651,6 +1651,12 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         coverage_file.write(
             f"\nКАНАЛЫ, ДОБАВЛЕННЫЕ ИСТОЧНИКОМ 2 (iptvx.one) — {len(covered_by_iptvx)}:\n"
         )
+        for title in covered_by_iptvx:
+            number = title_to_number.get(title, 0)
+            tvg_id = title_to_tvg_id.get(title, '')
+            group = title_to_group.get(title, '')
+            coverage_file.write(f"  {number}. {title} ({tvg_id}, {group})\n")
+
         coverage_file.write(
             f"\nПОДСКАЗКИ ДЛЯ MANUAL_ALIASES (похожие каналы с передачами в iptvx.one — {len(alias_suggestions)}):\n"
         )
@@ -1661,11 +1667,6 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
                 for _, _, prog_cnt, ch_id, name in candidates
             )
             coverage_file.write(f"  {number}. {title} -> {cand_str}\n")
-        for title in covered_by_iptvx:
-            number = title_to_number.get(title, 0)
-            tvg_id = title_to_tvg_id.get(title, '')
-            group = title_to_group.get(title, '')
-            coverage_file.write(f"  {number}. {title} ({tvg_id}, {group})\n")
 
         # Размер считаем по НЕтронутому содержимому тега (до удаления
         # icon и до обрезки desc) — чтобы было видно, сколько МБ
