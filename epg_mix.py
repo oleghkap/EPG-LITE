@@ -63,6 +63,15 @@ EPG-LITE Mix.
   9. Оба источника пишутся в ОДИН итоговый epg_mix.xml.gz (сначала блок
      epg.one, затем добавочный блок iptvx.one — порядок тегов внутри
      <tv>...</tv> для XMLTV не важен, плееры сопоставляют по id).
+
+Диагностика (epg_mix_coverage.txt) последовательно различает ДВЕ единицы
+счёта, чтобы не путать:
+  - "названия" — строки из вашего channels.txt (как в epg_lite_coverage.txt:
+    "Найдено в epg.one: N");
+  - "потоки" — физические теги <channel> в сыром фиде источника
+    (channel_id/tvg-id). Один поток источника может покрывать несколько
+    названий (дубли вида "канал" / "канал orig" под одним tvg-id), поэтому
+    эти два числа могут не совпадать — и это нормально, просто про разное.
 """
 
 import gzip
@@ -1357,7 +1366,9 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         raise
 
     # ========================================================
-    # ПОКРЫТИЕ КАНАЛОВ (СУММАРНО ПО ОБОИМ ИСТОЧНИКАМ)
+    # ПОКРЫТИЕ (СУММАРНО ПО ОБОИМ ИСТОЧНИКАМ) — две раздельные единицы
+    # счёта: "названия" (строки из channels.txt) и "потоки" (теги
+    # <channel> в сыром фиде источника). См. пояснение в начале файла.
     # ========================================================
 
     title_to_group = {
@@ -1376,7 +1387,18 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     }
     titles_with_programme_total = titles_with_programme_epgone | titles_with_programme_iptvx
 
-    matched_any_source = stats_epgone["matched_reference_titles"] | stats_iptvx["matched_reference_titles"]
+    # Названия, сопоставленные каждому источнику (независимо от того,
+    # нашлась ли реально передача в окне дат) — это "Найдено в
+    # источнике N" в стиле epg_lite_coverage.txt.
+    matched_titles_epgone = stats_epgone["matched_reference_titles"]
+    titles_without_programme_epgone = matched_titles_epgone - titles_with_programme_epgone
+    unmatched_titles_epgone = set(reference_titles) - matched_titles_epgone
+
+    matched_titles_iptvx = stats_iptvx["matched_reference_titles"]
+    titles_without_programme_iptvx = matched_titles_iptvx - titles_with_programme_iptvx
+    unmatched_titles_iptvx = remaining_titles - matched_titles_iptvx
+
+    matched_any_source = matched_titles_epgone | matched_titles_iptvx
     unmatched_anywhere = sorted(
         set(reference_titles) - matched_any_source,
         key=lambda title: title_to_number.get(title, 0),
@@ -1396,8 +1418,13 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         else 0
     )
     coverage_ratio_epgone = (
-        len(titles_with_programme_epgone) / len(reference_titles)
+        len(matched_titles_epgone) / len(reference_titles)
         if reference_titles
+        else 0
+    )
+    coverage_ratio_iptvx = (
+        len(matched_titles_iptvx) / len(remaining_titles)
+        if remaining_titles
         else 0
     )
 
@@ -1429,31 +1456,39 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         f"Обрезка desc: {MAX_DESC_CHARS if MAX_DESC_CHARS else 'выключена'} символов",
         "",
         "ИСТОЧНИК 1 (основной): epg.one",
-        f"  Каналов в источнике:            {stats_epgone['xml_channels_seen']}",
-        f"  Каналов перенесено:             {stats_epgone['channels_kept']}",
-        f"    из них с передачами:          {len(titles_with_programme_epgone)}",
-        f"  Отброшено (не наши):            {stats_epgone['channels_dropped']}",
-        f"  Передач в источнике:            {stats_epgone['total_programmes']}",
-        f"  Передач сохранено:              {stats_epgone['kept_programmes']}",
+        f"  Названий из {REFERENCE_FILE} найдено: {len(matched_titles_epgone)} ({coverage_ratio_epgone:.1%})",
+        f"    - с передачами в окне дат:          {len(titles_with_programme_epgone)}",
+        f"    - без передач в окне дат:           {len(titles_without_programme_epgone)}",
+        f"  Названий не найдено:                  {len(unmatched_titles_epgone)}",
+        f"  Потоков (тегов <channel>) в источнике: {stats_epgone['xml_channels_seen']}",
+        f"  Потоков перенесено:                   {stats_epgone['channels_kept']}",
+        f"    из них с передачами:                {len(stats_epgone['channels_with_kept_programme'])}",
+        f"  Потоков отброшено (не наши):          {stats_epgone['channels_dropped']}",
+        f"  Передач в источнике:                  {stats_epgone['total_programmes']}",
+        f"  Передач сохранено:                    {stats_epgone['kept_programmes']}",
         "",
         "ИСТОЧНИК 2 (дополнительный, только непокрытое источником 1): iptvx.one",
-        f"  Нужно было покрыть каналов:     {len(remaining_titles)}",
-        f"  Каналов в источнике:            {stats_iptvx['xml_channels_seen']}",
-        f"  Каналов перенесено:             {stats_iptvx['channels_kept']}",
-        f"    из них с передачами:          {len(titles_with_programme_iptvx)}",
-        f"  Отброшено (не наши/не нужны):   {stats_iptvx['channels_dropped']}",
-        f"  Передач в источнике:            {stats_iptvx['total_programmes']}",
-        f"  Передач сохранено:              {stats_iptvx['kept_programmes']}",
+        f"  Нужно было покрыть названий:          {len(remaining_titles)}",
+        f"  Названий найдено:                     {len(matched_titles_iptvx)} ({coverage_ratio_iptvx:.1%})",
+        f"    - с передачами в окне дат:          {len(titles_with_programme_iptvx)}",
+        f"    - без передач в окне дат:           {len(titles_without_programme_iptvx)}",
+        f"  Названий не найдено:                  {len(unmatched_titles_iptvx)}",
+        f"  Потоков (тегов <channel>) в источнике: {stats_iptvx['xml_channels_seen']}",
+        f"  Потоков перенесено:                   {stats_iptvx['channels_kept']}",
+        f"    из них с передачами:                {len(stats_iptvx['channels_with_kept_programme'])}",
+        f"  Потоков отброшено (не наши/не нужны): {stats_iptvx['channels_dropped']}",
+        f"  Передач в источнике:                  {stats_iptvx['total_programmes']}",
+        f"  Передач сохранено:                    {stats_iptvx['kept_programmes']}",
         "",
-        "ИТОГО ПО ОБОИМ ИСТОЧНИКАМ",
-        f"  Эталонных каналов:              {len(reference_titles)}",
-        f"  Покрыто передачами (всего):     {len(titles_with_programme_total)} ({coverage_ratio_total:.1%})",
-        f"    из них источником 1:          {len(titles_with_programme_epgone)} ({coverage_ratio_epgone:.1%})",
-        f"    добавил источник 2:           {len(titles_with_programme_iptvx)}",
-        f"  Не сопоставлено ни с одним:     {len(unmatched_anywhere)}",
-        f"  Всё ещё без передач:            {len(still_without_programme)}",
-        f"  Каналов в итоговом файле:       {total_channels_kept}",
-        f"  Передач в итоговом файле:       {total_programmes_kept}",
+        "ИТОГО ПО ОБОИМ ИСТОЧНИКАМ (названия из channels.txt)",
+        f"  Эталонных названий:                   {len(reference_titles)}",
+        f"  Покрыто передачами (всего):           {len(titles_with_programme_total)} ({coverage_ratio_total:.1%})",
+        f"    из них источником 1:                {len(titles_with_programme_epgone)}",
+        f"    добавил источник 2:                 {len(titles_with_programme_iptvx)}",
+        f"  Не сопоставлено ни с одним источником: {len(unmatched_anywhere)}",
+        f"  Сопоставлены, но без передач:          {len(still_without_programme)}",
+        f"  Потоков в итоговом файле (суммарно):   {total_channels_kept}",
+        f"  Передач в итоговом файле:              {total_programmes_kept}",
         "",
         "РАЗМЕРЫ",
         f"Источник epg.one (GZIP):   {epgone_source_size / 1024 / 1024:.2f} МБ",
@@ -1476,11 +1511,22 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     coverage_path = os.path.join(output_dir or ".", COVERAGE_FILE)
     with open(coverage_path, "w", encoding="utf-8") as coverage_file:
         coverage_file.write(
-            f"Источник 1 (основной): {EPG_URL}\n"
+            f"Источник 1 (основной): {EPG_URL}\n\n"
+            f"Эталонных названий ({REFERENCE_FILE}): {len(reference_titles)}\n"
+            f"Найдено в источнике 1:    {len(matched_titles_epgone)} ({coverage_ratio_epgone:.1%})\n"
+            f"  - с передачами:         {len(titles_with_programme_epgone)}\n"
+            f"  - без передач:         {len(titles_without_programme_epgone)}\n"
+            f"Не найдено в источнике 1: {len(unmatched_titles_epgone)}\n\n"
             f"Источник 2 (дополнительный, только непокрытое источником 1): {IPTVX_EPG_URL}\n\n"
-            f"Эталонных каналов:                 {len(reference_titles)}\n"
+            f"Нужно было покрыть:       {len(remaining_titles)}\n"
+            f"Найдено в источнике 2:    {len(matched_titles_iptvx)} ({coverage_ratio_iptvx:.1%})\n"
+            f"  - с передачами:         {len(titles_with_programme_iptvx)}\n"
+            f"  - без передач:         {len(titles_without_programme_iptvx)}\n"
+            f"Не найдено в источнике 2: {len(unmatched_titles_iptvx)}\n\n"
+            f"ИТОГО ПО ОБОИМ ИСТОЧНИКАМ\n"
+            f"Эталонных названий:                {len(reference_titles)}\n"
             f"Покрыто передачами (всего):        {len(titles_with_programme_total)} ({coverage_ratio_total:.1%})\n"
-            f"  из них источником 1 (epg.one):   {len(titles_with_programme_epgone)} ({coverage_ratio_epgone:.1%})\n"
+            f"  из них источником 1 (epg.one):   {len(titles_with_programme_epgone)}\n"
             f"  добавил источник 2 (iptvx.one):  {len(titles_with_programme_iptvx)}\n"
             f"Не сопоставлено ни с одним:        {len(unmatched_anywhere)}\n"
             f"Всё ещё без передач (оба источника): {len(still_without_programme)}\n\n"
