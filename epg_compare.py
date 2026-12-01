@@ -178,7 +178,7 @@ def load_reference_channels(path):
         raise RuntimeError(f"Не найден {path}.")
 
     channels = []
-    idx1, idx2, idx3 = 1, 2, 3
+    idx0, idx1, idx2, idx3 = 0, 1, 2, 3
     with file_path.open("r", encoding="utf-8-sig") as file:
         for line_number, raw_line in enumerate(file, start=1):
             line = raw_line.strip()
@@ -192,7 +192,8 @@ def load_reference_channels(path):
             if len(columns) < 2 or not columns[idx1]:
                 continue
             channels.append({
-                "num": int(columns[0]),
+                "num": int(columns[idx0]),
+
                 "title": columns[idx1],
                 "tvg_id": columns[idx2] if len(columns) > 2 else "",
                 "group": columns[idx3] if len(columns) > 3 else "",
