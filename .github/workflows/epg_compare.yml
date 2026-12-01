@@ -1,0 +1,50 @@
+name: EPG Compare
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  find-aliases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run EPG Compare
+        run: python epg_compare.py
+
+      - name: Commit and Push Compare files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add epg_compare_report.txt
+
+          if git diff --cached --quiet; then
+            echo "No changes in Compare files."
+            exit 0
+          fi
+
+          git commit -m "Update Compare files [skip ci]"
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+
+            if git push origin HEAD:main; then
+              echo "Compare files successfully pushed."
+              exit 0
+            fi
+
+            echo "Push attempt $attempt failed."
+
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            fi
+          done
+
+          echo "Failed to push Compare files after 3 attempts."
+          exit 1
