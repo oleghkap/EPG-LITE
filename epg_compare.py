@@ -109,13 +109,25 @@ def normalize_name(value):
     return re.sub(r"\s+", " ", value).strip()
 
 
+SERVICE_BRACKETS_RE = re.compile(
+    r"\(\s*(?:50|60|50\s*fps|60\s*fps|ориг|orig|резерв|тест|test|без\s+гарантии|hevc|h\.?265|4k|uhd|fhd|hd|sd)\s*\)",
+    re.IGNORECASE,
+)
+
+
+def strip_service_brackets(value):
+    return SERVICE_BRACKETS_RE.sub(" ", value or "")
+
+
 def normalize_base_name(value):
-    value = re.sub(r"\b(?:hd|fhd|uhd)\s+(?:50|60)\b", " ", value or "", flags=re.IGNORECASE)
+    value = strip_service_brackets(value)
+    value = re.sub(r"\b(?:hd|fhd|uhd)\s+(?:50|60)\b", " ", value, flags=re.IGNORECASE)
     return normalize_name(QUALITY_RE.sub(" ", value))
 
 
 def strip_country_prefix(value):
-    return COUNTRY_PREFIX_RE.sub("", value or "").strip()
+    value = re.sub(r"^(?:РФ|РУС|УКР|БЕЛ|КАЗ)\s*[-–—:]\s*", "", value or "", flags=re.IGNORECASE)
+    return COUNTRY_PREFIX_RE.sub("", value).strip()
 
 
 def strip_country_suffix(value):
