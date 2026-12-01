@@ -938,10 +938,20 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     with gzip.open(output_path, "rb") as out_f:
         output_uncompressed_size = sum(len(c) for c in iter(lambda: out_f.read(BUFFER_SIZE), b""))
 
+        # Считаем, сколько карточек <channel> вообще совпало с плейлистом (до удаления пустых)
+    matched_xml_epgone = stats_epgone["channels_kept"] + (
+        stats_epgone["channels_dropped"] - (stats_epgone["xml_channels_seen"] - stats_epgone["channels_kept"] - stats_epgone["channels_dropped"])
+        if False else len(stats_epgone["channel_id_to_titles"])
+    )
+    empty_xml_epgone = matched_xml_epgone - stats_epgone["channels_kept"]
+
+    matched_xml_iptvx = len(stats_iptvx["channel_id_to_titles"])
+    empty_xml_iptvx = matched_xml_iptvx - stats_iptvx["channels_kept"]
+
     report_lines = [
-        "=" * 55,
+        "=" * 60,
         "РЕЗУЛЬТАТ",
-        "=" * 55,
+        "=" * 60,
         "",
         f"Сегодня по Москве: {today}",
         f"Окно дат: {first_day} — {last_day} ({total_window_days} дн., DAYS_BEFORE={DAYS_BEFORE}, DAYS_AFTER={DAYS_AFTER})",
@@ -949,30 +959,41 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         f"Удалять пустые <channel>: {'да' if DROP_EMPTY_CHANNELS else 'нет'}",
         "",
         "ИСТОЧНИК 1 (основной): epg.one",
-        f"  Названий из {REFERENCE_FILE} найдено: {len(matched_titles_epgone)} ({len(matched_titles_epgone) / total_ref:.1%})",
-        f"    - с передачами в окне дат:          {len(titles_with_programme_epgone)}",
-        f"    - без передач в окне дат:           {len(titles_without_programme_epgone)}",
-        f"  Названий не найдено:                  {len(unmatched_titles_epgone)}",
-        f"  Потоков (<channel>) перенесено:       {stats_epgone['channels_kept']} (из {stats_epgone['xml_channels_seen']})",
-        f"  Передач сохранено:                    {stats_epgone['kept_programmes']} (из {stats_epgone['total_programmes']})",
+        f"  По вашему плейлисту ({REFERENCE_FILE} — {len(reference_titles)} строк):",
+        f"    - сопоставлено строк:               {len(matched_titles_epgone)} ({len(matched_titles_epgone) / total_ref:.1%})",
+        f"      * с передачами в окне дат:        {len(titles_with_programme_epgone)}",
+        f"      * без передач в окне дат:         {len(titles_without_programme_epgone)}",
+        f"    - не найдено в источнике 1:         {len(unmatched_titles_epgone)}",
+        f"  По карточкам <channel> внутри XML epg.one:",
+        f"    - всего карточек в источнике:       {stats_epgone['xml_channels_seen']}",
+        f"    - совпало с вашим плейлистом:       {matched_xml_epgone} (меньше строк плейлиста из-за дублей SD/HD/orig)",
+        f"    - записано в итоговый файл:         {stats_epgone['channels_kept']} (с передачами)",
+        f"    - отброшено пустых (без передач):   {empty_xml_epgone}",
+        f"  Передач в источнике:                  {stats_epgone['total_programmes']}",
+        f"  Передач сохранено:                    {stats_epgone['kept_programmes']}",
         "",
         "ИСТОЧНИК 2 (дополнительный): iptvx.one",
-        f"  Нужно было покрыть названий:          {len(remaining_titles)}",
-        f"  Названий найдено:                     {len(matched_titles_iptvx)} ({len(matched_titles_iptvx) / rem_ref:.1%})",
-        f"    - с передачами в окне дат:          {len(titles_with_programme_iptvx)}",
-        f"    - без передач в окне дат:           {len(titles_without_programme_iptvx)}",
-        f"  Названий не найдено:                  {len(unmatched_titles_iptvx)}",
-        f"  Потоков (<channel>) перенесено:       {stats_iptvx['channels_kept']} (из {stats_iptvx['xml_channels_seen']})",
-        f"  Передач сохранено:                    {stats_iptvx['kept_programmes']} (из {stats_iptvx['total_programmes']})",
+        f"  По вашему плейлисту (добор из {len(remaining_titles)} непокрытых строк):",
+        f"    - сопоставлено строк:               {len(matched_titles_iptvx)} ({len(matched_titles_iptvx) / rem_ref:.1%})",
+        f"      * с передачами в окне дат:        {len(titles_with_programme_iptvx)}",
+        f"      * без передач в окне дат:         {len(titles_without_programme_iptvx)}",
+        f"    - не найдено в источнике 2:         {len(unmatched_titles_iptvx)}",
+        f"  По карточкам <channel> внутри XML iptvx.one:",
+        f"    - всего карточек в источнике:       {stats_iptvx['xml_channels_seen']}",
+        f"    - совпало с вашим плейлистом:       {matched_xml_iptvx}",
+        f"    - записано в итоговый файл:         {stats_iptvx['channels_kept']} (с передачами)",
+        f"    - отброшено пустых (без передач):   {empty_xml_iptvx}",
+        f"  Передач в источнике:                  {stats_iptvx['total_programmes']}",
+        f"  Передач сохранено:                    {stats_iptvx['kept_programmes']}",
         "",
-        "ИТОГО ПО ОБОИМ ИСТОЧНИКАМ (названия из channels.txt)",
-        f"  Эталонных названий:                   {len(reference_titles)}",
+        "ИТОГО ПО ОБОИМ ИСТОЧНИКАМ",
+        f"  Строк в вашем плейлисте:              {len(reference_titles)}",
         f"  Покрыто передачами (всего):           {len(titles_with_programme_total)} ({len(titles_with_programme_total) / total_ref:.1%})",
         f"    из них источником 1:                {len(titles_with_programme_epgone)}",
         f"    добавил источник 2:                 {len(titles_with_programme_iptvx)}",
         f"  Остались без передач:                 {len(still_without_programme)}",
-        f"  Потоков в итоговом файле:             {total_channels_kept}",
-        f"  Передач в итоговом файле:             {total_programmes_kept}",
+        f"  Уникальных <channel> в итоговом XML:  {total_channels_kept}",
+        f"  Передач <programme> в итоговом XML:   {total_programmes_kept}",
         "",
         "РАЗМЕРЫ",
         f"  Источник epg.one (GZIP):   {epgone_source_size / 1024 / 1024:.2f} МБ",
@@ -981,7 +1002,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         f"  Итоговый XML:              {output_uncompressed_size / 1024 / 1024:.2f} МБ",
         "",
         f"Готово: {output_path}",
-        "=" * 55,
+        "=" * 60,
     ]
 
     print()
