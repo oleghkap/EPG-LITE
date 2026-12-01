@@ -112,6 +112,9 @@ DAYS_AFTER = 1
 # Обрезка длинных описаний. None — не обрезать.
 MAX_DESC_CHARS = 400
 
+# Подбор кандидатов из iptvx.one для пустых каналов (подсказки для MANUAL_ALIASES)
+ENABLE_ALIAS_SUGGESTIONS = False
+
 # Теги channel-level логотипа (не путать с tvg-id!) — свои логотипы и так
 # подтягиваются из плейлиста, поэтому логотип из источников не нужен.
 REMOVED_CHANNEL_TAGS = {
@@ -1438,7 +1441,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
                 window_start=window_start,
                 window_end=window_end,
                 title_to_output_id=title_to_tvg_id,
-                collect_catalog=True,
+                collect_catalog=ENABLE_ALIAS_SUGGESTIONS,
             )
 
 
@@ -1531,11 +1534,15 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         titles_with_programme_iptvx,
         key=lambda title: title_to_number.get(title, 0),
     )
-    alias_suggestions = find_iptvx_candidates(
-        still_without_programme,
-        stats_iptvx["catalog"],
-        stats_iptvx["kept_channel_ids"],
-        titles_with_programme_total,
+    alias_suggestions = (
+        find_iptvx_candidates(
+            still_without_programme,
+            stats_iptvx["catalog"],
+            stats_iptvx["kept_channel_ids"],
+            titles_with_programme_total,
+        )
+        if ENABLE_ALIAS_SUGGESTIONS
+        else []
     )
     coverage_ratio_total = (
         len(titles_with_programme_total) / len(reference_titles)
@@ -1681,16 +1688,17 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             group = title_to_group.get(title, '')
             coverage_file.write(f"  {number}. {title} ({tvg_id}, {group})\n")
 
-        coverage_file.write(
-            f"\nПОДСКАЗКИ ДЛЯ MANUAL_ALIASES (похожие каналы с передачами в iptvx.one — {len(alias_suggestions)}):\n"
-        )
-        for title, candidates in alias_suggestions:
-            number = title_to_number.get(title, 0)
-            cand_str = "; ".join(
-                f'"{name}" (id: {ch_id}, передач: {prog_cnt})'
-                for _, _, prog_cnt, ch_id, name in candidates
+        if ENABLE_ALIAS_SUGGESTIONS:
+            coverage_file.write(
+                f"\nПОДСКАЗКИ ДЛЯ MANUAL_ALIASES (похожие каналы с передачами в iptvx.one — {len(alias_suggestions)}):\n"
             )
-            coverage_file.write(f"  {number}. {title} -> {cand_str}\n")
+            for title, candidates in alias_suggestions:
+                number = title_to_number.get(title, 0)
+                cand_str = "; ".join(
+                    f'"{name}" (id: {ch_id}, передач: {prog_cnt})'
+                    for _, _, prog_cnt, ch_id, name in candidates
+                )
+                coverage_file.write(f"  {number}. {title} -> {cand_str}\n")
 
         # Размер считаем по НЕтронутому содержимому тега (до удаления
         # icon и до обрезки desc) — чтобы было видно, сколько МБ
