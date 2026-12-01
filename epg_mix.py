@@ -1050,8 +1050,8 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
 
         # Короткая таблица только ненулевых тегов передач и каналов
         for section_title, tally_key, removed_set in (
-            ("ТЕГИ ПЕРЕДАЧ (только ненулевые):", "programme", REMOVED_PROGRAMME_TAGS),
-            ("ТЕГИ КАНАЛОВ (только ненулевые):", "channel", REMOVED_CHANNEL_TAGS),
+            ("ТЕГИ ПЕРЕДАЧ:", "programme", REMOVED_PROGRAMME_TAGS),
+            ("ТЕГИ КАНАЛОВ:", "channel", REMOVED_CHANNEL_TAGS),
         ):
             items = tag_tally[tally_key]
             total_raw = sum(v[1] for v in items.values()) or 1
@@ -1070,7 +1070,25 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             coverage_file.write("\n")
 
         coverage_file.write(
-            f"КАНАЛЫ, ДОБАВЛЕННЫЕ ИСТОЧНИКОМ 2 (iptvx.one) — {len(covered_by_iptvx)}:\n"
+        
+        # Сводка: из чего складывается весь объём итогового несжатого XML
+        idx_final = 2
+        prog_tags_bytes = sum(v[idx_final] for v in tag_tally["programme"].values())
+        chan_tags_bytes = sum(v[idx_final] for v in tag_tally["channel"].values())
+        wrappers_bytes = max(0, output_uncompressed_size - prog_tags_bytes - chan_tags_bytes)
+        total_xml = output_uncompressed_size or 1
+
+        coverage_file.write(
+            f"ИТОГОВЫЙ XML ({output_uncompressed_size / 1024 / 1024:.2f} МБ):\n"
+            f"  - внутренние теги передач (<title>, <desc>, ...): "
+            f"{prog_tags_bytes / 1024 / 1024:>6.2f} МБ ({prog_tags_bytes / total_xml:.1%})\n"
+            f"  - внутренние теги каналов (<display-name>):        "
+            f"{chan_tags_bytes / 1024 / 1024:>6.2f} МБ ({chan_tags_bytes / total_xml:.1%})\n"
+            f"  - обёртки <programme>/<channel> и их атрибуты:     "
+            f"{wrappers_bytes / 1024 / 1024:>6.2f} МБ ({wrappers_bytes / total_xml:.1%})\n\n"
+        )
+            
+          f"КАНАЛЫ, ДОБАВЛЕННЫЕ ИСТОЧНИКОМ 2 (iptvx.one) — {len(covered_by_iptvx)}:\n"
         )
         for title in covered_by_iptvx:
             coverage_file.write(
