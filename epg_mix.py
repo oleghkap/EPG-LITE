@@ -1068,8 +1068,6 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
                     f"{tname:<16}{status:>10}{cnt:>9}{raw_b / 1024 / 1024:>9.2f} МБ{fin_b / 1024 / 1024:>10.2f} МБ{raw_b / total_raw:>10.1%}\n"
                 )
             coverage_file.write("\n")
-
-        coverage_file.write(
         
         # Сводка: из чего складывается весь объём итогового несжатого XML
         idx_final = 2
