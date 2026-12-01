@@ -1,17 +1,17 @@
 name: Find Aliases
 on:
-workflow_dispatch:
+  workflow_dispatch:
 permissions:
-contents: write
+  contents: write
 jobs:
-find-aliases:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repository
-uses: actions/checkout@v4
-- name: Set up Python
-uses: actions/setup-python@v5
-with:
-python-version: "3.11"
-- name: Run Alias Finder
-run: python find_aliases.py
+  find-aliases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Alias Finder
+        run: python find_aliases.py
