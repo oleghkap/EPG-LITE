@@ -211,6 +211,8 @@ MANUAL_ALIASES_NORMALIZED = _normalized_manual_aliases(MANUAL_ALIASES)
 def local_name(tag):
     """Убирает XML namespace из имени тега."""
     return tag.rsplit("}", 1)[-1]
+
+
 # ============================================================
 # 4. РАБОТА С ПЛЕЙЛИСТОМ M3U И ФАЙЛОМ channels.txt
 #    (скачивание M3U, разбор #EXTINF, обновление эталонного списка)
@@ -272,7 +274,8 @@ def parse_m3u_playlist(path):
             continue
 
         if line.startswith("#EXTGRP:"):
-            group = line.partition(":").strip()
+            parts = line.partition(":")
+            group = parts[-1].strip()
             if pending_index is not None and not channels[pending_index]["group_from_attribute"]:
                 channels[pending_index]["group"] = group
             current_group = group
@@ -376,6 +379,8 @@ def load_reference_channels(path):
         raise RuntimeError(f"Не найден {path}.")
 
     channels = []
+    idx1, idx2, idx3 = 1, 2, 3
+
     with file_path.open("r", encoding="utf-8-sig") as file:
         for line_number, raw_line in enumerate(file, start=1):
             line = raw_line.strip()
@@ -387,19 +392,21 @@ def load_reference_channels(path):
                 continue
 
             columns = [part.strip() for part in line.split("|")]
-            if len(columns) < 2 or not columns:
+            if len(columns) < 2 or not columns[idx1]:
                 continue
 
             channels.append({
-                "title": columns,
-                "tvg_id": columns if len(columns) > 2 else "",
-                "group": columns if len(columns) > 3 else "",
+                "title": columns[idx1],
+                "tvg_id": columns[idx2] if len(columns) > 2 else "",
+                "group": columns[idx3] if len(columns) > 3 else "",
             })
 
     if not channels:
         raise RuntimeError(f"{path} не содержит ни одной строки с каналом.")
 
     return channels
+
+
 # ============================================================
 # 5. ПОСТРОЕНИЕ ИНДЕКСОВ И СОПОСТАВЛЕНИЕ КАНАЛОВ
 #    (отдельные правила поиска для epg.one и iptvx.one)
@@ -512,6 +519,8 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
                 matched.add(candidate_title)
 
     return matched
+
+
 # ============================================================
 # 6. СКАЧИВАНИЕ EPG, РАЗБОР ДАТ И ОЧИСТКА ТЕГОВ XMLTV
 # ============================================================
@@ -632,6 +641,8 @@ def get_display_names(element):
         for child in element
         if local_name(child.tag) == "display-name"
     ]
+
+
 # ============================================================
 # 7. ПОТОКОВАЯ ОБРАБОТКА ОДНОГО ИСТОЧНИКА EPG
 #    (фильтрация каналов/передач, буферизация пустых, подмена ID)
@@ -769,6 +780,8 @@ def process_epg_source(
         stats["channels_dropped"] += len(pending_channels)
 
     return stats, closing_tag
+
+
 # ============================================================
 # 8. СБОРКА ИТОГОВОГО ФАЙЛА И ФОРМИРОВАНИЕ ОТЧЁТА ПОКРЫТИЯ
 # ============================================================
@@ -982,6 +995,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             coverage_file.write(
                 f"  {title_to_number.get(title, 0)}. {title} ({title_to_tvg_id.get(title, '')}, {title_to_group.get(title, '')})\n"
             )
+
 
 # ============================================================
 # 9. ТОЧКА ВХОДА (запуск всех этапов по очереди)
