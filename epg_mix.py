@@ -1085,8 +1085,8 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             f"  - обёртки <programme>/<channel> и их атрибуты:     "
             f"{wrappers_bytes / 1024 / 1024:>6.2f} МБ ({wrappers_bytes / total_xml:.1%})\n\n"
         )
-            
-          f"КАНАЛЫ, ДОБАВЛЕННЫЕ ИСТОЧНИКОМ 2 (iptvx.one) — {len(covered_by_iptvx)}:\n"
+        coverage_file.write(   
+            f"КАНАЛЫ, ДОБАВЛЕННЫЕ ИСТОЧНИКОМ 2 (iptvx.one) — {len(covered_by_iptvx)}:\n"
         )
         for title in covered_by_iptvx:
             coverage_file.write(
