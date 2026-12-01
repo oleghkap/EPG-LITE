@@ -783,16 +783,39 @@ def extract_keywords(value):
     return words
 
 
-def find_iptvx_candidates(unmatched_titles, iptvx_catalog):
+def find_iptvx_candidates(unmatched_titles, iptvx_catalog, used_iptvx_ids, covered_ref_titles):
     """
-    Для каждого непокрытого канала ищет в каталоге iptvx.one (только среди
-    каналов, у которых есть хотя бы 1 передача в окне дат) похожие варианты
-    по пересечению ключевых слов и совместимости стран.
+    Для каждого непокрытого канала ищет в каталоге iptvx.one похожие
+    варианты по ключевым словам, ИСКЛЮЧАЯ:
+      - каналы без передач;
+      - channel_id из iptvx.one, которые уже были использованы;
+      - каналы, чьи названия совпадают с уже покрытыми каналами из
+        вашего плейлиста (через epg.one или iptvx.one).
     """
+    # Собираем нормализованные базовые имена всех уже покрытых каналов плейлиста
+    covered_base_names = set()
+    for t in covered_ref_titles:
+        clean = strip_country_suffix(strip_country_prefix(t))
+        base = normalize_base_name(clean)
+        if base:
+            covered_base_names.add(base)
+
     word_to_ids = defaultdict(set)
     for ch_id, info in iptvx_catalog.items():
-        if info["programmes"] == 0:
+        if info["programmes"] == 0 or ch_id in used_iptvx_ids:
             continue
+
+        # Проверяем, не дублирует ли этот канал уже покрытый канал из epg.one
+        already_covered = False
+        for name in info["names"]:
+            clean = strip_country_suffix(strip_country_prefix(name))
+            base = normalize_base_name(clean)
+            if base in covered_base_names:
+                already_covered = True
+                break
+        if already_covered:
+            continue
+
         for name in info["names"]:
             for kw in extract_keywords(name):
                 word_to_ids[kw].add(ch_id)
@@ -835,7 +858,6 @@ def find_iptvx_candidates(unmatched_titles, iptvx_catalog):
             suggestions.append((title, top))
 
     return suggestions
-
 
 # ============================================================
 # DOWNLOAD EPG
@@ -1509,9 +1531,11 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         titles_with_programme_iptvx,
         key=lambda title: title_to_number.get(title, 0),
     )
-    alias_suggestions = find_iptvx_candidates(
+        alias_suggestions = find_iptvx_candidates(
         still_without_programme,
         stats_iptvx["catalog"],
+        stats_iptvx["kept_channel_ids"],
+        titles_with_programme_total,
     )
     coverage_ratio_total = (
         len(titles_with_programme_total) / len(reference_titles)
