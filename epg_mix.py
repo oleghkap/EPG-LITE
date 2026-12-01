@@ -33,8 +33,8 @@ from zoneinfo import ZoneInfo
 # 1. НАСТРОЙКИ СКРИПТА (ссылки, имена файлов, окно дат, обрезка)
 # ============================================================
 
-EPG_URL = "http://epg.one"
-IPTVX_EPG_URL = "https://iptvx.one"
+EPG_URL = "http://epg.one/epg2.xml.gz"
+IPTVX_EPG_URL = "https://iptvx.one/epg/epg.xml.gz"
 
 PLAYLIST_URL_ENV = "PLAYLIST_URL"
 MAX_PLAYLIST_SIZE = 50 * 1024 * 1024
