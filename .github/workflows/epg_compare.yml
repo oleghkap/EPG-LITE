@@ -4,7 +4,7 @@ on:
 permissions:
   contents: write
 jobs:
-  find-aliases:
+  epg-compare:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
