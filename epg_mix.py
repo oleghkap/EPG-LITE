@@ -106,6 +106,7 @@ QUALITY_EQUIVALENTS = {
 MANUAL_ALIASES = {
     "BCU Media HD OLD": {"BCU Media HD"},
     "ESPNU HD US": {"ESPN U HD"},
+    "FilmUA Drama UA": {"Film.Ua Drama"},
 }
 
 
@@ -650,19 +651,19 @@ def get_display_names(element):
 
 def process_epg_source(
     source_path,
-    output,
+    programmes_output,
     match_titles_fn,
     title_filter,
-    write_root_tag,
     window_start,
     window_end,
     title_to_output_id=None,
 ):
     """
-    Читает XMLTV-поток одного источника, отбирает нужные каналы и передачи,
-    подменяет ID (если передан title_to_output_id) и записывает в output.
-    Если DROP_EMPTY_CHANNELS=True, тег <channel> пишется в файл только при
-    появлении хотя бы одной передачи для этого канала.
+    Читает XMLTV-поток одного источника:
+      - теги <programme> сразу пишет в programmes_output;
+      - теги <channel> возвращает списком байтов (только те, у которых
+        нашлась хотя бы 1 передача, если DROP_EMPTY_CHANNELS=True), чтобы
+        записать все <channel> единым блоком в начале итогового файла.
     """
     stats = {
         "xml_channels_seen": 0,
@@ -677,10 +678,12 @@ def process_epg_source(
 
     channel_id_to_output_ids = {}
     pending_channels = {}
+    kept_channel_chunks = []
     flushed_channel_ids = set()
 
     root_element = None
-    closing_tag = None
+    root_attrib = {}
+    root_tag = "tv"
     depth = 0
 
     with gzip.open(source_path, "rb") as source:
@@ -689,14 +692,8 @@ def process_epg_source(
                 depth += 1
                 if depth == 1:
                     root_element = element
-                    if write_root_tag:
-                        root_shell = ET.Element(root_element.tag, root_element.attrib)
-                        serialized_root = ET.tostring(
-                            root_shell, encoding="utf-8", short_empty_elements=False
-                        )
-                        opening_tag, closing_part = serialized_root.rsplit(b"</", 1)
-                        output.write(opening_tag)
-                        closing_tag = b"</" + closing_part
+                    root_tag = element.tag
+                    root_attrib = dict(element.attrib)
                 continue
 
             if depth == 2:
@@ -740,8 +737,7 @@ def process_epg_source(
                         if DROP_EMPTY_CHANNELS:
                             pending_channels.setdefault(channel_id, []).extend(serialized_list)
                         else:
-                            for chunk in serialized_list:
-                                output.write(chunk)
+                            kept_channel_chunks.extend(serialized_list)
                             stats["channels_kept"] += 1
                     else:
                         stats["channels_dropped"] += 1
@@ -754,8 +750,7 @@ def process_epg_source(
                         start, stop = get_programme_times(element)
                         if start is not None and programme_is_in_window(start, stop, window_start, window_end):
                             if DROP_EMPTY_CHANNELS and channel_id not in flushed_channel_ids:
-                                for chunk in pending_channels.pop(channel_id, ()):
-                                    output.write(chunk)
+                                kept_channel_chunks.extend(pending_channels.pop(channel_id, ()))
                                 flushed_channel_ids.add(channel_id)
                                 stats["channels_kept"] += 1
 
@@ -766,7 +761,7 @@ def process_epg_source(
 
                             for out_id in sorted(channel_id_to_output_ids[channel_id]):
                                 element.set("channel", out_id)
-                                output.write(
+                                programmes_output.write(
                                     ET.tostring(element, encoding="utf-8", short_empty_elements=True)
                                 )
 
@@ -779,7 +774,7 @@ def process_epg_source(
     if DROP_EMPTY_CHANNELS:
         stats["channels_dropped"] += len(pending_channels)
 
-    return stats, closing_tag
+    return stats, kept_channel_chunks, root_tag, root_attrib
 
 
 # ============================================================
@@ -821,19 +816,19 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     fd, temporary_output = tempfile.mkstemp(prefix="epg_mix_", suffix=".xml.gz", dir=output_dir)
     os.close(fd)
 
-    try:
-        with gzip.open(temporary_output, "wb", compresslevel=GZIP_LEVEL) as output:
-            output.write(b'<?xml version="1.0" encoding="utf-8"?>\n')
+    fd_prog, temp_programmes = tempfile.mkstemp(prefix="epg_prog_", suffix=".bin", dir=output_dir)
+    os.close(fd_prog)
 
+    try:
+        with open(temp_programmes, "wb") as prog_out:
             print(f"Источник 1 (основной): {EPG_URL}")
-            stats_epgone, closing_tag = process_epg_source(
+            stats_epgone, ch_chunks_1, root_tag, root_attrib = process_epg_source(
                 epgone_path,
-                output,
+                prog_out,
                 match_titles_fn=lambda ch_id, names: match_reference_titles(
                     ch_id, names, by_name, by_base_name, by_tvg_id
                 ),
                 title_filter=None,
-                write_root_tag=True,
                 window_start=window_start,
                 window_end=window_end,
             )
@@ -848,22 +843,37 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             print(f"Источник 2 (дополнительный): {IPTVX_EPG_URL}")
             print(f"Каналов для добора в источнике 2: {len(remaining_titles)}")
 
-            stats_iptvx, _ = process_epg_source(
+            stats_iptvx, ch_chunks_2, _, _ = process_epg_source(
                 iptvx_path,
-                output,
+                prog_out,
                 match_titles_fn=lambda ch_id, names: match_reference_titles_iptvx(
                     ch_id, names, by_name, by_base_name_iptvx, by_tvg_id
                 ),
                 title_filter=remaining_titles,
-                write_root_tag=False,
                 window_start=window_start,
                 window_end=window_end,
                 title_to_output_id=title_to_tvg_id,
             )
 
-            if closing_tag is None:
-                raise ValueError("Не найден корневой элемент XMLTV в источнике epg.one.")
-            output.write(closing_tag)
+        with gzip.open(temporary_output, "wb", compresslevel=GZIP_LEVEL) as output:
+            output.write(b'<?xml version="1.0" encoding="utf-8"?>\n')
+            root_shell = ET.Element(root_tag, root_attrib)
+            opening_tag, closing_part = ET.tostring(
+                root_shell, encoding="utf-8", short_empty_elements=False
+            ).rsplit(b"</", 1)
+            output.write(opening_tag)
+
+            # 1. Сначала записываем ВСЕ каналы (<channel>) единым блоком
+            for chunk in ch_chunks_1:
+                output.write(chunk)
+            for chunk in ch_chunks_2:
+                output.write(chunk)
+
+            # 2. Затем записываем ВСЕ передачи (<programme>)
+            with open(temp_programmes, "rb") as prog_in:
+                shutil.copyfileobj(prog_in, output, BUFFER_SIZE)
+
+            output.write(b"</" + closing_part)
 
         print("Проверка итогового GZIP и XML...")
         checked_elements = 0
@@ -883,7 +893,9 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         if os.path.exists(temporary_output):
             os.remove(temporary_output)
         raise
-
+    finally:
+        if os.path.exists(temp_programmes):
+            os.remove(temp_programmes)
     # --- Подсчёт статистики и запись epg_mix_coverage.txt ---
 
     title_to_group = {
