@@ -1531,7 +1531,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         titles_with_programme_iptvx,
         key=lambda title: title_to_number.get(title, 0),
     )
-        alias_suggestions = find_iptvx_candidates(
+    alias_suggestions = find_iptvx_candidates(
         still_without_programme,
         stats_iptvx["catalog"],
         stats_iptvx["kept_channel_ids"],
