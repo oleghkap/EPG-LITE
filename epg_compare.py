@@ -25,9 +25,9 @@ from zoneinfo import ZoneInfo
 # ============================================================
 
 SOURCES = [
-    ("epg.one", "http://epg.one", "strict"),
-    ("iptvx.one", "https://iptvx.one", "flexible"),
-    ("tvteam", "http://epg.team", "flexible"),
+    ("epg.one", "http://epg.one/epg2.xml.gz", "strict"),
+    ("iptvx.one", "https://iptvx.one/epg/epg.xml.gz", "flexible"),
+    ("tvteam", "http://epg.team/tvteam.xml.gz", "flexible"),
 ]
 
 REFERENCE_FILE = "channels.txt"
