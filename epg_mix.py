@@ -56,7 +56,7 @@ MAX_DESC_CHARS = 400
 
 # Не записывать в итоговый XML пустые теги <channel>, у которых нет ни одной
 # передачи в окне дат (уменьшает размер файла и убирает пустые карточки).
-DROP_EMPTY_CHANNELS = false
+DROP_EMPTY_CHANNELS = False
 
 # Теги, которые удаляются из <channel> и <programme> для экономии места
 REMOVED_CHANNEL_TAGS = {"icon"}
