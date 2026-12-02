@@ -116,7 +116,6 @@ MANUAL_ALIASES = {
     "Cooking Channel HD US": {"US: Cooking Channel HD"},
     "Crime + Investigation HD US": {"Crime Investigation HD"},
     "Disney XD HD US": {"US: Disney XD HD"},
-    "Fox 5 WNYW HD US": {"US: FOX New York HD"},
     "Fox Sports 1 HD US": {"US: FOX Sports 1 HD"},
     "Justice Central.TV HD US": {"US: Justice Central HD"},
     "Lifetime HD US": {"US: Lifetime HD"},
@@ -128,9 +127,6 @@ MANUAL_ALIASES = {
     "TBS US": {"US: TBS HD"},
     "Tivibu Spor 1 HD TR": {"TR: Tivibu Spor 1 HD"},
     "TNT HD US": {"US: TNT HD"},
-    "USA HD US": {"US: USA Network HD"},
-    "USA US": {"US: USA Network HD"},
-    "Willow HD US": {"US: Willow Sports HD"},
     "Перший Міський (Одеса) HD UA": {"UA: Перший міський (Одеса)"},
 }
 
