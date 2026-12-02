@@ -35,7 +35,6 @@ from zoneinfo import ZoneInfo
 
 EPG_URL = "http://epg.one/epg2.xml.gz"
 IPTVX_EPG_URL = "https://iptvx.one/epg/epg.xml.gz"
-TVTEAM_EPG_URL = "http://epg.team/tvteam.xml.gz"
 
 PLAYLIST_URL_ENV = "PLAYLIST_URL"
 MAX_PLAYLIST_SIZE = 50 * 1024 * 1024
@@ -46,7 +45,6 @@ REFERENCE_FILE = "channels.txt"
 OUTPUT_FILE = "epg_mix.xml.gz"
 RAW_FILE = "raw_epg_mix.xml.gz"
 RAW_FILE_IPTVX = "raw_epg_mix_iptvx.xml.gz"
-RAW_FILE_TVTEAM = "raw_epg_mix_tvteam.xml.gz"
 COVERAGE_FILE = "epg_mix_coverage.txt"
 
 # Окно дат относительно текущего дня по Москве (1 и 1 = вчера, сегодня, завтра)
@@ -106,28 +104,9 @@ QUALITY_EQUIVALENTS = {
 # Ручные алиасы для iptvx.one:
 # "Название как в вашем плейлисте": {"Название(я) как в iptvx.one"}
 MANUAL_ALIASES = {
-    # Для iptvx.one
     "BCU Media HD OLD": {"BCU Media HD"},
     "ESPNU HD US": {"ESPN U HD"},
     "FilmUA Drama UA": {"Film.Ua Drama"},
-    # Для tvteam.xml.gz
-    "Cinemax Hits HD US": {"US: Cinemax Hits HD"},
-    "Comedy Central HD US": {"US: Comedy Central HD"},
-    "Cooking Channel HD US": {"US: Cooking Channel HD"},
-    "Crime + Investigation HD US": {"Crime Investigation HD"},
-    "Disney XD HD US": {"US: Disney XD HD"},
-    "Fox Sports 1 HD US": {"US: FOX Sports 1 HD"},
-    "Justice Central.TV HD US": {"US: Justice Central HD"},
-    "Lifetime HD US": {"US: Lifetime HD"},
-    "MeTV HD US": {"US: MeTV HD"},
-    "NBC New York HD US": {"US: NBC New York HD"},
-    "NFL Redzone HD US": {"US: NFL Red Zone HD"},
-    "SportsNet New York HD US": {"US: SportsNet New York HD"},
-    "TBS HD US": {"US: TBS HD"},
-    "TBS US": {"US: TBS HD"},
-    "Tivibu Spor 1 HD TR": {"TR: Tivibu Spor 1 HD"},
-    "TNT HD US": {"US: TNT HD"},
-    "Перший Міський (Одеса) HD UA": {"UA: Перший міський (Одеса)"},
 }
 
 
@@ -840,7 +819,7 @@ def process_epg_source(
 # 8. СБОРКА ИТОГОВОГО ФАЙЛА И ФОРМИРОВАНИЕ ОТЧЁТА ПОКРЫТИЯ
 # ============================================================
 
-def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_channels):
+def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     """Объединяет epg.one и iptvx.one в epg_mix.xml.gz и пишет epg_mix_coverage.txt."""
     reference_titles = [channel["title"] for channel in reference_channels]
     by_name, by_base_name, by_tvg_id = build_reference_index(reference_channels)
@@ -868,7 +847,6 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
 
     epgone_source_size = os.path.getsize(epgone_path)
     iptvx_source_size = os.path.getsize(iptvx_path)
-    tvteam_source_size = os.path.getsize(tvteam_path)
 
     output_dir = os.path.dirname(os.path.abspath(output_path))
     os.makedirs(output_dir, exist_ok=True)
@@ -919,28 +897,6 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
                 tag_tally=tag_tally,
                 title_to_output_id=title_to_tvg_id,
             )
-            titles_with_programme_iptvx = {
-                title
-                for ch_id in stats_iptvx["channels_with_kept_programme"]
-                for title in stats_iptvx["channel_id_to_titles"].get(ch_id, ())
-            }
-            remaining_after_2 = remaining_titles - titles_with_programme_iptvx
-
-            print(f"Источник 3 (дополнительный): {TVTEAM_EPG_URL}")
-            print(f"Каналов для добора в источнике 3: {len(remaining_after_2)}")
-
-            stats_tvteam, ch_chunks_3, _, _ = process_epg_source(
-                tvteam_path,
-                prog_out,
-                match_titles_fn=lambda ch_id, names: match_reference_titles_iptvx(
-                    ch_id, names, by_name, by_base_name_iptvx, by_tvg_id
-                ),
-                title_filter=remaining_after_2,
-                window_start=window_start,
-                window_end=window_end,
-                tag_tally=tag_tally,
-                title_to_output_id=title_to_tvg_id,
-            )
 
         with gzip.open(temporary_output, "wb", compresslevel=GZIP_LEVEL) as output:
             output.write(b'<?xml version="1.0" encoding="utf-8"?>\n')
@@ -954,8 +910,6 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
                 output.write(chunk)
             for chunk in ch_chunks_2:
                 output.write(chunk)
-            for chunk in ch_chunks_3:
-                output.write(chunk)
 
             with open(temp_programmes, "rb") as prog_in:
                 shutil.copyfileobj(prog_in, output, BUFFER_SIZE)
@@ -968,8 +922,8 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
             for _, _ in ET.iterparse(check_file, events=("end",)):
                 checked_elements += 1
 
-        total_channels_kept = stats_epgone["channels_kept"] + stats_iptvx["channels_kept"] + stats_tvteam["channels_kept"]
-        total_programmes_kept = stats_epgone["kept_programmes"] + stats_iptvx["kept_programmes"] + stats_tvteam["kept_programmes"]
+        total_channels_kept = stats_epgone["channels_kept"] + stats_iptvx["channels_kept"]
+        total_programmes_kept = stats_epgone["kept_programmes"] + stats_iptvx["kept_programmes"]
 
         if checked_elements == 0 or total_channels_kept == 0 or total_programmes_kept == 0:
             raise ValueError("Итоговый XML пуст или не содержит передач.")
@@ -1000,16 +954,7 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
         for ch_id in stats_iptvx["channels_with_kept_programme"]
         for title in stats_iptvx["channel_id_to_titles"].get(ch_id, ())
     }
-    titles_with_programme_tvteam = {
-        title
-        for ch_id in stats_tvteam["channels_with_kept_programme"]
-        for title in stats_tvteam["channel_id_to_titles"].get(ch_id, ())
-    }
-    titles_with_programme_total = (
-        titles_with_programme_epgone
-        | titles_with_programme_iptvx
-        | titles_with_programme_tvteam
-    )
+    titles_with_programme_total = titles_with_programme_epgone | titles_with_programme_iptvx
 
     matched_titles_epgone = stats_epgone["matched_reference_titles"]
     titles_without_programme_epgone = matched_titles_epgone - titles_with_programme_epgone
@@ -1027,18 +972,6 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
         titles_with_programme_iptvx,
         key=lambda t: title_to_number.get(t, 0),
     )
-    matched_titles_tvteam = stats_tvteam["matched_reference_titles"]
-    titles_without_programme_tvteam = matched_titles_tvteam - titles_with_programme_tvteam
-    unmatched_titles_tvteam = remaining_after_2 - matched_titles_tvteam
-
-    covered_by_tvteam = sorted(
-        titles_with_programme_tvteam,
-        key=lambda t: title_to_number.get(t, 0),
-    )
-
-    rem_ref_3 = len(remaining_after_2) or 1
-    matched_xml_tvteam = len(stats_tvteam["channel_id_to_titles"])
-    empty_xml_tvteam = matched_xml_tvteam - stats_tvteam["channels_kept"]
 
     total_ref = len(reference_titles) or 1
     rem_ref = len(remaining_titles) or 1
@@ -1088,25 +1021,11 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
         f"  Всего передач в источнике iptvx.one:       {stats_iptvx['total_programmes']}",
         f"  Передач сохранено:                         {stats_iptvx['kept_programmes']}",
         "",
-        "ИСТОЧНИК 3 (дополнительный) tvteam:",
-        f"  Непокрытых после источников 1 и 2:         {len(remaining_after_2)}",
-        f"    - сопоставлено каналов:                  {len(matched_titles_tvteam)} ({len(matched_titles_tvteam) / rem_ref_3:.1%})",
-        f"      * с передачами в окне дат:             {len(titles_with_programme_tvteam)}",
-        f"      * без передач в окне дат:              {len(titles_without_programme_tvteam)}",
-        f"    - не найдено в источнике 3:              {len(unmatched_titles_tvteam)}",
-        f"  Всего карточек каналов в tvteam:           {stats_tvteam['xml_channels_seen']}",
-        f"    - совпало с плейлистом:                  {matched_xml_tvteam}",
-        f"    - записано в итоговый файл:              {stats_tvteam['channels_kept']} (с передачами)",
-        f"    - отброшено пустых:                      {empty_xml_tvteam} (без передач)",
-        f"  Всего передач в источнике tvteam:          {stats_tvteam['total_programmes']}",
-        f"  Передач сохранено:                         {stats_tvteam['kept_programmes']}",
-        "",
-        "ИТОГО ПО ВСЕМ ИСТОЧНИКАМ:",
+        "ИТОГО ПО ОБОИМ ИСТОЧНИКАМ:",
         f"  Эталонных каналов в плейлисте:             {len(reference_titles)}",
         f"  Покрыто передачами (всего):                {len(titles_with_programme_total)} ({len(titles_with_programme_total) / total_ref:.1%})",
         f"    - из них источником 1:                   {len(titles_with_programme_epgone)}",
         f"    - добавил источник 2:                    {len(titles_with_programme_iptvx)}",
-        f"    - добавил источник 3:                    {len(titles_with_programme_tvteam)}",
         f"  Остались без передач:                      {len(still_without_programme)}",
         f"  Уникальных <channel> в итоговом XML:       {total_channels_kept}",
         f"  Передач <programme> в итоговом XML:        {total_programmes_kept}",
@@ -1114,7 +1033,6 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
         "РАЗМЕРЫ:",
         f"  Источник epg.one (GZIP):     {epgone_source_size / 1024 / 1024:.2f} МБ",
         f"  Источник iptvx.one (GZIP):   {iptvx_source_size / 1024 / 1024:.2f} МБ",
-        f"  Источник tvteam (GZIP):      {tvteam_source_size / 1024 / 1024:.2f} МБ",
         f"  Итоговый GZIP:               {output_compressed_size / 1024 / 1024:.2f} МБ",
         f"  Итоговый XML:                {output_uncompressed_size / 1024 / 1024:.2f} МБ",
         "",
@@ -1174,13 +1092,7 @@ def build_mix_epg(epgone_path, iptvx_path, tvteam_path, output_path, reference_c
             coverage_file.write(
                 f"  {title_to_number.get(title, 0)}. {title} ({title_to_tvg_id.get(title, '')}, {title_to_group.get(title, '')})\n"
             )
-        coverage_file.write(
-            f"\nКАНАЛЫ, ДОБАВЛЕННЫЕ ИСТОЧНИКОМ 3 (tvteam) — {len(covered_by_tvteam)}:\n"
-        )
-        for title in covered_by_tvteam:
-            coverage_file.write(
-                f"  {title_to_number.get(title, 0)}. {title} ({title_to_tvg_id.get(title, '')}, {title_to_group.get(title, '')})\n"
-            )
+
         coverage_file.write(
             f"\nКАНАЛЫ БЕЗ ЕДИНОЙ ПЕРЕДАЧИ В ЭТОМ ОКНЕ ДАТ ({len(still_without_programme)}):\n"
         )
@@ -1203,15 +1115,13 @@ def main():
     if not download_file(IPTVX_EPG_URL, RAW_FILE_IPTVX):
         raise RuntimeError("Не удалось скачать дополнительный источник EPG (iptvx.one).")
 
-    if not download_file(TVTEAM_EPG_URL, RAW_FILE_TVTEAM):
-        raise RuntimeError("Не удалось скачать дополнительный источник EPG (tvteam).")
-
     try:
-        build_mix_epg(RAW_FILE, RAW_FILE_IPTVX, RAW_FILE_TVTEAM, OUTPUT_FILE, reference_channels)
+        build_mix_epg(RAW_FILE, RAW_FILE_IPTVX, OUTPUT_FILE, reference_channels)
     finally:
-        for path in (RAW_FILE, RAW_FILE_IPTVX, RAW_FILE_TVTEAM):
+        for path in (RAW_FILE, RAW_FILE_IPTVX):
             if os.path.exists(path):
                 os.remove(path)
+
 
 if __name__ == "__main__":
     main()
