@@ -971,24 +971,59 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
 
             output.write(b"</" + closing_part)
 
-        print("Проверка итогового GZIP, XML и пересечений между источниками...")
+        print("Проверка итогового GZIP, XML и пересечений передач...")
         checked_elements = 0
-        with gzip.open(temporary_output, "rb") as check_file:
-            for _, elem in ET.iterparse(check_file, events=("end",)):
-                checked_elements += 1
-                elem.clear()
-
         ids_from_1 = {
             title_to_tvg_id.get(t) or ch_id
             for ch_id in stats_epgone["channels_with_kept_programme"]
             for t in stats_epgone["channel_id_to_titles"].get(ch_id, ())
         }
-        ids_from_2 = {
-            title_to_tvg_id.get(t) or ch_id
-            for ch_id in stats_iptvx["channels_with_kept_programme"]
-            for t in stats_iptvx["channel_id_to_titles"].get(ch_id, ())
-        }
-        cross_source_overlaps = len(ids_from_1 & ids_from_2)
+        prog_intervals = {}
+        idx_st = 0
+        with gzip.open(temporary_output, "rb") as check_file:
+            for _, elem in ET.iterparse(check_file, events=("end",)):
+                checked_elements += 1
+                if local_name(elem.tag) == "programme":
+                    cid = elem.get("channel", "").strip()
+                    st, sp = get_programme_times(elem)
+                    if cid and st is not None:
+                        src_num = 1 if cid in ids_from_1 else 2
+                        prog_intervals.setdefault(cid, []).append((st, sp or st, src_num))
+                elem.clear()
+
+        cross_overlaps, cross_channels = 0, 0
+        inner1_overlaps, inner1_channels = 0, 0
+        inner2_overlaps, inner2_channels = 0, 0
+
+        for cid, items in prog_intervals.items():
+            items.sort(key=lambda x: x[idx_st])
+            ch_cross = ch_in1 = ch_in2 = 0
+            last_by_src = {}
+            for st, sp, src_num in items:
+                other_src = 2 if src_num == 1 else 1
+                other_stop = last_by_src.get(other_src)
+                if other_stop is not None and st < other_stop:
+                    ch_cross += 1
+
+                same_stop = last_by_src.get(src_num)
+                if same_stop is not None and st < same_stop:
+                    if src_num == 1:
+                        ch_in1 += 1
+                    else:
+                        ch_in2 += 1
+
+                if same_stop is None or sp > same_stop:
+                    last_by_src[src_num] = sp
+
+            if ch_cross:
+                cross_overlaps += ch_cross
+                cross_channels += 1
+            if ch_in1:
+                inner1_overlaps += ch_in1
+                inner1_channels += 1
+            if ch_in2:
+                inner2_overlaps += ch_in2
+                inner2_channels += 1
 
         total_channels_kept = stats_epgone["channels_kept"] + stats_iptvx["channels_kept"]
         total_programmes_kept = stats_epgone["kept_programmes"] + stats_iptvx["kept_programmes"]
@@ -1097,7 +1132,9 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         f"  Остались без передач:                      {len(still_without_programme)}",
         f"  Уникальных <channel> в итоговом XML:       {total_channels_kept}",
         f"  Передач <programme> в итоговом XML:        {total_programmes_kept}",
-        f"  Пересечений передач (наложений):           {overlapping_programmes} (каналов: {overlapping_channels})",
+        f"  Пересечений передач между источниками:     {cross_overlaps} (каналов: {cross_channels})",
+        f"  Внутренних пересечений в epg.one:          {inner1_overlaps} (каналов: {inner1_channels})",
+        f"  Внутренних пересечений в iptvx.one:        {inner2_overlaps} (каналов: {inner2_channels})",
         "",
         "РАЗМЕРЫ:",
         f"  Источник epg.one (GZIP):     {epgone_source_size / 1024 / 1024:.2f} МБ",
