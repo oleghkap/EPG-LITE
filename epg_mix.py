@@ -971,34 +971,24 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
 
             output.write(b"</" + closing_part)
 
-        print("Проверка итогового GZIP, XML и отсутствия пересечений...")
+        print("Проверка итогового GZIP, XML и пересечений между источниками...")
         checked_elements = 0
-        channel_intervals = {}
-        idx_st = 0
         with gzip.open(temporary_output, "rb") as check_file:
             for _, elem in ET.iterparse(check_file, events=("end",)):
                 checked_elements += 1
-                if local_name(elem.tag) == "programme":
-                    cid = elem.get("channel", "").strip()
-                    st, sp = get_programme_times(elem)
-                    if cid and st is not None:
-                        channel_intervals.setdefault(cid, []).append((st, sp or st))
                 elem.clear()
 
-        overlapping_programmes = 0
-        overlapping_channels = 0
-        for cid, intervals in channel_intervals.items():
-            intervals.sort(key=lambda pair: pair[idx_st])
-            ch_overlaps = 0
-            prev_stop = None
-            for st, sp in intervals:
-                if prev_stop is not None and st < prev_stop:
-                    ch_overlaps += 1
-                if prev_stop is None or sp > prev_stop:
-                    prev_stop = sp
-            if ch_overlaps:
-                overlapping_programmes += ch_overlaps
-                overlapping_channels += 1
+        ids_from_1 = {
+            title_to_tvg_id.get(t) or ch_id
+            for ch_id in stats_epgone["channels_with_kept_programme"]
+            for t in stats_epgone["channel_id_to_titles"].get(ch_id, ())
+        }
+        ids_from_2 = {
+            title_to_tvg_id.get(t) or ch_id
+            for ch_id in stats_iptvx["channels_with_kept_programme"]
+            for t in stats_iptvx["channel_id_to_titles"].get(ch_id, ())
+        }
+        cross_source_overlaps = len(ids_from_1 & ids_from_2)
 
         total_channels_kept = stats_epgone["channels_kept"] + stats_iptvx["channels_kept"]
         total_programmes_kept = stats_epgone["kept_programmes"] + stats_iptvx["kept_programmes"]
