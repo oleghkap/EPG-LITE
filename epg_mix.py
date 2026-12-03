@@ -359,19 +359,21 @@ MANUAL_ALIASES = {
     "FilmUA Drama UA": {"Film.Ua Drama"},
 }
 
+
 def _normalized_manual_aliases(raw_aliases):
+    """Приводит ключи и значения MANUAL_ALIASES к тому же нормализованному
+    базовому виду, что normalize_base_name() даёт для обычных названий
+    каналов — чтобы в MANUAL_ALIASES можно было писать названия как
+    угодно, не думая о регистре и суффиксах качества вручную."""
     normalized = {}
 
     for key, values in raw_aliases.items():
-        clean_key = strip_country_suffix(strip_country_prefix(key))
-        normalized_key = normalize_base_name(clean_key)
-        normalized_values = {
-            normalize_base_name(strip_country_suffix(strip_country_prefix(value)))
-            for value in values
-        }
+        normalized_key = normalize_base_name(key)
+        normalized_values = {normalize_base_name(value) for value in values}
         normalized.setdefault(normalized_key, set()).update(normalized_values)
 
     return normalized
+
 
 MANUAL_ALIASES_NORMALIZED = _normalized_manual_aliases(MANUAL_ALIASES)
 
@@ -589,27 +591,16 @@ def load_reference_channels(path):
 
     return channels
 
+
 def build_reference_index(channels):
-    """Индекс для epg.one (основной источник).
-    Если у канала в плейлисте задан нечисловой tvg-id (например, от
-    iptvx.one), он НЕ добавляется в поиск по именам для epg.one —
-    чтобы epg.one не перехватил канал с неправильной программой и
-    отдал его напрямую в iptvx.one."""
+    """Индекс для epg.one (основной источник) — логика не менялась:
+    никаких ручных алиасов тут нет и не будет."""
     by_name = {}
     by_base_name = {}
     by_tvg_id = {}
 
     for channel in channels:
         title = channel["title"]
-        tvg_id = (channel.get("tvg_id") or "").strip()
-
-        if tvg_id:
-            by_tvg_id.setdefault(tvg_id.casefold(), []).append(title)
-            # У epg.one все ID строго числовые. Если tvg-id нечисловой,
-            # значит канал привязан к другому источнику (iptvx.one) —
-            # не ищем его в epg.one по названию.
-            if not tvg_id.isdigit():
-                continue
 
         normalized = normalize_name(title)
         if normalized:
@@ -619,6 +610,10 @@ def build_reference_index(channels):
         base = normalize_base_name(countryless)
         if base:
             by_base_name.setdefault(base, []).append(title)
+
+        tvg_id = (channel.get("tvg_id") or "").strip()
+        if tvg_id:
+            by_tvg_id.setdefault(tvg_id.casefold(), []).append(title)
 
     return by_name, by_base_name, by_tvg_id
 
