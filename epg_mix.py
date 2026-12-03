@@ -479,8 +479,8 @@ def build_iptvx_base_name_index(channels):
     return by_base_name
 
 
-def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_name_iptvx, by_tvg_id):
-    """Сопоставление канала для iptvx.one: tvg-id -> точное имя + базовое имя без качества."""
+def match_reference_titles(channel_id, display_names, by_name, by_base_name, by_tvg_id):
+    """Сопоставление канала для epg.one: tvg-id -> точное имя -> базовое имя + качество."""
     if channel_id:
         tvg_matches = by_tvg_id.get(channel_id.strip().casefold())
         if tvg_matches:
@@ -490,17 +490,19 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
     for name in display_names:
         if name:
             normalized = normalize_name(name)
-            for candidate_title in by_name.get(normalized, []):
-                if base_names_compatible_iptvx(name, candidate_title):
-                    matched.add(candidate_title)
+            if normalized in by_name:
+                matched.update(by_name[normalized])
+
+    if matched:
+        return matched
 
     for name in display_names:
         if not name:
             continue
         countryless = strip_country_suffix(strip_country_prefix(name))
         base = normalize_base_name(countryless)
-        for candidate_title in by_base_name_iptvx.get(base, []):
-            if base_names_compatible_iptvx(name, candidate_title):
+        for candidate_title in by_base_name.get(base, []):
+            if base_names_compatible(name, candidate_title):
                 matched.add(candidate_title)
 
     return matched
@@ -517,8 +519,9 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
     for name in display_names:
         if name:
             normalized = normalize_name(name)
-            if normalized in by_name:
-                matched.update(by_name[normalized])
+            for candidate_title in by_name.get(normalized, []):
+                if base_names_compatible_iptvx(name, candidate_title):
+                    matched.add(candidate_title)
 
     for name in display_names:
         if not name:
