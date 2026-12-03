@@ -686,7 +686,8 @@ def process_epg_source(
       - теги <programme> сразу пишет в programmes_output;
       - теги <channel> возвращает списком байтов (только те, у которых
         нашлась хотя бы 1 передача, если DROP_EMPTY_CHANNELS=True);
-      - попутно собирает статистику по ненулевым тегам в tag_tally.
+      - гарантирует, что каждый итоговый tvg-id (out_id) получает передачи
+        только от одного канала-источника без дублей и наложений.
     """
     stats = {
         "xml_channels_seen": 0,
@@ -703,6 +704,7 @@ def process_epg_source(
     pending_channels = {}
     kept_channel_chunks = []
     flushed_channel_ids = set()
+    owner_by_output_id = {}
 
     root_element = None
     root_attrib = {}
@@ -749,7 +751,6 @@ def process_epg_source(
 
                         channel_id_to_output_ids.setdefault(channel_id, set()).update(output_ids)
 
-                        # Учитываем теги канала (только для сохраняемых каналов)
                         raw_ch_tags = {}
                         for child in element:
                             ctag = local_name(child.tag)
@@ -762,39 +763,41 @@ def process_epg_source(
                             ctag = local_name(child.tag)
                             final_ch_tags[ctag] = final_ch_tags.get(ctag, 0) + len(ET.tostring(child, encoding="utf-8"))
 
-                        serialized_list = []
+                        serialized_map = {}
                         if title_to_output_id is not None:
-                            seen_out_ids = set()
                             for t in sorted(matched_titles):
                                 out_id = title_to_output_id.get(t) or channel_id
-                                if out_id in seen_out_ids:
+                                if out_id in serialized_map:
                                     continue
-                                seen_out_ids.add(out_id)
                                 element.set("id", out_id)
                                 set_single_display_name(element, t)
-                                serialized_list.append(
-                                    ET.tostring(element, encoding="utf-8", short_empty_elements=True)
+                                serialized_map[out_id] = ET.tostring(
+                                    element, encoding="utf-8", short_empty_elements=True
                                 )
                         else:
                             for out_id in sorted(output_ids):
                                 element.set("id", out_id)
-                                serialized_list.append(
-                                    ET.tostring(element, encoding="utf-8", short_empty_elements=True)
+                                serialized_map[out_id] = ET.tostring(
+                                    element, encoding="utf-8", short_empty_elements=True
                                 )
 
                         if DROP_EMPTY_CHANNELS:
                             pending_channels.setdefault(channel_id, []).append(
-                                (serialized_list, raw_ch_tags, final_ch_tags)
+                                (serialized_map, raw_ch_tags, final_ch_tags)
                             )
                         else:
-                            for chunk in serialized_list:
-                                kept_channel_chunks.append(chunk)
-                            stats["channels_kept"] += 1
-                            for ctag, b_cnt in raw_ch_tags.items():
-                                rec = tag_tally["channel"].setdefault(ctag, [0, 0, 0])
-                                rec[0] += 1
-                                rec[1] += b_cnt
-                                rec[2] += final_ch_tags.get(ctag, 0)
+                            added_any = False
+                            for out_id, chunk in serialized_map.items():
+                                if owner_by_output_id.setdefault(out_id, channel_id) == channel_id:
+                                    kept_channel_chunks.append(chunk)
+                                    added_any = True
+                            if added_any:
+                                stats["channels_kept"] += 1
+                                for ctag, b_cnt in raw_ch_tags.items():
+                                    rec = tag_tally["channel"].setdefault(ctag, [0, 0, 0])
+                                    rec[0] += 1
+                                    rec[1] += b_cnt
+                                    rec[2] += final_ch_tags.get(ctag, 0)
                     else:
                         stats["channels_dropped"] += 1
 
@@ -805,9 +808,26 @@ def process_epg_source(
                     if channel_id in channel_id_to_output_ids:
                         start, stop = get_programme_times(element)
                         if start is not None and programme_is_in_window(start, stop, window_start, window_end):
+                            allowed_out_ids = [
+                                out_id
+                                for out_id in sorted(channel_id_to_output_ids[channel_id])
+                                if owner_by_output_id.get(out_id) in (None, channel_id)
+                            ]
+                            if not allowed_out_ids:
+                                if root_element is not None:
+                                    root_element.remove(element)
+                                element.clear()
+                                depth -= 1
+                                continue
+
+                            for out_id in allowed_out_ids:
+                                owner_by_output_id[out_id] = channel_id
+
                             if DROP_EMPTY_CHANNELS and channel_id not in flushed_channel_ids:
-                                for serialized_list, raw_ch_tags, final_ch_tags in pending_channels.pop(channel_id, ()):
-                                    kept_channel_chunks.extend(serialized_list)
+                                for serialized_map, raw_ch_tags, final_ch_tags in pending_channels.pop(channel_id, ()):
+                                    for out_id in allowed_out_ids:
+                                        if out_id in serialized_map:
+                                            kept_channel_chunks.append(serialized_map[out_id])
                                     for ctag, b_cnt in raw_ch_tags.items():
                                         rec = tag_tally["channel"].setdefault(ctag, [0, 0, 0])
                                         rec[0] += 1
@@ -832,7 +852,7 @@ def process_epg_source(
                             stats["kept_programmes"] += 1
                             stats["channels_with_kept_programme"].add(channel_id)
 
-                            for out_id in sorted(channel_id_to_output_ids[channel_id]):
+                            for out_id in allowed_out_ids:
                                 element.set("channel", out_id)
                                 programmes_output.write(
                                     ET.tostring(element, encoding="utf-8", short_empty_elements=True)
