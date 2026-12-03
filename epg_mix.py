@@ -56,7 +56,7 @@ MAX_DESC_CHARS = 400
 
 # Не записывать в итоговый XML пустые теги <channel>, у которых нет ни одной
 # передачи в окне дат (уменьшает размер файла и убирает пустые карточки).
-DROP_EMPTY_CHANNELS = True
+DROP_EMPTY_CHANNELS = False
 
 # Теги, которые удаляются из <channel> и <programme> для экономии места
 REMOVED_CHANNEL_TAGS = {"icon"}
@@ -182,23 +182,11 @@ def base_names_compatible(source_name, reference_name):
     return True
 
 
-NON_CIS_COUNTRIES = {
-    "US", "UK", "GB", "DE", "IL", "TR", "RO", "PL", "FR", "CA",
-    "IT", "ES", "NL", "BE", "CH", "AT", "FI", "SE", "NO", "DK",
-    "HU", "CZ", "BG", "GR", "HR", "SI", "SK", "PT", "IE", "AU", "NZ",
-    "IN", "JP", "KR", "BR", "AR", "MX",
-}
-
-
 def base_names_compatible_iptvx(source_name, reference_name):
-    """Проверка совместимости для iptvx.one: не подставляем русские каналы без метки страны в US/EU/GR и др."""
+    """Проверка совместимости для iptvx.one: качество игнорируем, проверяем только страну."""
     source_countries = edge_country_codes(source_name)
     reference_countries = edge_country_codes(reference_name)
-
-    if source_countries and reference_countries:
-        return not source_countries.isdisjoint(reference_countries)
-
-    if reference_countries & NON_CIS_COUNTRIES and not source_countries:
+    if source_countries and reference_countries and source_countries.isdisjoint(reference_countries):
         return False
 
     return True
@@ -519,9 +507,8 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
     for name in display_names:
         if name:
             normalized = normalize_name(name)
-            for candidate_title in by_name.get(normalized, []):
-                if base_names_compatible_iptvx(name, candidate_title):
-                    matched.add(candidate_title)
+            if normalized in by_name:
+                matched.update(by_name[normalized])
 
     for name in display_names:
         if not name:
@@ -657,15 +644,6 @@ def get_display_names(element):
     ]
 
 
-def set_single_display_name(element, title):
-    """Оставляет в <channel> только одно точное <display-name>, чтобы плеер не путал дубли."""
-    for child in list(element):
-        if local_name(child.tag) == "display-name":
-            element.remove(child)
-    name_el = ET.SubElement(element, "display-name")
-    name_el.text = title
-
-
 # ============================================================
 # 7. ПОТОКОВАЯ ОБРАБОТКА ОДНОГО ИСТОЧНИКА EPG
 #    (фильтрация каналов/передач, буферизация пустых, подмена ID)
@@ -686,8 +664,7 @@ def process_epg_source(
       - теги <programme> сразу пишет в programmes_output;
       - теги <channel> возвращает списком байтов (только те, у которых
         нашлась хотя бы 1 передача, если DROP_EMPTY_CHANNELS=True);
-      - гарантирует, что каждый итоговый tvg-id (out_id) получает передачи
-        только от одного канала-источника без дублей и наложений.
+      - попутно собирает статистику по ненулевым тегам в tag_tally.
     """
     stats = {
         "xml_channels_seen": 0,
@@ -704,7 +681,6 @@ def process_epg_source(
     pending_channels = {}
     kept_channel_chunks = []
     flushed_channel_ids = set()
-    owner_by_output_id = {}
 
     root_element = None
     root_attrib = {}
@@ -751,6 +727,7 @@ def process_epg_source(
 
                         channel_id_to_output_ids.setdefault(channel_id, set()).update(output_ids)
 
+                        # Учитываем теги канала (только для сохраняемых каналов)
                         raw_ch_tags = {}
                         for child in element:
                             ctag = local_name(child.tag)
@@ -763,41 +740,26 @@ def process_epg_source(
                             ctag = local_name(child.tag)
                             final_ch_tags[ctag] = final_ch_tags.get(ctag, 0) + len(ET.tostring(child, encoding="utf-8"))
 
-                        serialized_map = {}
-                        if title_to_output_id is not None:
-                            for t in sorted(matched_titles):
-                                out_id = title_to_output_id.get(t) or channel_id
-                                if out_id in serialized_map:
-                                    continue
-                                element.set("id", out_id)
-                                set_single_display_name(element, t)
-                                serialized_map[out_id] = ET.tostring(
-                                    element, encoding="utf-8", short_empty_elements=True
-                                )
-                        else:
-                            for out_id in sorted(output_ids):
-                                element.set("id", out_id)
-                                serialized_map[out_id] = ET.tostring(
-                                    element, encoding="utf-8", short_empty_elements=True
-                                )
+                        serialized_list = []
+                        for out_id in sorted(output_ids):
+                            element.set("id", out_id)
+                            serialized_list.append(
+                                ET.tostring(element, encoding="utf-8", short_empty_elements=True)
+                            )
 
                         if DROP_EMPTY_CHANNELS:
                             pending_channels.setdefault(channel_id, []).append(
-                                (serialized_map, raw_ch_tags, final_ch_tags)
+                                (serialized_list, raw_ch_tags, final_ch_tags)
                             )
                         else:
-                            added_any = False
-                            for out_id, chunk in serialized_map.items():
-                                if owner_by_output_id.setdefault(out_id, channel_id) == channel_id:
-                                    kept_channel_chunks.append(chunk)
-                                    added_any = True
-                            if added_any:
-                                stats["channels_kept"] += 1
-                                for ctag, b_cnt in raw_ch_tags.items():
-                                    rec = tag_tally["channel"].setdefault(ctag, [0, 0, 0])
-                                    rec[0] += 1
-                                    rec[1] += b_cnt
-                                    rec[2] += final_ch_tags.get(ctag, 0)
+                            for chunk in serialized_list:
+                                kept_channel_chunks.append(chunk)
+                            stats["channels_kept"] += 1
+                            for ctag, b_cnt in raw_ch_tags.items():
+                                rec = tag_tally["channel"].setdefault(ctag, [0, 0, 0])
+                                rec[0] += 1
+                                rec[1] += b_cnt
+                                rec[2] += final_ch_tags.get(ctag, 0)
                     else:
                         stats["channels_dropped"] += 1
 
@@ -808,26 +770,9 @@ def process_epg_source(
                     if channel_id in channel_id_to_output_ids:
                         start, stop = get_programme_times(element)
                         if start is not None and programme_is_in_window(start, stop, window_start, window_end):
-                            allowed_out_ids = [
-                                out_id
-                                for out_id in sorted(channel_id_to_output_ids[channel_id])
-                                if owner_by_output_id.get(out_id) in (None, channel_id)
-                            ]
-                            if not allowed_out_ids:
-                                if root_element is not None:
-                                    root_element.remove(element)
-                                element.clear()
-                                depth -= 1
-                                continue
-
-                            for out_id in allowed_out_ids:
-                                owner_by_output_id[out_id] = channel_id
-
                             if DROP_EMPTY_CHANNELS and channel_id not in flushed_channel_ids:
-                                for serialized_map, raw_ch_tags, final_ch_tags in pending_channels.pop(channel_id, ()):
-                                    for out_id in allowed_out_ids:
-                                        if out_id in serialized_map:
-                                            kept_channel_chunks.append(serialized_map[out_id])
+                                for serialized_list, raw_ch_tags, final_ch_tags in pending_channels.pop(channel_id, ()):
+                                    kept_channel_chunks.extend(serialized_list)
                                     for ctag, b_cnt in raw_ch_tags.items():
                                         rec = tag_tally["channel"].setdefault(ctag, [0, 0, 0])
                                         rec[0] += 1
@@ -852,7 +797,7 @@ def process_epg_source(
                             stats["kept_programmes"] += 1
                             stats["channels_with_kept_programme"].add(channel_id)
 
-                            for out_id in allowed_out_ids:
+                            for out_id in sorted(channel_id_to_output_ids[channel_id]):
                                 element.set("channel", out_id)
                                 programmes_output.write(
                                     ET.tostring(element, encoding="utf-8", short_empty_elements=True)
@@ -971,59 +916,11 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
 
             output.write(b"</" + closing_part)
 
-        print("Проверка итогового GZIP, XML и пересечений передач...")
+        print("Проверка итогового GZIP и XML...")
         checked_elements = 0
-        ids_from_1 = {
-            title_to_tvg_id.get(t) or ch_id
-            for ch_id in stats_epgone["channels_with_kept_programme"]
-            for t in stats_epgone["channel_id_to_titles"].get(ch_id, ())
-        }
-        prog_intervals = {}
-        idx_st = 0
         with gzip.open(temporary_output, "rb") as check_file:
-            for _, elem in ET.iterparse(check_file, events=("end",)):
+            for _, _ in ET.iterparse(check_file, events=("end",)):
                 checked_elements += 1
-                if local_name(elem.tag) == "programme":
-                    cid = elem.get("channel", "").strip()
-                    st, sp = get_programme_times(elem)
-                    if cid and st is not None:
-                        src_num = 1 if cid in ids_from_1 else 2
-                        prog_intervals.setdefault(cid, []).append((st, sp or st, src_num))
-                elem.clear()
-
-        cross_overlaps, cross_channels = 0, 0
-        inner1_overlaps, inner1_channels = 0, 0
-        inner2_overlaps, inner2_channels = 0, 0
-
-        for cid, items in prog_intervals.items():
-            items.sort(key=lambda x: x[idx_st])
-            ch_cross = ch_in1 = ch_in2 = 0
-            last_by_src = {}
-            for st, sp, src_num in items:
-                other_src = 2 if src_num == 1 else 1
-                other_stop = last_by_src.get(other_src)
-                if other_stop is not None and st < other_stop:
-                    ch_cross += 1
-
-                same_stop = last_by_src.get(src_num)
-                if same_stop is not None and st < same_stop:
-                    if src_num == 1:
-                        ch_in1 += 1
-                    else:
-                        ch_in2 += 1
-
-                if same_stop is None or sp > same_stop:
-                    last_by_src[src_num] = sp
-
-            if ch_cross:
-                cross_overlaps += ch_cross
-                cross_channels += 1
-            if ch_in1:
-                inner1_overlaps += ch_in1
-                inner1_channels += 1
-            if ch_in2:
-                inner2_overlaps += ch_in2
-                inner2_channels += 1
 
         total_channels_kept = stats_epgone["channels_kept"] + stats_iptvx["channels_kept"]
         total_programmes_kept = stats_epgone["kept_programmes"] + stats_iptvx["kept_programmes"]
@@ -1132,9 +1029,6 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         f"  Остались без передач:                      {len(still_without_programme)}",
         f"  Уникальных <channel> в итоговом XML:       {total_channels_kept}",
         f"  Передач <programme> в итоговом XML:        {total_programmes_kept}",
-        f"  Пересечений передач между источниками:     {cross_overlaps} (каналов: {cross_channels})",
-        f"  Внутренних пересечений в epg.one:          {inner1_overlaps} (каналов: {inner1_channels})",
-        f"  Внутренних пересечений в iptvx.one:        {inner2_overlaps} (каналов: {inner2_channels})",
         "",
         "РАЗМЕРЫ:",
         f"  Источник epg.one (GZIP):     {epgone_source_size / 1024 / 1024:.2f} МБ",
