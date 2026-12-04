@@ -461,6 +461,10 @@ def build_iptvx_base_name_index(channels):
     by_base_name = {}
 
     for channel in channels:
+        tvg_id = (channel.get("tvg_id") or "").strip()
+        if tvg_id and not tvg_id.isdigit():
+            continue
+
         title = channel["title"]
         countryless = strip_country_suffix(strip_country_prefix(title))
         base = normalize_base_name(countryless)
