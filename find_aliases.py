@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
+
 IPTVX_EPG_URL = "https://iptvx.one/epg/epg.xml.gz"
 CHANNELS_FILE = "channels.txt"
 COVERAGE_FILE = "epg_mix_coverage.txt"
