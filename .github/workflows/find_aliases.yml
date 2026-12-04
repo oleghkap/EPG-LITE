@@ -1,6 +1,13 @@
 name: Find Aliases
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'find_aliases.py'
+      
   workflow_dispatch:
+
 permissions:
   contents: write
 jobs:
