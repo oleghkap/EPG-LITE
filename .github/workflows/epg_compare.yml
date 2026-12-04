@@ -1,6 +1,13 @@
 name: EPG Compare
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'epg_compare.py'
+      
   workflow_dispatch:
+
 permissions:
   contents: write
 jobs:
