@@ -1,6 +1,6 @@
-ПОДСКАЗКИ ДЛЯ MANUAL_ALIASES (проверено пустых каналов: 376):
+ПОДСКАЗКИ ДЛЯ MANUAL_ALIASES (проверено пустых каналов: 374):
 
-Найдено кандидатов: 166
+Найдено кандидатов: 164
 
   509. PG Premiere HD -> "BOX Serial Premiere 4K" (id: box-serial-premiere-4k, передач: 81); "Premiere HD 1" (id: premierehd1, передач: 40); "BCU Premium Premiere 4K HDR" (id: bcu-premium-premiere-4k-hdr, передач: 38)
   510. PG Premium HD -> "Трофей Premium" (id: trofey-premium, передач: 96); "BCU Premium Crime 4K HDR" (id: bcu-premium-crime-4k-hdr, передач: 86); "Шант Premium HD" (id: shant-premium-hd, передач: 76)
@@ -58,7 +58,7 @@
   1265. Триколор Спорт 5 -> "Зал 18 (Триколор)" (id: zal-18-tricolor, передач: 534); "Зал 16 (Триколор)" (id: zal-16-tricolor, передач: 153); "Зал 09 (Триколор)" (id: zal-09-tricolor, передач: 152)
   1335. StrahTV Том и Джерри -> "Velilla TV Том и Джерри HD" (id: velilla-tij, передач: 547); "Kernel TV Том и Джерри" (id: kernel-tomjerry, передач: 352)
   1424. CHD-TV Rock HD -> "KBC-Наш Rock" (id: kbc-nash-rock, передач: 44); "Velilla TV Pop And Rock Concerts HD" (id: velilla-poprockconc, передач: 36); "Eska Rock TV" (id: eskatv-rock, передач: 35)
-  1435. FRESH Concerts HD -> "Velilla TV Hard And Heavy Concerts HD" (id: velilla-hardheavyconc, передач: 37); "Stingray Qello Concerts" (id: stingray-qello, передач: 36); "Velilla TV Pop And Rock Concerts HD" (id: velilla-poprockconc, передач: 36)
+  1435. FRESH Concerts HD -> "Velilla TV Hard And Heavy Concerts HD" (id: velilla-hardheavyconc, передач: 37); "Velilla TV Pop And Rock Concerts HD" (id: velilla-poprockconc, передач: 36); "Stingray Qello Concerts" (id: stingray-qello, передач: 36)
   1436. FRESH Dance HD -> "Music Box Dance" (id: musicbox-dance, передач: 63); "4Fun Fit&Dance [PL]" (id: 4fun-dance, передач: 31); "Mooz Dance [RO]" (id: mooz-dance-ro, передач: 14)
   1437. FRESH Hits HD -> "Music Box Hits" (id: musicbox-hits, передач: 63); "4fun Kids [PL]" (id: 4fun-gold, передач: 52); "FilmBox+ Hits [PL]" (id: filmbox-premium-pl, передач: 32)
   1439. FRESH Retro HD -> "Stingray Retro [CA]" (id: stingray-retro-ca, передач: 9)
@@ -125,17 +125,17 @@
   1675. Red TV Russian -> "EroLuxe Russian" (id: eroluxe-russian, передач: 155); "KBC-Russian Комедия" (id: kbc-russian-comedia, передач: 43); "BCU Premium Russian 4K HDR" (id: bcu-premium-rus-4k-hdr, передач: 36)
   1676. Red TV Teen -> "SKY HIGH TEEN FHD" (id: sky-high-teen-fhd, передач: 55)
   1678. Red XXX -> "SKY HIGH RED S FHD" (id: sky-high-red-s-fhd, передач: 68); "Dorcel XXX" (id: dorcel-xxx, передач: 43); "TVPlay Мульт XXX" (id: tvplay-multxxx, передач: 41)
-  1681. RK Prime -> "Now Sports Prime [HK]" (id: now-sports-prime-hk, передач: 35); "Now Sports Plus [HK]" (id: now-sports-plus, передач: 35); "Cinema Prime HD" (id: cinema-prime-ua, передач: 34)
+  1681. RK Prime -> "Now Sports Plus [HK]" (id: now-sports-plus, передач: 35); "Now Sports Prime [HK]" (id: now-sports-prime-hk, передач: 35); "Cinema Prime HD" (id: cinema-prime-ua, передач: 34)
   1686. Sexy Hot -> "Hot Zone [IL]" (id: hot-zone-il, передач: 64); "Music Box Sexy" (id: musicbox-sexy, передач: 63); "Hot Cinema 3 [IL]" (id: hot-cinema-3-il, передач: 25)
   1697. True Amateurs -> "Viasat True Crime CEE" (id: viasat-true-crime-cee, передач: 65)
   1711. White Boxxx -> "AXN White [PL]" (id: axn-white-pl, передач: 54)
   1716. XY Max HD -> "Kidzone Max" (id: kidzone, передач: 145); "Sky Sport Max [IT]" (id: sky-sport-max-it, передач: 64); "Max Sport 1 [HR]" (id: max-sport-1-hr, передач: 35)
   1717. XY Mix HD -> "Sky Sports Mix [UK]" (id: sky-sports-mix, передач: 84); "Sky Sport Mix [IT]" (id: sky-sport-mix-it, передач: 44); "Sky Sport Mix [DE]" (id: sky-sport-mix-de, передач: 39)
   1746. ABC HD US -> "TVP ABC" (id: tvp-abc, передач: 199); "ABC News Live [US]" (id: abc-news-live-us, передач: 6)
-  1773. beIN Sports 4 US -> "beIN Sports News" (id: bein-sports-news, передач: 76); "beIN Sports 2 [SG]" (id: bein-sports-2-singapore, передач: 51); "BeIN Sports 1 [HK]" (id: bein-sports-1-hk, передач: 49)
-  1774. beIN Sports 5 US -> "beIN Sports News" (id: bein-sports-news, передач: 76); "beIN Sports 2 [SG]" (id: bein-sports-2-singapore, передач: 51); "BeIN Sports 1 [HK]" (id: bein-sports-1-hk, передач: 49)
-  1775. beIN Sports 6 US -> "beIN Sports News" (id: bein-sports-news, передач: 76); "beIN Sports 2 [SG]" (id: bein-sports-2-singapore, передач: 51); "BeIN Sports 1 [HK]" (id: bein-sports-1-hk, передач: 49)
-  1776. beIN Sports 7 US -> "beIN Sports News" (id: bein-sports-news, передач: 76); "beIN Sports 2 [SG]" (id: bein-sports-2-singapore, передач: 51); "BeIN Sports 1 [HK]" (id: bein-sports-1-hk, передач: 49)
+  1773. beIN Sports 4 US -> "beIN Sports News" (id: bein-sports-news, передач: 76); "beIN Sports 2 [SG]" (id: bein-sports-2-singapore, передач: 51); "beIN Sports 1 [SG]" (id: bein-sports-1-singapore, передач: 49)
+  1774. beIN Sports 5 US -> "beIN Sports News" (id: bein-sports-news, передач: 76); "beIN Sports 2 [SG]" (id: bein-sports-2-singapore, передач: 51); "beIN Sports 1 [SG]" (id: bein-sports-1-singapore, передач: 49)
+  1775. beIN Sports 6 US -> "beIN Sports News" (id: bein-sports-news, передач: 76); "beIN Sports 2 [SG]" (id: bein-sports-2-singapore, передач: 51); "beIN Sports 1 [SG]" (id: bein-sports-1-singapore, передач: 49)
+  1776. beIN Sports 7 US -> "beIN Sports News" (id: bein-sports-news, передач: 76); "beIN Sports 2 [SG]" (id: bein-sports-2-singapore, передач: 51); "beIN Sports 1 [SG]" (id: bein-sports-1-singapore, передач: 49)
   1799. Cinemax Hits HD US -> "Music Box Hits" (id: musicbox-hits, передач: 63); "4fun Gold" (id: 4fun-gold, передач: 52); "Cinemax 2" (id: cinemax2, передач: 39)
   1802. Comedy Central HD US -> "Polsat Comedy C.E." (id: polsat-comedy-ce, передач: 118); "Duo 6 Baltic" (id: duo-comedy-lt, передач: 151); "Duo Comedy [EE]" (id: duo-comedy-ee, передач: 117)
   1814. Crime + Investigation HD US -> "CI Polsat HD" (id: ci-polsat, передач: 78); "Bear TV Yafo Crime IL HD" (id: bear-tv-yafo-crime-il-hd, передач: 104); "BCU Premium Crime 4K HDR" (id: bcu-premium-crime-4k-hdr, передач: 86)
@@ -144,7 +144,7 @@
   1832. Discovery Family HD US -> "Velilla TV Perverse Family UHD" (id: velilla-perversefamily, передач: 328); "Velilla TV My Pervy Family UHD" (id: velilla-mypervfam, передач: 114); "Canal+ Family HD" (id: canal-pl-family, передач: 69)
   1833. Discovery Life HD US -> "ID Xtra [EU]" (id: id-xtra-eu, передач: 60); "TV3 Life" (id: lnt, передач: 58)
   1835. Disney XD HD US -> "Oasis Disney Мультсериалы" (id: oasis-disneyseries, передач: 171); "Disney" (id: disney-c, передач: 94); "Liberty Disney" (id: liberty-disney, передач: 48)
-  1838. Duo 3 HD LT -> "Duo Comedy [LT]" (id: duo-comedy-lt, передач: 151); "Duo Comedy [EE]" (id: duo-comedy-ee, передач: 117); "Duo One [EE]" (id: duo-one-ee, передач: 117)
+  1838. Duo 3 HD LT -> "Duo Comedy [LT]" (id: duo-comedy-lt, передач: 151); "Duo One [EE]" (id: duo-one-ee, передач: 117); "Duo Comedy [EE]" (id: duo-comedy-ee, передач: 117)
   1852. ESPN Deportes HD US -> "ESPN News [US]" (id: espn-news-us, передач: 48); "ESPN U [US]" (id: espn-u-us, передач: 29)
   1876. Fox 5 WNYW HD US -> "Fox Business [US]" (id: fox-business-us, передач: 55); "Fox Soccer Plus [US]" (id: fox-soccer-plus-us, передач: 25)
   1878. Fox Sports 1 HD US -> "Fox Business [US]" (id: fox-business-us, передач: 55); "Fox Soccer Plus [US]" (id: fox-soccer-plus-us, передач: 25)
@@ -160,8 +160,6 @@
   1945. Nick Jr. HD US -> "Nick Jr. Baltic" (id: nick-jr-baltic, передач: 219)
   1958. Paramount Network HD US -> "Food Network [EU]" (id: food-network-eu, передач: 87); "YES Network [US]" (id: yes-network-us, передач: 42); "The Country Network [US]" (id: the-country-ntwrk-us, передач: 39)
   1971. Red Bull TV HD DE -> "SKY HIGH RED S FHD" (id: sky-high-red-s-fhd, передач: 68)
-  2010. SportsNet New York HD US -> "SNY: SportsNet New York [US]" (id: sportsnet-ny-sny-us, передач: 46)
-  2024. Tivibu Spor 1 HD TR -> "Tivibu Spor [TR]" (id: tivibu-spor, передач: 40); "Tivibu Spor 2 [TR]" (id: tivibu-spor-2, передач: 5); "Tivibu Spor 4 [TR]" (id: tivibu-spor-4, передач: 5)
   2028. TNT HD US -> "TNT Sport 2" (id: bt-sport2, передач: 69); "TNT Sport 4" (id: bt-sport4, передач: 67); "TNT Sport 3" (id: bt-sport3, передач: 63)
   2042. TVG Network HD US -> "Food Network [EU]" (id: food-network-eu, передач: 87); "YES Network [US]" (id: yes-network-us, передач: 42); "The Country Network [US]" (id: the-country-ntwrk-us, передач: 39)
   2047. USA HD US -> "RTVI США" (id: rtvi-usa, передач: 83)
