@@ -105,6 +105,9 @@ QUALITY_EQUIVALENTS = {
 # "Название как в вашем плейлисте": {"Название(я) как в iptvx.one"}
 MANUAL_ALIASES = {
     "BCU Media HD OLD": {"BCU Media HD"},
+    "Cosmote Sport 1 HD GR": {"Cosmote Sport 1 [GR]"},
+    "Cosmote Sport 2 HD GR": {"Cosmote Sport 2 [GR]"},
+    "Cosmote Sport 3 HD GR": {"Cosmote Sport 3 [GR]"},
     "ESPNU HD US": {"ESPN U HD"},
     "FilmUA Drama UA": {"Film.Ua Drama"},
 }
@@ -439,17 +442,20 @@ def build_reference_index(channels):
         title = channel["title"]
         tvg_id = (channel.get("tvg_id") or "").strip()
 
+        normalized = normalize_name(title)
+        countryless = strip_country_suffix(strip_country_prefix(title))
+        base = normalize_base_name(countryless)
+        is_forced_iptvx = base in MANUAL_ALIASES_NORMALIZED
+
         if tvg_id:
-            by_tvg_id.setdefault(tvg_id.casefold(), []).append(title)
-            if not tvg_id.isdigit():
+            if not is_forced_iptvx:
+                by_tvg_id.setdefault(tvg_id.casefold(), []).append(title)
+            if not tvg_id.isdigit() or is_forced_iptvx:
                 continue
 
-        normalized = normalize_name(title)
         if normalized:
             by_name.setdefault(normalized, []).append(title)
 
-        countryless = strip_country_suffix(strip_country_prefix(title))
-        base = normalize_base_name(countryless)
         if base:
             by_base_name.setdefault(base, []).append(title)
 
@@ -543,40 +549,46 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
 # 6. СКАЧИВАНИЕ EPG, РАЗБОР ДАТ И ОЧИСТКА ТЕГОВ XMLTV
 # ============================================================
 
-def download_file(url, destination):
-    """Скачивает и проверяет целостность GZIP-архива с телепрограммой."""
+def download_file(url, destination, retries=3, retry_delay=10):
+    """Скачивает и проверяет целостность GZIP-архива (с автоповторами при сбое)."""
+    import time as _time
+
     request = urllib.request.Request(
         url,
         headers={"User-Agent": "Mozilla/5.0 (compatible; EPG-LITE-mix/1.0)"},
     )
-    try:
-        print(f"Скачивание: {url}")
-        if os.path.exists(destination):
-            os.remove(destination)
+    for attempt in range(1, retries + 1):
+        try:
+            print(f"Скачивание ({attempt}/{retries}): {url}")
+            if os.path.exists(destination):
+                os.remove(destination)
 
-        with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response:
-            with open(destination, "wb") as output:
-                shutil.copyfileobj(response, output, BUFFER_SIZE)
+            with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response:
+                with open(destination, "wb") as output:
+                    shutil.copyfileobj(response, output, BUFFER_SIZE)
 
-        file_size = os.path.getsize(destination)
-        if file_size < 100:
-            raise RuntimeError(f"Слишком маленький файл: {file_size} байт.")
+            file_size = os.path.getsize(destination)
+            if file_size < 100:
+                raise RuntimeError(f"Слишком маленький файл: {file_size} байт.")
 
-        with open(destination, "rb") as source:
-            if source.read(2) != b"\x1f\x8b":
-                raise RuntimeError("Полученный файл не является GZIP-архивом.")
+            with open(destination, "rb") as source:
+                if source.read(2) != b"\x1f\x8b":
+                    raise RuntimeError("Полученный файл не является GZIP-архивом.")
 
-        with gzip.open(destination, "rb") as source:
-            while source.read(BUFFER_SIZE):
-                pass
+            with gzip.open(destination, "rb") as source:
+                while source.read(BUFFER_SIZE):
+                    pass
 
-        print(f"Скачивание завершено: {file_size / 1024 / 1024:.2f} МБ")
-        return True
-    except Exception as exc:
-        print(f"Ошибка скачивания: {exc}")
-        if os.path.exists(destination):
-            os.remove(destination)
-        return False
+            print(f"Скачивание завершено: {file_size / 1024 / 1024:.2f} МБ")
+            return True
+        except Exception as exc:
+            print(f"Ошибка скачивания (попытка {attempt}/{retries}): {exc}")
+            if os.path.exists(destination):
+                os.remove(destination)
+            if attempt < retries:
+                _time.sleep(retry_delay)
+
+    return False
 
 
 XMLTV_DATETIME_PATTERN = re.compile(r"^\s*(\d{14})(?:\s*([+-])(\d{2}):?(\d{2}))?\s*$")
@@ -904,8 +916,8 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     print(f"Эталонных каналов ({REFERENCE_FILE}): {len(reference_titles)}")
     print(f"Окно дат: {first_day} — {last_day} ({total_window_days} дн.)")
 
-    epgone_source_size = os.path.getsize(epgone_path)
-    iptvx_source_size = os.path.getsize(iptvx_path)
+    epgone_source_size = os.path.getsize(epgone_path) if epgone_path else 0
+    iptvx_source_size = os.path.getsize(iptvx_path) if iptvx_path else 0
 
     output_dir = os.path.dirname(os.path.abspath(output_path))
     os.makedirs(output_dir, exist_ok=True)
@@ -920,19 +932,35 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     tag_tally = {"programme": {}, "channel": {}}
 
     try:
+        empty_stats = {
+            "xml_channels_seen": 0,
+            "channels_kept": 0,
+            "channels_dropped": 0,
+            "total_programmes": 0,
+            "kept_programmes": 0,
+            "matched_reference_titles": set(),
+            "channel_id_to_titles": {},
+            "channels_with_kept_programme": set(),
+        }
+        root_tag, root_attrib = "tv", {}
+
         with open(temp_programmes, "wb") as prog_out:
-            print(f"Источник 1 (основной): {EPG_URL}")
-            stats_epgone, ch_chunks_1, root_tag, root_attrib = process_epg_source(
-                epgone_path,
-                prog_out,
-                match_titles_fn=lambda ch_id, names: match_reference_titles(
-                    ch_id, names, by_name, by_base_name, by_tvg_id
-                ),
-                title_filter=None,
-                window_start=window_start,
-                window_end=window_end,
-                tag_tally=tag_tally,
-            )
+            if epgone_path:
+                print(f"Источник 1 (основной): {EPG_URL}")
+                stats_epgone, ch_chunks_1, root_tag, root_attrib = process_epg_source(
+                    epgone_path,
+                    prog_out,
+                    match_titles_fn=lambda ch_id, names: match_reference_titles(
+                        ch_id, names, by_name, by_base_name, by_tvg_id
+                    ),
+                    title_filter=None,
+                    window_start=window_start,
+                    window_end=window_end,
+                    tag_tally=tag_tally,
+                )
+            else:
+                print("Источник 1 (epg.one) недоступен — весь список передаётся в источник 2.")
+                stats_epgone, ch_chunks_1 = dict(empty_stats), []
 
             titles_with_programme_epgone = {
                 title
@@ -941,21 +969,26 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             }
             remaining_titles = set(reference_titles) - titles_with_programme_epgone
 
-            print(f"Источник 2 (дополнительный): {IPTVX_EPG_URL}")
-            print(f"Каналов для добора в источнике 2: {len(remaining_titles)}")
-
-            stats_iptvx, ch_chunks_2, _, _ = process_epg_source(
-                iptvx_path,
-                prog_out,
-                match_titles_fn=lambda ch_id, names: match_reference_titles_iptvx(
-                    ch_id, names, by_name, by_base_name_iptvx, by_tvg_id
-                ),
-                title_filter=remaining_titles,
-                window_start=window_start,
-                window_end=window_end,
-                tag_tally=tag_tally,
-                title_to_output_id=title_to_tvg_id,
-            )
+            if iptvx_path:
+                print(f"Источник 2 (дополнительный): {IPTVX_EPG_URL}")
+                print(f"Каналов для добора в источнике 2: {len(remaining_titles)}")
+                stats_iptvx, ch_chunks_2, rt2, ra2 = process_epg_source(
+                    iptvx_path,
+                    prog_out,
+                    match_titles_fn=lambda ch_id, names: match_reference_titles_iptvx(
+                        ch_id, names, by_name, by_base_name_iptvx, by_tvg_id
+                    ),
+                    title_filter=remaining_titles,
+                    window_start=window_start,
+                    window_end=window_end,
+                    tag_tally=tag_tally,
+                    title_to_output_id=title_to_tvg_id,
+                )
+                if not epgone_path:
+                    root_tag, root_attrib = rt2, ra2
+            else:
+                print("Источник 2 (iptvx.one) недоступен — сборка только по источнику 1.")
+                stats_iptvx, ch_chunks_2 = dict(empty_stats), []
 
         with gzip.open(temporary_output, "wb", compresslevel=GZIP_LEVEL) as output:
             output.write(b'<?xml version="1.0" encoding="utf-8"?>\n')
@@ -1219,14 +1252,20 @@ def main():
     sync_reference_channels()
     reference_channels = load_reference_channels(REFERENCE_FILE)
 
-    if not download_file(EPG_URL, RAW_FILE):
-        raise RuntimeError("Не удалось скачать основной источник EPG (epg.one).")
+    ok_epgone = download_file(EPG_URL, RAW_FILE)
+    ok_iptvx = download_file(IPTVX_EPG_URL, RAW_FILE_IPTVX)
 
-    if not download_file(IPTVX_EPG_URL, RAW_FILE_IPTVX):
-        raise RuntimeError("Не удалось скачать дополнительный источник EPG (iptvx.one).")
+    if not ok_epgone and not ok_iptvx:
+        print("ВНИМАНИЕ: оба источника EPG недоступны. Прежний файл сохранён без изменений.")
+        return
 
     try:
-        build_mix_epg(RAW_FILE, RAW_FILE_IPTVX, OUTPUT_FILE, reference_channels)
+        build_mix_epg(
+            RAW_FILE if ok_epgone else None,
+            RAW_FILE_IPTVX if ok_iptvx else None,
+            OUTPUT_FILE,
+            reference_channels,
+        )
     finally:
         for path in (RAW_FILE, RAW_FILE_IPTVX):
             if os.path.exists(path):
