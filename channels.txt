@@ -880,7 +880,7 @@
 878  | FashionBox HD                           | 9097                             | Развлекательные
 879  | Gags Network                            | 3551                             | Развлекательные
 880  | Home 4K                                 | 2745                             | Развлекательные
-881  | Luxury                                  | 2759                             | Развлекательные
+881  | Luxury                                  | luxury                           | Развлекательные
 882  | Luxury HD                               | luxury-hd                        | Развлекательные
 883  | Luxury HD orig                          | luxury-hd                        | Развлекательные
 884  | MM Relax HD                             | 5573                             | Развлекательные
