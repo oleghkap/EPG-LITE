@@ -222,6 +222,7 @@ def _normalized_manual_aliases(raw_aliases):
 
 
 MANUAL_ALIASES_NORMALIZED = _normalized_manual_aliases(MANUAL_ALIASES)
+MANUAL_ALIASES_EXACT_KEYS = {normalize_name(k) for k in MANUAL_ALIASES}
 
 
 def local_name(tag):
@@ -445,7 +446,7 @@ def build_reference_index(channels):
         normalized = normalize_name(title)
         countryless = strip_country_suffix(strip_country_prefix(title))
         base = normalize_base_name(countryless)
-        is_forced_iptvx = base in MANUAL_ALIASES_NORMALIZED
+        is_forced_iptvx = normalized in MANUAL_ALIASES_EXACT_KEYS
 
         if tvg_id:
             if not is_forced_iptvx:
