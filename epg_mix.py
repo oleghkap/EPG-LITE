@@ -1264,17 +1264,12 @@ def main():
         print("ВНИМАНИЕ: оба источника EPG недоступны. Прежний файл сохранён без изменений.")
         return
 
-    try:
-        build_mix_epg(
-            RAW_FILE if ok_epgone else None,
-            RAW_FILE_IPTVX if ok_iptvx else None,
-            OUTPUT_FILE,
-            reference_channels,
-        )
-    finally:
-        for path in (RAW_FILE, RAW_FILE_IPTVX):
-            if os.path.exists(path):
-                os.remove(path)
+    build_mix_epg(
+        RAW_FILE if ok_epgone else None,
+        RAW_FILE_IPTVX if ok_iptvx else None,
+        OUTPUT_FILE,
+        reference_channels,
+    )
 
 
 if __name__ == "__main__":
