@@ -36,10 +36,26 @@ jobs:
           PLAYLIST_URL: ${{ secrets.PLAYLIST_URL }}
         run: python epg_mix.py
 
+      - name: Publish raw EPG sources to Release
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-sources
+          name: Latest Raw EPG Sources
+          prerelease: true
+          make_latest: false
+          files: |
+            raw_epg_mix.xml.gz
+            raw_epg_mix_iptvx.xml.gz
+
+      - name: Clean up raw EPG files before git rebase
+        if: always()
+        run: rm -f raw_epg_mix.xml.gz raw_epg_mix_iptvx.xml.gz
+
       - name: Commit and Push Mix EPG files
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
 
           git add channels.txt epg_mix.xml.gz epg_mix_coverage.txt
 
