@@ -105,6 +105,8 @@ QUALITY_EQUIVALENTS = {
 # "Название как в вашем плейлисте": {"Название(я) как в iptvx.one"}
 MANUAL_ALIASES = {
     "BCU Media HD OLD": {"BCU Media HD"},
+    "BCU Premium Kinozakaz+ 4K HDR": {"BCU Premium Kinozakaz+ 4K HDR"},
+    "BCU Premium Premiere+ 4K HDR": {"BCU Premium Premiere+ 4K HDR"},
     "Cosmote Sport 1 HD GR": {"Cosmote Sport 1 [GR]"},
     "Cosmote Sport 2 HD GR": {"Cosmote Sport 2 [GR]"},
     "Cosmote Sport 3 HD GR": {"Cosmote Sport 3 [GR]"},
