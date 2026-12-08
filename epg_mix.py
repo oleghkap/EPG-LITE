@@ -114,13 +114,7 @@ MANUAL_ALIASES = {
     "FilmUA Drama UA": {"Film.Ua Drama"},
     "SportsNet New York HD US": {"SNY: SportsNet New York [US]"},
     "Tivibu Spor 1 HD TR": {"Tivibu Spor [TR]"},
-    "HGTV HD": {"HGTV", "HGTV [EU]"},
-}
-
-# Сдвиг времени передач в минутах для конкретного tvg-id (или названия канала):
-# Отрицательное число — сдвиг назад (например, -390 = -6 часов 30 минут), положительное — вперёд
-CHANNEL_TIME_SHIFTS = {
-    "608": -390,  # сдвиг -6 часов 30 минут (-390 мин)
+    "HGTV HD": {"HGTV", "HGTV [EU]"}
 }
 
 
@@ -647,11 +641,6 @@ def get_programme_times(element):
         return None, None
     return start, stop
 
-def format_xmltv_dt(dt):
-    """Форматирует datetime обратно в строку XMLTV: YYYYMMDDHHMMSS +HHMM."""
-    base = dt.strftime("%Y%m%d%H%M%S")
-    tz = dt.strftime("%z")
-    return f"{base} {tz}" if tz else base
 
 def programme_is_in_window(start, stop, window_start, window_end):
     """Проверяет, попадает ли передача в заданное окно дат."""
@@ -776,9 +765,10 @@ def process_epg_source(
                                 for t in matched_titles
                                 if title_to_output_id.get(t)
                             }
-                            if not output_ids:
-                                output_ids = {channel_id}
                         else:
+                            output_ids = set()
+
+                        if not output_ids:
                             output_ids = {channel_id}
 
                         channel_id_to_output_ids.setdefault(channel_id, set()).update(output_ids)
@@ -839,27 +829,6 @@ def process_epg_source(
 
                     if channel_id in channel_id_to_output_ids:
                         start, stop = get_programme_times(element)
-                        if start is not None:
-                            shift_mins = CHANNEL_TIME_SHIFTS.get(channel_id, 0)
-                            if not shift_mins:
-                                for oid in channel_id_to_output_ids[channel_id]:
-                                    if oid in CHANNEL_TIME_SHIFTS:
-                                        shift_mins = CHANNEL_TIME_SHIFTS[oid]
-                                        break
-                            if not shift_mins:
-                                for t in stats["channel_id_to_titles"].get(channel_id, ()):
-                                    if t in CHANNEL_TIME_SHIFTS:
-                                        shift_mins = CHANNEL_TIME_SHIFTS[t]
-                                        break
-
-                            if shift_mins:
-                                delta = timedelta(minutes=shift_mins)
-                                start = start + delta
-                                element.set("start", format_xmltv_dt(start))
-                                if stop is not None:
-                                    stop = stop + delta
-                                    element.set("stop", format_xmltv_dt(stop))
-
                         if start is not None and programme_is_in_window(start, stop, window_start, window_end):
                             allowed_out_ids = [
                                 out_id
