@@ -113,7 +113,7 @@ MANUAL_ALIASES = {
     "ESPNU HD US": {"ESPN U HD"},
     "FilmUA Drama UA": {"Film.Ua Drama"},
     "SportsNet New York HD US": {"SNY: SportsNet New York [US]"},
-    "Tivibu Spor 1 HD TR": {"Tivibu Spor [TR]"}
+    "Tivibu Spor 1 HD TR": {"Tivibu Spor [TR]"},
     "HGTV HD": {"HGTV", "HGTV [EU]"},
 }
 
