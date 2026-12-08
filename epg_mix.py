@@ -117,6 +117,12 @@ MANUAL_ALIASES = {
     "HGTV HD": {"HGTV", "HGTV [EU]"}
 }
 
+# Сдвиг времени передач в минутах для выбранных каналов (по tvg-id):
+# Отрицательное число — сдвиг назад (например, -390 = -6 часов 30 минут), положительное — вперёд
+CHANNEL_TIME_SHIFTS = {
+    "608": -390,
+}
+
 
 # ============================================================
 # 3. УТИЛИТЫ НОРМАЛИЗАЦИИ И СРАВНЕНИЯ ИМЁН КАНАЛОВ
@@ -687,6 +693,12 @@ def set_single_display_name(element, title):
     name_el = ET.SubElement(element, "display-name")
     name_el.text = title
 
+def format_xmltv_dt(dt):
+    """Форматирует datetime обратно в строку XMLTV: YYYYMMDDHHMMSS +HHMM."""
+    base = dt.strftime("%Y%m%d%H%M%S")
+    tz = dt.strftime("%z")
+    return f"{base} {tz}" if tz else base
+
 
 # ============================================================
 # 7. ПОТОКОВАЯ ОБРАБОТКА ОДНОГО ИСТОЧНИКА EPG
@@ -829,7 +841,23 @@ def process_epg_source(
 
                     if channel_id in channel_id_to_output_ids:
                         start, stop = get_programme_times(element)
+                        if start is not None:
+                            shift_mins = CHANNEL_TIME_SHIFTS.get(channel_id, 0)
+                            if not shift_mins:
+                                for oid in channel_id_to_output_ids[channel_id]:
+                                    if oid in CHANNEL_TIME_SHIFTS:
+                                        shift_mins = CHANNEL_TIME_SHIFTS[oid]
+                                        break
+                            if shift_mins:
+                                delta = timedelta(minutes=shift_mins)
+                                start = start + delta
+                                element.set("start", format_xmltv_dt(start))
+                                if stop is not None:
+                                    stop = stop + delta
+                                    element.set("stop", format_xmltv_dt(stop))
+
                         if start is not None and programme_is_in_window(start, stop, window_start, window_end):
+
                             allowed_out_ids = [
                                 out_id
                                 for out_id in sorted(channel_id_to_output_ids[channel_id])
