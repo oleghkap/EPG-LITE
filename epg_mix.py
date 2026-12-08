@@ -114,15 +114,13 @@ MANUAL_ALIASES = {
     "FilmUA Drama UA": {"Film.Ua Drama"},
     "SportsNet New York HD US": {"SNY: SportsNet New York [US]"},
     "Tivibu Spor 1 HD TR": {"Tivibu Spor [TR]"},
-    "HGTV HD": {"HGTV", "HGTV [EU]"},
-    "Hollywood": {"Hollywood"},
-    "Hollywood HD": {"Hollywood HD"}
+    "HGTV HD": {"HGTV", "HGTV [EU]"}
 }
 
 # Сдвиг времени передач в минутах для выбранных каналов (по tvg-id):
 # Отрицательное число — сдвиг назад (например, -390 = -6 часов 30 минут), положительное — вперёд
 CHANNEL_TIME_SHIFTS = {
-    "608": -395,
+    "608": 0,
 }
 
 
