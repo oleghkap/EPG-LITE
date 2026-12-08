@@ -117,12 +117,6 @@ MANUAL_ALIASES = {
     "HGTV HD": {"HGTV", "HGTV [EU]"}
 }
 
-# Сдвиг времени передач в минутах для выбранных каналов (по tvg-id):
-# Отрицательное число — сдвиг назад (например, -390 = -6 часов 30 минут), положительное — вперёд
-CHANNEL_TIME_SHIFTS = {
-    "608": 0,
-}
-
 
 # ============================================================
 # 3. УТИЛИТЫ НОРМАЛИЗАЦИИ И СРАВНЕНИЯ ИМЁН КАНАЛОВ
@@ -462,7 +456,8 @@ def build_reference_index(channels):
         if tvg_id:
             if not is_forced_iptvx:
                 by_tvg_id.setdefault(tvg_id.casefold(), []).append(title)
-            continue
+            if not tvg_id.isdigit() or is_forced_iptvx:
+                continue
 
         if normalized:
             by_name.setdefault(normalized, []).append(title)
@@ -692,12 +687,6 @@ def set_single_display_name(element, title):
     name_el = ET.SubElement(element, "display-name")
     name_el.text = title
 
-def format_xmltv_dt(dt):
-    """Форматирует datetime обратно в строку XMLTV: YYYYMMDDHHMMSS +HHMM."""
-    base = dt.strftime("%Y%m%d%H%M%S")
-    tz = dt.strftime("%z")
-    return f"{base} {tz}" if tz else base
-
 
 # ============================================================
 # 7. ПОТОКОВАЯ ОБРАБОТКА ОДНОГО ИСТОЧНИКА EPG
@@ -840,23 +829,7 @@ def process_epg_source(
 
                     if channel_id in channel_id_to_output_ids:
                         start, stop = get_programme_times(element)
-                        if start is not None:
-                            shift_mins = CHANNEL_TIME_SHIFTS.get(channel_id, 0)
-                            if not shift_mins:
-                                for oid in channel_id_to_output_ids[channel_id]:
-                                    if oid in CHANNEL_TIME_SHIFTS:
-                                        shift_mins = CHANNEL_TIME_SHIFTS[oid]
-                                        break
-                            if shift_mins:
-                                delta = timedelta(minutes=shift_mins)
-                                start = start + delta
-                                element.set("start", format_xmltv_dt(start))
-                                if stop is not None:
-                                    stop = stop + delta
-                                    element.set("stop", format_xmltv_dt(stop))
-
                         if start is not None and programme_is_in_window(start, stop, window_start, window_end):
-
                             allowed_out_ids = [
                                 out_id
                                 for out_id in sorted(channel_id_to_output_ids[channel_id])
@@ -1064,8 +1037,6 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         cross_overlaps, cross_channels = 0, 0
         inner1_overlaps, inner1_channels = 0, 0
         inner2_overlaps, inner2_channels = 0, 0
-        inner1_overlap_details = []
-        inner2_overlap_details = []
 
         for cid, items in prog_intervals.items():
             items.sort(key=lambda x: x[idx_st])
@@ -1093,11 +1064,9 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             if ch_in1:
                 inner1_overlaps += ch_in1
                 inner1_channels += 1
-                inner1_overlap_details.append((cid, ch_in1))
             if ch_in2:
                 inner2_overlaps += ch_in2
                 inner2_channels += 1
-                inner2_overlap_details.append((cid, ch_in2))
 
         total_channels_kept = stats_epgone["channels_kept"] + stats_iptvx["channels_kept"]
         total_programmes_kept = stats_epgone["kept_programmes"] + stats_iptvx["kept_programmes"]
@@ -1280,37 +1249,6 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             coverage_file.write(
                 f"  {title_to_number.get(title, 0)}. {title} ({title_to_tvg_id.get(title, '')}, {title_to_group.get(title, '')})\n"
             )
-        
-        id_to_ref_titles = {}
-        for ch in reference_channels:
-            tid = (ch.get("tvg_id") or "").strip()
-            if tid:
-                id_to_ref_titles.setdefault(tid, []).append(ch["title"])
-
-        for section_label, details_list in (
-            ("ВНУТРЕННИЕ ПЕРЕСЕЧЕНИЯ В ИСТОЧНИКЕ 1 (epg.one)", inner1_overlap_details),
-            ("ВНУТРЕННИЕ ПЕРЕСЕЧЕНИЯ В ИСТОЧНИКЕ 2 (iptvx.one)", inner2_overlap_details),
-        ):
-            coverage_file.write(f"\n{section_label} — {len(details_list)}:\n")
-            if not details_list:
-                coverage_file.write("  нет\n")
-                continue
-            for cid, ov_cnt in sorted(
-                details_list,
-                key=lambda item: title_to_number.get(id_to_ref_titles.get(item[0], [""])[0], 0),
-            ):
-                ref_names = id_to_ref_titles.get(cid, [])
-                if ref_names:
-                    first_t = ref_names[0]
-                    num = title_to_number.get(first_t, 0)
-                    grp = title_to_group.get(first_t, "")
-                    names_str = " / ".join(ref_names)
-                    coverage_file.write(
-                        f"  {num}. {names_str} ({cid}, {grp}) — пересечений: {ov_cnt}\n"
-                    )
-                else:
-                    coverage_file.write(f"  tvg-id={cid} — пересечений: {ov_cnt}\n")
-
 
 # ============================================================
 # 9. ТОЧКА ВХОДА (запуск всех этапов по очереди)
