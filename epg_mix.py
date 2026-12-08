@@ -776,10 +776,9 @@ def process_epg_source(
                                 for t in matched_titles
                                 if title_to_output_id.get(t)
                             }
+                            if not output_ids:
+                                output_ids = {channel_id}
                         else:
-                            output_ids = set()
-
-                        if not output_ids:
                             output_ids = {channel_id}
 
                         channel_id_to_output_ids.setdefault(channel_id, set()).update(output_ids)
