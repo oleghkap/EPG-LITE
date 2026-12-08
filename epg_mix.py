@@ -462,8 +462,7 @@ def build_reference_index(channels):
         if tvg_id:
             if not is_forced_iptvx:
                 by_tvg_id.setdefault(tvg_id.casefold(), []).append(title)
-            if not tvg_id.isdigit() or is_forced_iptvx:
-                continue
+            continue
 
         if normalized:
             by_name.setdefault(normalized, []).append(title)
