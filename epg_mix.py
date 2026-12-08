@@ -1037,6 +1037,8 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         cross_overlaps, cross_channels = 0, 0
         inner1_overlaps, inner1_channels = 0, 0
         inner2_overlaps, inner2_channels = 0, 0
+        inner1_overlap_details = []
+        inner2_overlap_details = []
 
         for cid, items in prog_intervals.items():
             items.sort(key=lambda x: x[idx_st])
@@ -1064,9 +1066,11 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             if ch_in1:
                 inner1_overlaps += ch_in1
                 inner1_channels += 1
+                inner1_overlap_details.append((cid, ch_in1))
             if ch_in2:
                 inner2_overlaps += ch_in2
                 inner2_channels += 1
+                inner2_overlap_details.append((cid, ch_in2))
 
         total_channels_kept = stats_epgone["channels_kept"] + stats_iptvx["channels_kept"]
         total_programmes_kept = stats_epgone["kept_programmes"] + stats_iptvx["kept_programmes"]
@@ -1249,6 +1253,37 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             coverage_file.write(
                 f"  {title_to_number.get(title, 0)}. {title} ({title_to_tvg_id.get(title, '')}, {title_to_group.get(title, '')})\n"
             )
+        
+        id_to_ref_titles = {}
+        for ch in reference_channels:
+            tid = (ch.get("tvg_id") or "").strip()
+            if tid:
+                id_to_ref_titles.setdefault(tid, []).append(ch["title"])
+
+        for section_label, details_list in (
+            ("ВНУТРЕННИЕ ПЕРЕСЕЧЕНИЯ В ИСТОЧНИКЕ 1 (epg.one)", inner1_overlap_details),
+            ("ВНУТРЕННИЕ ПЕРЕСЕЧЕНИЯ В ИСТОЧНИКЕ 2 (iptvx.one)", inner2_overlap_details),
+        ):
+            coverage_file.write(f"\n{section_label} — {len(details_list)}:\n")
+            if not details_list:
+                coverage_file.write("  нет\n")
+                continue
+            for cid, ov_cnt in sorted(
+                details_list,
+                key=lambda item: title_to_number.get(id_to_ref_titles.get(item[0], [""])[0], 0),
+            ):
+                ref_names = id_to_ref_titles.get(cid, [])
+                if ref_names:
+                    first_t = ref_names[0]
+                    num = title_to_number.get(first_t, 0)
+                    grp = title_to_group.get(first_t, "")
+                    names_str = " / ".join(ref_names)
+                    coverage_file.write(
+                        f"  {num}. {names_str} ({cid}, {grp}) — пересечений: {ov_cnt}\n"
+                    )
+                else:
+                    coverage_file.write(f"  tvg-id={cid} — пересечений: {ov_cnt}\n")
+
 
 # ============================================================
 # 9. ТОЧКА ВХОДА (запуск всех этапов по очереди)
