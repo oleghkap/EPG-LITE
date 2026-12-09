@@ -36,6 +36,44 @@ jobs:
           PLAYLIST_URL: ${{ secrets.PLAYLIST_URL }}
         run: python epg_mix.py
 
+      - name: Clean up raw EPG files before git commit
+        if: always()
+        run: |
+          mkdir -p /tmp/raw_epg
+          mv -f raw_epg_mix.xml.gz raw_epg_mix_iptvx.xml.gz /tmp/raw_epg/ 2>/dev/null || true
+
+      - name: Commit and Push Mix EPG files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
+          git add channels.txt epg_mix.xml.gz epg_mix_coverage.txt
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update Mix EPG files [skip ci]"
+          fi
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+
+            if git push origin HEAD:main; then
+              echo "Mix EPG files successfully pushed."
+              break
+            fi
+
+            echo "Push attempt $attempt failed."
+
+            if [ "$attempt" -lt 3 ]; then
+              sleep 5
+            else
+              exit 1
+            fi
+          done
+
+          git tag -f latest-sources
+          git push -f origin latest-sources
+
       - name: Publish raw EPG sources to Release
         if: always()
         uses: softprops/action-gh-release@v2
@@ -45,42 +83,5 @@ jobs:
           prerelease: true
           make_latest: false
           files: |
-            raw_epg_mix.xml.gz
-            raw_epg_mix_iptvx.xml.gz
-
-      - name: Clean up raw EPG files before git rebase
-        if: always()
-        run: rm -f raw_epg_mix.xml.gz raw_epg_mix_iptvx.xml.gz
-
-      - name: Commit and Push Mix EPG files
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-
-          git add channels.txt epg_mix.xml.gz epg_mix_coverage.txt
-
-          if git diff --cached --quiet; then
-            echo "No changes in Mix EPG files."
-            exit 0
-          fi
-
-          git commit -m "Auto-update Mix EPG files [skip ci]"
-
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git rebase origin/main
-
-            if git push origin HEAD:main; then
-              echo "Mix EPG files successfully pushed."
-              exit 0
-            fi
-
-            echo "Push attempt $attempt failed."
-
-            if [ "$attempt" -lt 3 ]; then
-              sleep 5
-            fi
-          done
-
-          echo "Failed to push Mix EPG files after 3 attempts."
-          exit 1
+            /tmp/raw_epg/raw_epg_mix.xml.gz
+            /tmp/raw_epg/raw_epg_mix_iptvx.xml.gz
