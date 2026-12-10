@@ -42,17 +42,28 @@ RAW_PLAYLIST_FILE = "raw_playlist_lite.m3u"
 
 REFERENCE_FILE = "channels.txt"
 
-OUTPUT_FILE = "epg_mix.xml.gz"
 RAW_FILE = "raw_epg_mix.xml.gz"
 RAW_FILE_IPTVX = "raw_epg_mix_iptvx.xml.gz"
-COVERAGE_FILE = "epg_mix_coverage.txt"
 
-# Окно дат относительно текущего дня по Москве (1 и 1 = вчера, сегодня, завтра)
-DAYS_BEFORE = 1
-DAYS_AFTER = 1
-
-# Максимальная длина описания передачи (<desc>). None — не обрезать.
-MAX_DESC_CHARS = 400
+# Профили сборки итоговых файлов (скачивание исходников выполняется один раз):
+#   1) epg_mix.xml.gz  — лёгкий для Samsung TV (сегодня + завтра, описание 450 симв.)
+#   2) epg_mix5.xml.gz — с архивом для Televizo / Android TV (3 дня до + сегодня + завтра, описание 400 симв.)
+OUTPUT_PROFILES = [
+    {
+        "output_file": "epg_mix.xml.gz",
+        "coverage_file": "epg_mix_coverage.txt",
+        "days_before": 0,
+        "days_after": 1,
+        "max_desc_chars": 450,
+    },
+    {
+        "output_file": "epg_mix5.xml.gz",
+        "coverage_file": "epg_mix5_coverage.txt",
+        "days_before": 3,
+        "days_after": 1,
+        "max_desc_chars": 400,
+    },
+]
 
 # Не записывать в итоговый XML пустые теги <channel>, у которых нет ни одной
 # передачи в окне дат (уменьшает размер файла и убирает пустые карточки).
@@ -714,6 +725,7 @@ def process_epg_source(
     window_end,
     tag_tally,
     title_to_output_id=None,
+    max_desc_chars=400,
 ):
     """
     Читает XMLTV-поток одного источника:
@@ -893,7 +905,7 @@ def process_epg_source(
                                 rec[1] += len(ET.tostring(child, encoding="utf-8"))
 
                             remove_unneeded_tags(element, REMOVED_PROGRAMME_TAGS)
-                            truncate_description(element, MAX_DESC_CHARS)
+                            truncate_description(element, max_desc_chars)
 
                             for child in element:
                                 ptag = local_name(child.tag)
@@ -924,8 +936,13 @@ def process_epg_source(
 # 8. СБОРКА ИТОГОВОГО ФАЙЛА И ФОРМИРОВАНИЕ ОТЧЁТА ПОКРЫТИЯ
 # ============================================================
 
-def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
-    """Объединяет epg.one и iptvx.one в epg_mix.xml.gz и пишет epg_mix_coverage.txt."""
+def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
+    """Объединяет epg.one и iptvx.one в итоговый .xml.gz и пишет отчёт покрытия."""
+    output_path = profile["output_file"]
+    coverage_file_name = profile["coverage_file"]
+    days_before = profile["days_before"]
+    days_after = profile["days_after"]
+    max_desc_chars = profile["max_desc_chars"]
     reference_titles = [channel["title"] for channel in reference_channels]
     by_name, by_base_name, by_tvg_id = build_reference_index(reference_channels)
     by_base_name_iptvx = build_iptvx_base_name_index(reference_channels)
@@ -936,12 +953,12 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     }
 
     today = datetime.now(MOSCOW).date()
-    first_day = today - timedelta(days=DAYS_BEFORE)
-    last_day = today + timedelta(days=DAYS_AFTER)
+    first_day = today - timedelta(days=days_before)
+    last_day = today + timedelta(days=days_after)
 
     window_start = datetime.combine(first_day, time.min, tzinfo=MOSCOW)
     window_end = datetime.combine(last_day + timedelta(days=1), time.min, tzinfo=MOSCOW)
-    total_window_days = DAYS_BEFORE + DAYS_AFTER + 1
+    total_window_days = days_before + days_after + 1
 
     print()
     print("=" * 55)
@@ -991,6 +1008,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
                     window_start=window_start,
                     window_end=window_end,
                     tag_tally=tag_tally,
+                    max_desc_chars=max_desc_chars,
                 )
             else:
                 print("Источник 1 (epg.one) недоступен — весь список передаётся в источник 2.")
@@ -1017,6 +1035,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
                     window_end=window_end,
                     tag_tally=tag_tally,
                     title_to_output_id=title_to_tvg_id,
+                    max_desc_chars=max_desc_chars,
                 )
                 if not epgone_path:
                     root_tag, root_attrib = rt2, ra2
@@ -1169,8 +1188,8 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
         "=" * 60,
         "",
         f"Сегодня по Москве: {today}",
-        f"Окно дат: {first_day} — {last_day} ({total_window_days} дн., DAYS_BEFORE={DAYS_BEFORE}, DAYS_AFTER={DAYS_AFTER})",
-        f"Обрезка desc: {MAX_DESC_CHARS if MAX_DESC_CHARS else 'выключена'} символов",
+        f"Окно дат: {first_day} — {last_day} ({total_window_days} дн., DAYS_BEFORE={days_before}, DAYS_AFTER={days_after})",
+        f"Обрезка desc: {max_desc_chars if max_desc_chars else 'выключена'} символов",
         f"Удалять пустые каналы <channel>: {'да' if DROP_EMPTY_CHANNELS else 'нет'}",
         "",
         "ИСТОЧНИК 1 (основной) epg.one:",
@@ -1225,7 +1244,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
     for line in report_lines:
         print(line)
 
-    coverage_path = os.path.join(output_dir or ".", COVERAGE_FILE)
+    coverage_path = os.path.join(output_dir or ".", coverage_file_name)
     with open(coverage_path, "w", encoding="utf-8") as coverage_file:
         coverage_file.write("\n".join(report_lines) + "\n\n")
 
@@ -1239,7 +1258,7 @@ def build_mix_epg(epgone_path, iptvx_path, output_path, reference_channels):
             coverage_file.write(f"{section_title}\n")
             coverage_file.write(f"{'тег':<16}{'статус':>10}{'раз':>9}{'было МБ':>12}{'в файле МБ':>13}{'% объёма':>10}\n")
             for tname, (cnt, raw_b, fin_b) in sorted(items.items(), key=lambda x: x[1][1], reverse=True):
-                if tname == "desc" and MAX_DESC_CHARS is not None:
+                if tname == "desc" and max_desc_chars is not None:
                     status = "обрезан"
                 elif tname in removed_set:
                     status = "нет"
@@ -1328,13 +1347,13 @@ def main():
         print("ВНИМАНИЕ: оба источника EPG недоступны. Прежний файл сохранён без изменений.")
         return
 
-    build_mix_epg(
-        RAW_FILE if ok_epgone else None,
-        RAW_FILE_IPTVX if ok_iptvx else None,
-        OUTPUT_FILE,
-        reference_channels,
-    )
-
+    for profile in OUTPUT_PROFILES:
+        build_mix_epg(
+            RAW_FILE if ok_epgone else None,
+            RAW_FILE_IPTVX if ok_iptvx else None,
+            profile,
+            reference_channels,
+        )
 
 if __name__ == "__main__":
     main()
