@@ -677,13 +677,23 @@ def remove_unneeded_tags(element, tags_to_remove):
 
 DESC_TAIL_META_RE = re.compile(
     r"(?:Реж(?:исс[её]р)?\s*[:.]?\s*[^.]{3,80}\.\s*)?"
-    r"(?:В ролях\s*[:.]?\s*[^.]{3,160}\.\s*)?"
-    r"([А-ЯЁA-Z][а-яёa-zA-Z\s,-]{2,45},\s*(?:19|20)\d{2}(?:,\s*[^.]{2,60})?)\s*\.?\s*$"
+    r"(?:В ролях\s*[:.]?\s*[^.]{3,180}\.\s*)?"
+    r"([А-ЯЁA-Z][а-яёa-zA-Z\s,-]{2,45},\s*(?:19|20)\d{2}(?:,\s*[^.]{2,60})?)"
+    r"(?:\s*[.,]?\s*(\d{1,2}\+))?\s*\.?\s*$"
+)
+
+DESC_TAIL_EPISODE_RE = re.compile(
+    r"(?:^|[.(]\s*)"
+    r"((?:\d+(?:-\d+)?(?:-?[йя])?\s*(?:сезон|выпуск|сери[ия])"
+    r"(?:[,\s]+\d+(?:-\d+)?(?:-?[йя])?\s*(?:сезон|выпуск|сери[ия]))?"
+    r"|сери[ия]\s*\d+(?:-\d+)?))"
+    r"\s*[.)]?\s*$",
+    re.IGNORECASE,
 )
 
 
 def truncate_description(element, limit):
-    """Обрезает <desc> до limit символов, сохраняя в конце страну и год выпуска (если есть в хвосте)."""
+    """Обрезает <desc> до limit символов, сохраняя в конце страну, год, рейтинг и номер серии."""
     if limit is None:
         return
     for child in element:
@@ -692,10 +702,21 @@ def truncate_description(element, limit):
             if len(text) <= limit:
                 return
 
-            match = DESC_TAIL_META_RE.search(text)
-            if match:
-                meta = match.group(1).strip().rstrip(".")
-                suffix = f"… ({meta})"
+            parts = []
+            ep_match = DESC_TAIL_EPISODE_RE.search(text)
+            if ep_match:
+                parts.append(ep_match.group(1).strip())
+
+            meta_match = DESC_TAIL_META_RE.search(text)
+            if meta_match:
+                meta = meta_match.group(1).strip().rstrip(".,")
+                age = meta_match.group(2)
+                if age and age not in meta:
+                    meta = f"{meta}, {age}"
+                parts.append(meta)
+
+            if parts:
+                suffix = f"… ({'; '.join(parts)})"
                 head_limit = limit - len(suffix)
                 if head_limit > 80:
                     head = text[:head_limit].rstrip(" ,;:-")
