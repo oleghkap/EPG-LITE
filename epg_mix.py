@@ -675,15 +675,34 @@ def remove_unneeded_tags(element, tags_to_remove):
             element.remove(child)
 
 
+DESC_TAIL_META_RE = re.compile(
+    r"(?:Реж(?:исс[её]р)?\s*[:.]?\s*[^.]{3,80}\.\s*)?"
+    r"(?:В ролях\s*[:.]?\s*[^.]{3,160}\.\s*)?"
+    r"([А-ЯЁA-Z][а-яёa-zA-Z\s,-]{2,45},\s*(?:19|20)\d{2}(?:,\s*[^.]{2,60})?)\s*\.?\s*$"
+)
+
+
 def truncate_description(element, limit):
-    """Обрезает текст описания <desc> до заданного лимита символов."""
+    """Обрезает <desc> до limit символов, сохраняя в конце страну и год выпуска (если есть в хвосте)."""
     if limit is None:
         return
     for child in element:
         if local_name(child.tag) == "desc":
-            text = child.text or ""
-            if len(text) > limit:
-                child.text = text[:limit]
+            text = (child.text or "").strip()
+            if len(text) <= limit:
+                return
+
+            match = DESC_TAIL_META_RE.search(text)
+            if match:
+                meta = match.group(1).strip().rstrip(".")
+                suffix = f"… ({meta})"
+                head_limit = limit - len(suffix)
+                if head_limit > 80:
+                    head = text[:head_limit].rstrip(" ,;:-")
+                    child.text = head + suffix
+                    return
+
+            child.text = text[:limit - 1].rstrip(" ,;:-") + "…"
             return
 
 
