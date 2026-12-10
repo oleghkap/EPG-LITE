@@ -114,7 +114,8 @@ MANUAL_ALIASES = {
     "FilmUA Drama UA": {"Film.Ua Drama"},
     "SportsNet New York HD US": {"SNY: SportsNet New York [US]"},
     "Tivibu Spor 1 HD TR": {"Tivibu Spor [TR]"},
-    "HGTV HD": {"HGTV", "HGTV [EU]"}
+    "HGTV HD": {"HGTV", "HGTV [EU]"},
+    "DocuBox HD": {"DocuBox HD", "DocuBox"}
 }
 
 # Сдвиг времени передач в минутах для выбранных каналов (по tvg-id):
