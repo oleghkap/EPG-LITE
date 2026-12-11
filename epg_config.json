@@ -1,0 +1,37 @@
+{
+  "sources": {
+    "epg_one": true,
+    "iptvx_one": true
+  },
+  "drop_empty_channels": true,
+  "remove_icons": true,
+  "profiles": {
+    "epg_mix": {
+      "days_before": 0,
+      "days_after": 1,
+      "max_desc_chars": 450
+    },
+    "epg_mix5": {
+      "days_before": 3,
+      "days_after": 1,
+      "max_desc_chars": 400
+    }
+  },
+  "manual_aliases": {
+    "BCU Media HD OLD": ["BCU Media HD"],
+    "BCU Premium Kinozakaz+ 4K HDR": ["BCU Premium Kinozakaz+ 4K HDR"],
+    "BCU Premium Premiere+ 4K HDR": ["BCU Premium Premiere+ 4K HDR"],
+    "Cosmote Sport 1 HD GR": ["Cosmote Sport 1 [GR]"],
+    "Cosmote Sport 2 HD GR": ["Cosmote Sport 2 [GR]"],
+    "Cosmote Sport 3 HD GR": ["Cosmote Sport 3 [GR]"],
+    "ESPNU HD US": ["ESPN U HD"],
+    "FilmUA Drama UA": ["Film.Ua Drama"],
+    "SportsNet New York HD US": ["SNY: SportsNet New York [US]"],
+    "Tivibu Spor 1 HD TR": ["Tivibu Spor [TR]"],
+    "HGTV HD": ["HGTV", "HGTV [EU]"],
+    "DocuBox HD": ["DocuBox HD", "DocuBox"]
+  },
+  "time_shifts": {
+    "608": 0
+  }
+}
