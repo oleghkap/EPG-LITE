@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'epg_mix.py'
+      - 'epg_config.json'
 
   workflow_dispatch:
 
@@ -47,7 +48,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
 
-          git add channels.txt epg_mix.xml.gz epg_mix_coverage.txt epg_mix5.xml.gz epg_mix5_coverage.txt
+          git add channels.txt epg_mix.xml.gz epg_mix_coverage.txt epg_mix5.xml.gz epg_mix5_coverage.txt epg_status.json
 
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update Mix EPG files [skip ci]"
