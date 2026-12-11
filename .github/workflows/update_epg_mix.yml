@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron: '7 23 * * *'
+    - cron: '7 21 * * *'
 
 permissions:
   contents: write
