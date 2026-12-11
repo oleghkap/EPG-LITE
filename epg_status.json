@@ -1,0 +1,3791 @@
+{
+  "updated_at": "2026-12-11 20:37:40 МСК",
+  "profiles": {
+    "epg_mix": {
+      "file": "epg_mix.xml.gz",
+      "updated_at": "2026-12-11 20:37:59 МСК",
+      "window": "2026-12-11 — 2026-12-12 (2 дн.)",
+      "total_ref": 2198,
+      "covered": 1821,
+      "by_epgone": 1703,
+      "by_iptvx": 118,
+      "missing_count": 377,
+      "size_gz_mb": 5.78,
+      "missing_channels": [
+        {
+          "title": "PG Insomnia HD",
+          "tvg_id": "6836",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Paradise HD",
+          "tvg_id": "4725",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Paradox HD",
+          "tvg_id": "4723",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Premiere HD",
+          "tvg_id": "4719",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Premium HD",
+          "tvg_id": "4720",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Serial HD",
+          "tvg_id": "4726",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Thriller HD",
+          "tvg_id": "4724",
+          "group": "Кино"
+        },
+        {
+          "title": "PG USSR HD",
+          "tvg_id": "4727",
+          "group": "Кино"
+        },
+        {
+          "title": "PG VHS HD",
+          "tvg_id": "5462",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Victory HD",
+          "tvg_id": "4722",
+          "group": "Кино"
+        },
+        {
+          "title": "PG РуКино HD",
+          "tvg_id": "4721",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Байки из Склепа",
+          "tvg_id": "8793",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Громовы",
+          "tvg_id": "8794",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Кинодром HD",
+          "tvg_id": "8796",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Коломбо",
+          "tvg_id": "8795",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Однажды в Милиции",
+          "tvg_id": "88023",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Ольга HD",
+          "tvg_id": "8799",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Страх 2.0 HD",
+          "tvg_id": "8801",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Фантастика 2.0 HD",
+          "tvg_id": "8802",
+          "group": "Кино"
+        },
+        {
+          "title": "VF Кино 4K",
+          "tvg_id": "4804",
+          "group": "Кино"
+        },
+        {
+          "title": "VF Клиника",
+          "tvg_id": "5207",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Action HD",
+          "tvg_id": "8783",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Adventure HD",
+          "tvg_id": "8784",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Biography HD",
+          "tvg_id": "8821",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Channel HD",
+          "tvg_id": "1113",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Crime HD",
+          "tvg_id": "1115",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Detective HD",
+          "tvg_id": "8785",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Horror HD",
+          "tvg_id": "1116",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Military HD",
+          "tvg_id": "8820",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Russian HD",
+          "tvg_id": "8790",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 1 (Триколор)",
+          "tvg_id": "2952",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 2 (Триколор)",
+          "tvg_id": "2953",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 3 (Триколор)",
+          "tvg_id": "2954",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 4 (Триколор)",
+          "tvg_id": "2955",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 5 (Триколор)",
+          "tvg_id": "2956",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 6 (Триколор)",
+          "tvg_id": "2957",
+          "group": "Кино"
+        },
+        {
+          "title": "MM Relax HD",
+          "tvg_id": "5573",
+          "group": "Развлекательные"
+        },
+        {
+          "title": "Fint Ga 1",
+          "tvg_id": "7531",
+          "group": "Спорт"
+        },
+        {
+          "title": "Fint Ga 2",
+          "tvg_id": "7532",
+          "group": "Спорт"
+        },
+        {
+          "title": "Fint Ga 3",
+          "tvg_id": "7533",
+          "group": "Спорт"
+        },
+        {
+          "title": "Fint Ga 4",
+          "tvg_id": "8840",
+          "group": "Спорт"
+        },
+        {
+          "title": "Media Sport HD",
+          "tvg_id": "11819",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 1",
+          "tvg_id": "7534",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 2",
+          "tvg_id": "7535",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 3",
+          "tvg_id": "7536",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 4",
+          "tvg_id": "7537",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 5",
+          "tvg_id": "7538",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 6",
+          "tvg_id": "8839",
+          "group": "Спорт"
+        },
+        {
+          "title": "StrahTV MMA TIME HD",
+          "tvg_id": "8841",
+          "group": "Спорт"
+        },
+        {
+          "title": "StrahTV WWE Russian",
+          "tvg_id": "4734",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 1",
+          "tvg_id": "9384",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 13",
+          "tvg_id": "9655",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 2",
+          "tvg_id": "9385",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 3",
+          "tvg_id": "9386",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 4",
+          "tvg_id": "9387",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 5",
+          "tvg_id": "9388",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 6",
+          "tvg_id": "9389",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 1",
+          "tvg_id": "4580",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 10",
+          "tvg_id": "5901",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 11",
+          "tvg_id": "5902",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 12",
+          "tvg_id": "5903",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 13",
+          "tvg_id": "5904",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 14",
+          "tvg_id": "5905",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 15",
+          "tvg_id": "5906",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 16",
+          "tvg_id": "5907",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 17",
+          "tvg_id": "5908",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 18",
+          "tvg_id": "5909",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 19",
+          "tvg_id": "5910",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 2",
+          "tvg_id": "4581",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 20",
+          "tvg_id": "5911",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 21",
+          "tvg_id": "5912",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 22",
+          "tvg_id": "5913",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 23",
+          "tvg_id": "5914",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 24",
+          "tvg_id": "5915",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 3",
+          "tvg_id": "4582",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 4",
+          "tvg_id": "4583",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 5",
+          "tvg_id": "4584",
+          "group": "Спорт"
+        },
+        {
+          "title": "StrahTV Репка HD",
+          "tvg_id": "8800",
+          "group": "Детские"
+        },
+        {
+          "title": "StrahTV Том и Джерри",
+          "tvg_id": "8828",
+          "group": "Детские"
+        },
+        {
+          "title": "BOX Lo-Fi HD",
+          "tvg_id": "9234",
+          "group": "Музыка"
+        },
+        {
+          "title": "CHD-TV Rock HD",
+          "tvg_id": "11512",
+          "group": "Музыка"
+        },
+        {
+          "title": "Dance TV Mainstream EDM",
+          "tvg_id": "11647",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Concerts HD",
+          "tvg_id": "6279",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Dance HD",
+          "tvg_id": "6275",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Hits HD",
+          "tvg_id": "6272",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Lyrics HD",
+          "tvg_id": "6281",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Retro HD",
+          "tvg_id": "6280",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Rock Covers HD",
+          "tvg_id": "6277",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Rock HD",
+          "tvg_id": "6276",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Russian Hits HD",
+          "tvg_id": "6273",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Russian Rap HD",
+          "tvg_id": "6278",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Sad Music HD",
+          "tvg_id": "6274",
+          "group": "Музыка"
+        },
+        {
+          "title": "Kiss Kiss Italia HD",
+          "tvg_id": "6117",
+          "group": "Музыка"
+        },
+        {
+          "title": "Spirit TV HD",
+          "tvg_id": "4657",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 1 HD",
+          "tvg_id": "6265",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 1 International",
+          "tvg_id": "6266",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 2 HD",
+          "tvg_id": "6267",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 2 International",
+          "tvg_id": "6268",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка Кино HD",
+          "tvg_id": "6269",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка Кино International",
+          "tvg_id": "6270",
+          "group": "Музыка"
+        },
+        {
+          "title": "VeleS Магнитофон",
+          "tvg_id": "8808",
+          "group": "Музыка"
+        },
+        {
+          "title": "Z!Music HD",
+          "tvg_id": "5290",
+          "group": "Музыка"
+        },
+        {
+          "title": "Z!Rock HD",
+          "tvg_id": "5291",
+          "group": "Музыка"
+        },
+        {
+          "title": "МУЗ-ТВ +6",
+          "tvg_id": "11786",
+          "group": "Музыка"
+        },
+        {
+          "title": "21 Sextury",
+          "tvg_id": "3133",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Adult Time",
+          "tvg_id": "3135",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Alba XXX 1",
+          "tvg_id": "4913",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Alba XXX 1 HD",
+          "tvg_id": "4913",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Alba XXX 2 HD",
+          "tvg_id": "7759",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Alex Legend",
+          "tvg_id": "7758",
+          "group": "Взрослые"
+        },
+        {
+          "title": "All Anal",
+          "tvg_id": "7757",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Amateur Boxxx",
+          "tvg_id": "7756",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal 4K",
+          "tvg_id": "7755",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal Mom",
+          "tvg_id": "7754",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal Only",
+          "tvg_id": "7753",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal Teen Angels",
+          "tvg_id": "7752",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal Time",
+          "tvg_id": "7751",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Analized HD",
+          "tvg_id": "3137",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Ass Parade",
+          "tvg_id": "7750",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Asshole Fever",
+          "tvg_id": "7749",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Balkan Erotic",
+          "tvg_id": "3239",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Banana Fever",
+          "tvg_id": "7748",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bang Bros HD",
+          "tvg_id": "3142",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bang Bus",
+          "tvg_id": "7747",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bang POV",
+          "tvg_id": "7746",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bang!",
+          "tvg_id": "3143",
+          "group": "Взрослые"
+        },
+        {
+          "title": "BBC Pie",
+          "tvg_id": "7744",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Beate Uhse",
+          "tvg_id": "7743",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Blacked HD",
+          "tvg_id": "3147",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Brand New Amateurs",
+          "tvg_id": "7742",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bratty Sis",
+          "tvg_id": "7741",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Brazzers eXXtra",
+          "tvg_id": "3150",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Brazzers HD",
+          "tvg_id": "3151",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Cherry Pimps",
+          "tvg_id": "3154",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Club Sweethearts HD",
+          "tvg_id": "3155",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Cum Louder",
+          "tvg_id": "3158",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Cum Perfection",
+          "tvg_id": "7739",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dad Crush",
+          "tvg_id": "7735",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dancing Bear",
+          "tvg_id": "7734",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dane Jones",
+          "tvg_id": "7733",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dark X",
+          "tvg_id": "7732",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Daughter Swap",
+          "tvg_id": "3160",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Day with a Pornstar",
+          "tvg_id": "3161",
+          "group": "Взрослые"
+        },
+        {
+          "title": "DDF Busty",
+          "tvg_id": "3162",
+          "group": "Взрослые"
+        },
+        {
+          "title": "DDF Hands on Hardcore",
+          "tvg_id": "3186",
+          "group": "Взрослые"
+        },
+        {
+          "title": "DDF Network",
+          "tvg_id": "3163",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Deep Lush",
+          "tvg_id": "7731",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Deep Throat Sirens",
+          "tvg_id": "7730",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Devils Film HD",
+          "tvg_id": "9703",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Digital Playground HD",
+          "tvg_id": "3165",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dirty Flix",
+          "tvg_id": "7729",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dirty Masseur",
+          "tvg_id": "7727",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dirty Wives Club",
+          "tvg_id": "7726",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dorcel Club",
+          "tvg_id": "3166",
+          "group": "Взрослые"
+        },
+        {
+          "title": "DP Fanatics",
+          "tvg_id": "7725",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Erotic Spice",
+          "tvg_id": "7724",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Erotica X",
+          "tvg_id": "7723",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Euro Girls On Girls",
+          "tvg_id": "7722",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Evil Angel HD",
+          "tvg_id": "3168",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Evolved Fights",
+          "tvg_id": "3169",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Exotic 4k",
+          "tvg_id": "7721",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Fake Taxi HD",
+          "tvg_id": "3171",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Family Strokes",
+          "tvg_id": "7737",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Family Swap",
+          "tvg_id": "7736",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Fap TV Compilation",
+          "tvg_id": "3177",
+          "group": "Взрослые"
+        },
+        {
+          "title": "FemJoy",
+          "tvg_id": "3181",
+          "group": "Взрослые"
+        },
+        {
+          "title": "French Lover",
+          "tvg_id": "2526",
+          "group": "Взрослые"
+        },
+        {
+          "title": "FTV Girls HD",
+          "tvg_id": "11478",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Got MYLF",
+          "tvg_id": "3185",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hard X",
+          "tvg_id": "3187",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hitzefrei HD",
+          "tvg_id": "3189",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Holed",
+          "tvg_id": "3190",
+          "group": "Взрослые"
+        },
+        {
+          "title": "HOT",
+          "tvg_id": "3244",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hot and Mean",
+          "tvg_id": "3191",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hot Guys Fuck",
+          "tvg_id": "3192",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hot Pleasure",
+          "tvg_id": "3246",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hot Wife XXX",
+          "tvg_id": "4994",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Japan HDV",
+          "tvg_id": "3194",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Lesbea",
+          "tvg_id": "3196",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Lethal Hardcore",
+          "tvg_id": "3198",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Little Asians HD",
+          "tvg_id": "3199",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Lust Cinema",
+          "tvg_id": "3201",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Meiden Van Holland",
+          "tvg_id": "4932",
+          "group": "Взрослые"
+        },
+        {
+          "title": "MetArt FHD",
+          "tvg_id": "3202",
+          "group": "Взрослые"
+        },
+        {
+          "title": "MetArt HD",
+          "tvg_id": "3202",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Monsters of Cock",
+          "tvg_id": "3204",
+          "group": "Взрослые"
+        },
+        {
+          "title": "MYLF TV HD",
+          "tvg_id": "3205",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Naughty America",
+          "tvg_id": "3206",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Nubiles TV HD",
+          "tvg_id": "3207",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Passie XXX TV",
+          "tvg_id": "4943",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 5 HD",
+          "tvg_id": "4957",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 6",
+          "tvg_id": "3262",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 6 HD",
+          "tvg_id": "4958",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 7",
+          "tvg_id": "3263",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 7 HD",
+          "tvg_id": "4959",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 8",
+          "tvg_id": "3264",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 8 HD",
+          "tvg_id": "4960",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Playboy LA",
+          "tvg_id": "3249",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Playboy Plus",
+          "tvg_id": "3211",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Public Agent",
+          "tvg_id": "3215",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Anal",
+          "tvg_id": "3136",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Big Ass",
+          "tvg_id": "3144",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Big Dick",
+          "tvg_id": "3145",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Big Tits",
+          "tvg_id": "3146",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Blowjob",
+          "tvg_id": "3149",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Brunette",
+          "tvg_id": "3152",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Compilation",
+          "tvg_id": "3156",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Cuckold",
+          "tvg_id": "3157",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Fetish",
+          "tvg_id": "3182",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Gangbang",
+          "tvg_id": "3183",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Gay",
+          "tvg_id": "3184",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Hardcore",
+          "tvg_id": "3188",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Interracial",
+          "tvg_id": "3193",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Latina",
+          "tvg_id": "3195",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Lesbian",
+          "tvg_id": "3197",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Live Cams",
+          "tvg_id": "3200",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Milf",
+          "tvg_id": "3203",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Pornstar",
+          "tvg_id": "3212",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV POV",
+          "tvg_id": "3213",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Rough",
+          "tvg_id": "3219",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Russian",
+          "tvg_id": "3220",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Teen",
+          "tvg_id": "3225",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Threesome",
+          "tvg_id": "3226",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red XXX",
+          "tvg_id": "3250",
+          "group": "Взрослые"
+        },
+        {
+          "title": "RK Prime",
+          "tvg_id": "3217",
+          "group": "Взрослые"
+        },
+        {
+          "title": "RK TV",
+          "tvg_id": "3218",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Sex With Muslims",
+          "tvg_id": "3221",
+          "group": "Взрослые"
+        },
+        {
+          "title": "SexArt",
+          "tvg_id": "3222",
+          "group": "Взрослые"
+        },
+        {
+          "title": "SexArt HD",
+          "tvg_id": "3222",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Sexy Hot",
+          "tvg_id": "3251",
+          "group": "Взрослые"
+        },
+        {
+          "title": "SINematica",
+          "tvg_id": "3224",
+          "group": "Взрослые"
+        },
+        {
+          "title": "StrahTV KinoXXX",
+          "tvg_id": "4787",
+          "group": "Взрослые"
+        },
+        {
+          "title": "StrahTV PlayBoyz TV HD",
+          "tvg_id": "8847",
+          "group": "Взрослые"
+        },
+        {
+          "title": "StrahTV Ох-Ах HD",
+          "tvg_id": "4788",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Trans Angels",
+          "tvg_id": "3228",
+          "group": "Взрослые"
+        },
+        {
+          "title": "True Amateurs",
+          "tvg_id": "3229",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Tushy",
+          "tvg_id": "3230",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Tushy HD",
+          "tvg_id": "3230",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Tushy RAW HD",
+          "tvg_id": "3231",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Venus",
+          "tvg_id": "3253",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Veraporn Group Sex",
+          "tvg_id": "4948",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Veraporn Group Sex 2",
+          "tvg_id": "4949",
+          "group": "Взрослые"
+        },
+        {
+          "title": "We Live Together",
+          "tvg_id": "3235",
+          "group": "Взрослые"
+        },
+        {
+          "title": "White Boxxx",
+          "tvg_id": "3236",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Wicked",
+          "tvg_id": "3237",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Wicked HD",
+          "tvg_id": "3237",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Xpanded TV",
+          "tvg_id": "3238",
+          "group": "Взрослые"
+        },
+        {
+          "title": "XY Max HD",
+          "tvg_id": "3255",
+          "group": "Взрослые"
+        },
+        {
+          "title": "XY Mix HD",
+          "tvg_id": "3256",
+          "group": "Взрослые"
+        },
+        {
+          "title": "XY Plus HD",
+          "tvg_id": "3257",
+          "group": "Взрослые"
+        },
+        {
+          "title": "100% News UA",
+          "tvg_id": "103",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "A&E HD US",
+          "tvg_id": "2347",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "A&E US",
+          "tvg_id": "2347",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ABC HD US",
+          "tvg_id": "2327",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Altitude Sports HD US",
+          "tvg_id": "9188",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "AMC HD US",
+          "tvg_id": "2376",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "American Heroes Channel HD US",
+          "tvg_id": "8336",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "AXS TV HD US",
+          "tvg_id": "8340",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "BabyFirst TV HD US",
+          "tvg_id": "8341",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Baraza Music HD GR",
+          "tvg_id": "4651",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports 4 US",
+          "tvg_id": "9216",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports 5 US",
+          "tvg_id": "9217",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports 6 US",
+          "tvg_id": "9218",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports 7 US",
+          "tvg_id": "9219",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports En Español HD US",
+          "tvg_id": "8344",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports Max 1 FHD TR",
+          "tvg_id": "3880",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Betking Live 1",
+          "tvg_id": "88021",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Betking Live 2",
+          "tvg_id": "88022",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Bravo HD US",
+          "tvg_id": "8353",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cheddar News HD US",
+          "tvg_id": "8364",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cinemax Hits HD US",
+          "tvg_id": "88028",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Comedy Central HD US",
+          "tvg_id": "8373",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cooking Channel HD US",
+          "tvg_id": "8374",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cosmote Sport Highlights HD GR",
+          "tvg_id": "9260",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Crime + Investigation HD US",
+          "tvg_id": "8375",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "C-SPAN 2 HD US",
+          "tvg_id": "8355",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "C-SPAN 3 HD US",
+          "tvg_id": "8356",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 1 GR",
+          "tvg_id": "9245",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 2 GR",
+          "tvg_id": "9246",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 3 GR",
+          "tvg_id": "9247",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 5 GR",
+          "tvg_id": "9248",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 6 GR",
+          "tvg_id": "9249",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 7 GR",
+          "tvg_id": "9250",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Destination America HD US",
+          "tvg_id": "8380",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Discovery Channel HD US",
+          "tvg_id": "8381",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Discovery Family HD US",
+          "tvg_id": "8384",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Discovery Life HD US",
+          "tvg_id": "8385",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Disney XD HD US",
+          "tvg_id": "2375",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Duo 3 HD LT",
+          "tvg_id": "9152",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "E! HD US",
+          "tvg_id": "8389",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ESPN Deportes HD US",
+          "tvg_id": "8392",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Estrella TV US",
+          "tvg_id": "11651",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "FilmUA Live HD UA",
+          "tvg_id": "8913",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox 5 WNYW HD US",
+          "tvg_id": "2328",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox Sports 1 HD US",
+          "tvg_id": "4558",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox Sports 2 HD US",
+          "tvg_id": "8407",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox Sports 2 US",
+          "tvg_id": "8407",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox Sports Racing US",
+          "tvg_id": "88010",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fuse HD US",
+          "tvg_id": "8410",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "FXM Retro HD US",
+          "tvg_id": "2346",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "FYI HD US",
+          "tvg_id": "8414",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Hallmark Mystery HD US",
+          "tvg_id": "2374",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "HDNet Movies HD US",
+          "tvg_id": "8431",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "History HD US",
+          "tvg_id": "8434",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "HSN2 HD US",
+          "tvg_id": "8439",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "i24 News HD US",
+          "tvg_id": "8440",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ION Television HD US",
+          "tvg_id": "2252",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Justice Central.TV HD US",
+          "tvg_id": "8449",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Kiss Kiss HD IT",
+          "tvg_id": "6116",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Lifetime HD US",
+          "tvg_id": "8451",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "MeTV HD US",
+          "tvg_id": "2337",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Movieplex HD US",
+          "tvg_id": "8471",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "MSG 2 HD US",
+          "tvg_id": "4589",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "MTV2 HD US",
+          "tvg_id": "8481",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "MY9 New Jersey HD US",
+          "tvg_id": "2329",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "NBC New York HD US",
+          "tvg_id": "2258",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "NESN HD US",
+          "tvg_id": "4803",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "New Jersey PBS HD US",
+          "tvg_id": "2336",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "NFL Redzone HD US",
+          "tvg_id": "8491",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Nick Jr. HD US",
+          "tvg_id": "8493",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Nicktoons  HD US",
+          "tvg_id": "8495",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "NRG 91 HD GR",
+          "tvg_id": "4650",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Outdoor Channel HD US",
+          "tvg_id": "322",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Outdoor Channel US",
+          "tvg_id": "322",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Ovation TV HD US",
+          "tvg_id": "8499",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "OWN HD US",
+          "tvg_id": "8500",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Paramount Network HD US",
+          "tvg_id": "8508",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Red Bull TV HD DE",
+          "tvg_id": "6039",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "RetroPlex HD US",
+          "tvg_id": "8521",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Smithsonian Channel HD US",
+          "tvg_id": "8540",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Space City Home Network US",
+          "tvg_id": "9199",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TBS HD US",
+          "tvg_id": "2344",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TBS US",
+          "tvg_id": "2344",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TCM HD US",
+          "tvg_id": "8563",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Telemundo HD US",
+          "tvg_id": "2257",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Thirteen HD US",
+          "tvg_id": "2334",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TLC HD US",
+          "tvg_id": "2345",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TLC US",
+          "tvg_id": "2345",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TNT HD US",
+          "tvg_id": "2343",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TUDN HD US",
+          "tvg_id": "8582",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TVG Network HD US",
+          "tvg_id": "8589",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "UFC Fight HD",
+          "tvg_id": "11833",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "UniMas HD US",
+          "tvg_id": "2341",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Universal Kids HD US",
+          "tvg_id": "8599",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Univision HD US",
+          "tvg_id": "2340",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "USA HD US",
+          "tvg_id": "2342",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "USA US",
+          "tvg_id": "2342",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "V Sport Ultra HD SE",
+          "tvg_id": "6586",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "V2BEAT HD UK",
+          "tvg_id": "5483",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Viasat Explore HD SE",
+          "tvg_id": "4878",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Viasat History HD SE",
+          "tvg_id": "4893",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 1",
+          "tvg_id": "7539",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 10",
+          "tvg_id": "7548",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 11",
+          "tvg_id": "7549",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 12",
+          "tvg_id": "7550",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 13",
+          "tvg_id": "8832",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 14",
+          "tvg_id": "88001",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 15",
+          "tvg_id": "88018",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 16",
+          "tvg_id": "88019",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 17",
+          "tvg_id": "88020",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 2",
+          "tvg_id": "7540",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 3",
+          "tvg_id": "7541",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 4",
+          "tvg_id": "7542",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 5",
+          "tvg_id": "7543",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 6",
+          "tvg_id": "7544",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 7",
+          "tvg_id": "7545",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 8",
+          "tvg_id": "7546",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 9",
+          "tvg_id": "7547",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Willow HD US",
+          "tvg_id": "8610",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "WLIW HD US",
+          "tvg_id": "2335",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "WPIX HD US",
+          "tvg_id": "2333",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Zerouno TV HD IT",
+          "tvg_id": "5484",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Перший Міський (Кривий Ріг) HD UA",
+          "tvg_id": "8859",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Перший Міський (Одеса) HD UA",
+          "tvg_id": "8860",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Радіо Закарпаття FM UA",
+          "tvg_id": "8863",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Радіо ТВА (Чернівці) UA",
+          "tvg_id": "8862",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Сфера ТВ HD UA",
+          "tvg_id": "9160",
+          "group": "Другие Страны"
+        }
+      ]
+    },
+    "epg_mix5": {
+      "file": "epg_mix5.xml.gz",
+      "updated_at": "2026-12-11 20:38:28 МСК",
+      "window": "2026-12-08 — 2026-12-12 (5 дн.)",
+      "total_ref": 2198,
+      "covered": 1823,
+      "by_epgone": 1710,
+      "by_iptvx": 113,
+      "missing_count": 375,
+      "size_gz_mb": 11.03,
+      "missing_channels": [
+        {
+          "title": "PG Insomnia HD",
+          "tvg_id": "6836",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Paradise HD",
+          "tvg_id": "4725",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Paradox HD",
+          "tvg_id": "4723",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Premiere HD",
+          "tvg_id": "4719",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Premium HD",
+          "tvg_id": "4720",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Serial HD",
+          "tvg_id": "4726",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Thriller HD",
+          "tvg_id": "4724",
+          "group": "Кино"
+        },
+        {
+          "title": "PG USSR HD",
+          "tvg_id": "4727",
+          "group": "Кино"
+        },
+        {
+          "title": "PG VHS HD",
+          "tvg_id": "5462",
+          "group": "Кино"
+        },
+        {
+          "title": "PG Victory HD",
+          "tvg_id": "4722",
+          "group": "Кино"
+        },
+        {
+          "title": "PG РуКино HD",
+          "tvg_id": "4721",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Байки из Склепа",
+          "tvg_id": "8793",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Громовы",
+          "tvg_id": "8794",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Кинодром HD",
+          "tvg_id": "8796",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Коломбо",
+          "tvg_id": "8795",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Однажды в Милиции",
+          "tvg_id": "88023",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Ольга HD",
+          "tvg_id": "8799",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Страх 2.0 HD",
+          "tvg_id": "8801",
+          "group": "Кино"
+        },
+        {
+          "title": "StrahTV Фантастика 2.0 HD",
+          "tvg_id": "8802",
+          "group": "Кино"
+        },
+        {
+          "title": "VF Кино 4K",
+          "tvg_id": "4804",
+          "group": "Кино"
+        },
+        {
+          "title": "VF Клиника",
+          "tvg_id": "5207",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Action HD",
+          "tvg_id": "8783",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Adventure HD",
+          "tvg_id": "8784",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Biography HD",
+          "tvg_id": "8821",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Channel HD",
+          "tvg_id": "1113",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Crime HD",
+          "tvg_id": "1115",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Detective HD",
+          "tvg_id": "8785",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Horror HD",
+          "tvg_id": "1116",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Military HD",
+          "tvg_id": "8820",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Russian HD",
+          "tvg_id": "8790",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 1 (Триколор)",
+          "tvg_id": "2952",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 2 (Триколор)",
+          "tvg_id": "2953",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 3 (Триколор)",
+          "tvg_id": "2954",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 4 (Триколор)",
+          "tvg_id": "2955",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 5 (Триколор)",
+          "tvg_id": "2956",
+          "group": "Кино"
+        },
+        {
+          "title": "Кинозал 6 (Триколор)",
+          "tvg_id": "2957",
+          "group": "Кино"
+        },
+        {
+          "title": "MM Relax HD",
+          "tvg_id": "5573",
+          "group": "Развлекательные"
+        },
+        {
+          "title": "Fint Ga 1",
+          "tvg_id": "7531",
+          "group": "Спорт"
+        },
+        {
+          "title": "Fint Ga 2",
+          "tvg_id": "7532",
+          "group": "Спорт"
+        },
+        {
+          "title": "Fint Ga 3",
+          "tvg_id": "7533",
+          "group": "Спорт"
+        },
+        {
+          "title": "Fint Ga 4",
+          "tvg_id": "8840",
+          "group": "Спорт"
+        },
+        {
+          "title": "Media Sport HD",
+          "tvg_id": "11819",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 1",
+          "tvg_id": "7534",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 2",
+          "tvg_id": "7535",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 3",
+          "tvg_id": "7536",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 4",
+          "tvg_id": "7537",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 5",
+          "tvg_id": "7538",
+          "group": "Спорт"
+        },
+        {
+          "title": "Pimple TV 6",
+          "tvg_id": "8839",
+          "group": "Спорт"
+        },
+        {
+          "title": "StrahTV MMA TIME HD",
+          "tvg_id": "8841",
+          "group": "Спорт"
+        },
+        {
+          "title": "StrahTV WWE Russian",
+          "tvg_id": "4734",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 1",
+          "tvg_id": "9384",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 13",
+          "tvg_id": "9655",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 2",
+          "tvg_id": "9385",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 3",
+          "tvg_id": "9386",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 4",
+          "tvg_id": "9387",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 5",
+          "tvg_id": "9388",
+          "group": "Спорт"
+        },
+        {
+          "title": "Окко Event 6",
+          "tvg_id": "9389",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 1",
+          "tvg_id": "4580",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 10",
+          "tvg_id": "5901",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 11",
+          "tvg_id": "5902",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 12",
+          "tvg_id": "5903",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 13",
+          "tvg_id": "5904",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 14",
+          "tvg_id": "5905",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 15",
+          "tvg_id": "5906",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 16",
+          "tvg_id": "5907",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 17",
+          "tvg_id": "5908",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 18",
+          "tvg_id": "5909",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 19",
+          "tvg_id": "5910",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 2",
+          "tvg_id": "4581",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 20",
+          "tvg_id": "5911",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 21",
+          "tvg_id": "5912",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 22",
+          "tvg_id": "5913",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 23",
+          "tvg_id": "5914",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 24",
+          "tvg_id": "5915",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 3",
+          "tvg_id": "4582",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 4",
+          "tvg_id": "4583",
+          "group": "Спорт"
+        },
+        {
+          "title": "Триколор Спорт 5",
+          "tvg_id": "4584",
+          "group": "Спорт"
+        },
+        {
+          "title": "StrahTV Репка HD",
+          "tvg_id": "8800",
+          "group": "Детские"
+        },
+        {
+          "title": "StrahTV Том и Джерри",
+          "tvg_id": "8828",
+          "group": "Детские"
+        },
+        {
+          "title": "CHD-TV Rock HD",
+          "tvg_id": "11512",
+          "group": "Музыка"
+        },
+        {
+          "title": "Dance TV Mainstream EDM",
+          "tvg_id": "11647",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Concerts HD",
+          "tvg_id": "6279",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Dance HD",
+          "tvg_id": "6275",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Hits HD",
+          "tvg_id": "6272",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Lyrics HD",
+          "tvg_id": "6281",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Retro HD",
+          "tvg_id": "6280",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Rock Covers HD",
+          "tvg_id": "6277",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Rock HD",
+          "tvg_id": "6276",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Russian Hits HD",
+          "tvg_id": "6273",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Russian Rap HD",
+          "tvg_id": "6278",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Sad Music HD",
+          "tvg_id": "6274",
+          "group": "Музыка"
+        },
+        {
+          "title": "Kiss Kiss Italia HD",
+          "tvg_id": "6117",
+          "group": "Музыка"
+        },
+        {
+          "title": "Spirit TV HD",
+          "tvg_id": "4657",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 1 HD",
+          "tvg_id": "6265",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 1 International",
+          "tvg_id": "6266",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 2 HD",
+          "tvg_id": "6267",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 2 International",
+          "tvg_id": "6268",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка Кино HD",
+          "tvg_id": "6269",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка Кино International",
+          "tvg_id": "6270",
+          "group": "Музыка"
+        },
+        {
+          "title": "VeleS Магнитофон",
+          "tvg_id": "8808",
+          "group": "Музыка"
+        },
+        {
+          "title": "Z!Music HD",
+          "tvg_id": "5290",
+          "group": "Музыка"
+        },
+        {
+          "title": "Z!Rock HD",
+          "tvg_id": "5291",
+          "group": "Музыка"
+        },
+        {
+          "title": "МУЗ-ТВ +6",
+          "tvg_id": "11786",
+          "group": "Музыка"
+        },
+        {
+          "title": "21 Sextury",
+          "tvg_id": "3133",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Adult Time",
+          "tvg_id": "3135",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Alba XXX 1",
+          "tvg_id": "4913",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Alba XXX 1 HD",
+          "tvg_id": "4913",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Alba XXX 2 HD",
+          "tvg_id": "7759",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Alex Legend",
+          "tvg_id": "7758",
+          "group": "Взрослые"
+        },
+        {
+          "title": "All Anal",
+          "tvg_id": "7757",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Amateur Boxxx",
+          "tvg_id": "7756",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal 4K",
+          "tvg_id": "7755",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal Mom",
+          "tvg_id": "7754",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal Only",
+          "tvg_id": "7753",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal Teen Angels",
+          "tvg_id": "7752",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Anal Time",
+          "tvg_id": "7751",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Analized HD",
+          "tvg_id": "3137",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Ass Parade",
+          "tvg_id": "7750",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Asshole Fever",
+          "tvg_id": "7749",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Balkan Erotic",
+          "tvg_id": "3239",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Banana Fever",
+          "tvg_id": "7748",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bang Bros HD",
+          "tvg_id": "3142",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bang Bus",
+          "tvg_id": "7747",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bang POV",
+          "tvg_id": "7746",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bang!",
+          "tvg_id": "3143",
+          "group": "Взрослые"
+        },
+        {
+          "title": "BBC Pie",
+          "tvg_id": "7744",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Beate Uhse",
+          "tvg_id": "7743",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Blacked HD",
+          "tvg_id": "3147",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Brand New Amateurs",
+          "tvg_id": "7742",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Bratty Sis",
+          "tvg_id": "7741",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Brazzers eXXtra",
+          "tvg_id": "3150",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Brazzers HD",
+          "tvg_id": "3151",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Cherry Pimps",
+          "tvg_id": "3154",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Club Sweethearts HD",
+          "tvg_id": "3155",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Cum Louder",
+          "tvg_id": "3158",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Cum Perfection",
+          "tvg_id": "7739",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dad Crush",
+          "tvg_id": "7735",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dancing Bear",
+          "tvg_id": "7734",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dane Jones",
+          "tvg_id": "7733",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dark X",
+          "tvg_id": "7732",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Daughter Swap",
+          "tvg_id": "3160",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Day with a Pornstar",
+          "tvg_id": "3161",
+          "group": "Взрослые"
+        },
+        {
+          "title": "DDF Busty",
+          "tvg_id": "3162",
+          "group": "Взрослые"
+        },
+        {
+          "title": "DDF Hands on Hardcore",
+          "tvg_id": "3186",
+          "group": "Взрослые"
+        },
+        {
+          "title": "DDF Network",
+          "tvg_id": "3163",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Deep Lush",
+          "tvg_id": "7731",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Deep Throat Sirens",
+          "tvg_id": "7730",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Devils Film HD",
+          "tvg_id": "9703",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Digital Playground HD",
+          "tvg_id": "3165",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dirty Flix",
+          "tvg_id": "7729",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dirty Masseur",
+          "tvg_id": "7727",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dirty Wives Club",
+          "tvg_id": "7726",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dorcel Club",
+          "tvg_id": "3166",
+          "group": "Взрослые"
+        },
+        {
+          "title": "DP Fanatics",
+          "tvg_id": "7725",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Erotic Spice",
+          "tvg_id": "7724",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Erotica X",
+          "tvg_id": "7723",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Euro Girls On Girls",
+          "tvg_id": "7722",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Evil Angel HD",
+          "tvg_id": "3168",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Evolved Fights",
+          "tvg_id": "3169",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Exotic 4k",
+          "tvg_id": "7721",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Fake Taxi HD",
+          "tvg_id": "3171",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Family Strokes",
+          "tvg_id": "7737",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Family Swap",
+          "tvg_id": "7736",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Fap TV Compilation",
+          "tvg_id": "3177",
+          "group": "Взрослые"
+        },
+        {
+          "title": "FemJoy",
+          "tvg_id": "3181",
+          "group": "Взрослые"
+        },
+        {
+          "title": "French Lover",
+          "tvg_id": "2526",
+          "group": "Взрослые"
+        },
+        {
+          "title": "FTV Girls HD",
+          "tvg_id": "11478",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Got MYLF",
+          "tvg_id": "3185",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hard X",
+          "tvg_id": "3187",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hitzefrei HD",
+          "tvg_id": "3189",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Holed",
+          "tvg_id": "3190",
+          "group": "Взрослые"
+        },
+        {
+          "title": "HOT",
+          "tvg_id": "3244",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hot and Mean",
+          "tvg_id": "3191",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hot Guys Fuck",
+          "tvg_id": "3192",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hot Pleasure",
+          "tvg_id": "3246",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Hot Wife XXX",
+          "tvg_id": "4994",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Japan HDV",
+          "tvg_id": "3194",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Lesbea",
+          "tvg_id": "3196",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Lethal Hardcore",
+          "tvg_id": "3198",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Little Asians HD",
+          "tvg_id": "3199",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Lust Cinema",
+          "tvg_id": "3201",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Meiden Van Holland",
+          "tvg_id": "4932",
+          "group": "Взрослые"
+        },
+        {
+          "title": "MetArt FHD",
+          "tvg_id": "3202",
+          "group": "Взрослые"
+        },
+        {
+          "title": "MetArt HD",
+          "tvg_id": "3202",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Monsters of Cock",
+          "tvg_id": "3204",
+          "group": "Взрослые"
+        },
+        {
+          "title": "MYLF TV HD",
+          "tvg_id": "3205",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Naughty America",
+          "tvg_id": "3206",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Nubiles TV HD",
+          "tvg_id": "3207",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Passie XXX TV",
+          "tvg_id": "4943",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 5 HD",
+          "tvg_id": "4957",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 6",
+          "tvg_id": "3262",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 6 HD",
+          "tvg_id": "4958",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 7",
+          "tvg_id": "3263",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 7 HD",
+          "tvg_id": "4959",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 8",
+          "tvg_id": "3264",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 8 HD",
+          "tvg_id": "4960",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Playboy LA",
+          "tvg_id": "3249",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Playboy Plus",
+          "tvg_id": "3211",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Public Agent",
+          "tvg_id": "3215",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Anal",
+          "tvg_id": "3136",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Big Ass",
+          "tvg_id": "3144",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Big Dick",
+          "tvg_id": "3145",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Big Tits",
+          "tvg_id": "3146",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Blowjob",
+          "tvg_id": "3149",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Brunette",
+          "tvg_id": "3152",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Compilation",
+          "tvg_id": "3156",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Cuckold",
+          "tvg_id": "3157",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Fetish",
+          "tvg_id": "3182",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Gangbang",
+          "tvg_id": "3183",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Gay",
+          "tvg_id": "3184",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Hardcore",
+          "tvg_id": "3188",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Interracial",
+          "tvg_id": "3193",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Latina",
+          "tvg_id": "3195",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Lesbian",
+          "tvg_id": "3197",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Live Cams",
+          "tvg_id": "3200",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Milf",
+          "tvg_id": "3203",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Pornstar",
+          "tvg_id": "3212",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV POV",
+          "tvg_id": "3213",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Rough",
+          "tvg_id": "3219",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Russian",
+          "tvg_id": "3220",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Teen",
+          "tvg_id": "3225",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red TV Threesome",
+          "tvg_id": "3226",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Red XXX",
+          "tvg_id": "3250",
+          "group": "Взрослые"
+        },
+        {
+          "title": "RK Prime",
+          "tvg_id": "3217",
+          "group": "Взрослые"
+        },
+        {
+          "title": "RK TV",
+          "tvg_id": "3218",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Sex With Muslims",
+          "tvg_id": "3221",
+          "group": "Взрослые"
+        },
+        {
+          "title": "SexArt",
+          "tvg_id": "3222",
+          "group": "Взрослые"
+        },
+        {
+          "title": "SexArt HD",
+          "tvg_id": "3222",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Sexy Hot",
+          "tvg_id": "3251",
+          "group": "Взрослые"
+        },
+        {
+          "title": "SINematica",
+          "tvg_id": "3224",
+          "group": "Взрослые"
+        },
+        {
+          "title": "StrahTV KinoXXX",
+          "tvg_id": "4787",
+          "group": "Взрослые"
+        },
+        {
+          "title": "StrahTV PlayBoyz TV HD",
+          "tvg_id": "8847",
+          "group": "Взрослые"
+        },
+        {
+          "title": "StrahTV Ох-Ах HD",
+          "tvg_id": "4788",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Trans Angels",
+          "tvg_id": "3228",
+          "group": "Взрослые"
+        },
+        {
+          "title": "True Amateurs",
+          "tvg_id": "3229",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Tushy",
+          "tvg_id": "3230",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Tushy HD",
+          "tvg_id": "3230",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Tushy RAW HD",
+          "tvg_id": "3231",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Venus",
+          "tvg_id": "3253",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Veraporn Group Sex",
+          "tvg_id": "4948",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Veraporn Group Sex 2",
+          "tvg_id": "4949",
+          "group": "Взрослые"
+        },
+        {
+          "title": "We Live Together",
+          "tvg_id": "3235",
+          "group": "Взрослые"
+        },
+        {
+          "title": "White Boxxx",
+          "tvg_id": "3236",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Wicked",
+          "tvg_id": "3237",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Wicked HD",
+          "tvg_id": "3237",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Xpanded TV",
+          "tvg_id": "3238",
+          "group": "Взрослые"
+        },
+        {
+          "title": "XY Max HD",
+          "tvg_id": "3255",
+          "group": "Взрослые"
+        },
+        {
+          "title": "XY Mix HD",
+          "tvg_id": "3256",
+          "group": "Взрослые"
+        },
+        {
+          "title": "XY Plus HD",
+          "tvg_id": "3257",
+          "group": "Взрослые"
+        },
+        {
+          "title": "100% News UA",
+          "tvg_id": "103",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "A&E HD US",
+          "tvg_id": "2347",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "A&E US",
+          "tvg_id": "2347",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ABC HD US",
+          "tvg_id": "2327",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Altitude Sports HD US",
+          "tvg_id": "9188",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "AMC HD US",
+          "tvg_id": "2376",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "American Heroes Channel HD US",
+          "tvg_id": "8336",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "AXS TV HD US",
+          "tvg_id": "8340",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "BabyFirst TV HD US",
+          "tvg_id": "8341",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Baraza Music HD GR",
+          "tvg_id": "4651",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports 4 US",
+          "tvg_id": "9216",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports 5 US",
+          "tvg_id": "9217",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports 6 US",
+          "tvg_id": "9218",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports 7 US",
+          "tvg_id": "9219",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "beIN Sports En Español HD US",
+          "tvg_id": "8344",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Betking Live 1",
+          "tvg_id": "88021",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Betking Live 2",
+          "tvg_id": "88022",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Bravo HD US",
+          "tvg_id": "8353",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cheddar News HD US",
+          "tvg_id": "8364",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cinemax Hits HD US",
+          "tvg_id": "88028",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Comedy Central HD US",
+          "tvg_id": "8373",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cooking Channel HD US",
+          "tvg_id": "8374",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cosmote Sport Highlights HD GR",
+          "tvg_id": "9260",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Crime + Investigation HD US",
+          "tvg_id": "8375",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "C-SPAN 2 HD US",
+          "tvg_id": "8355",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "C-SPAN 3 HD US",
+          "tvg_id": "8356",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 1 GR",
+          "tvg_id": "9245",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 2 GR",
+          "tvg_id": "9246",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 3 GR",
+          "tvg_id": "9247",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 5 GR",
+          "tvg_id": "9248",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 6 GR",
+          "tvg_id": "9249",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Cytavision Sports 7 GR",
+          "tvg_id": "9250",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Destination America HD US",
+          "tvg_id": "8380",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Discovery Channel HD US",
+          "tvg_id": "8381",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Discovery Family HD US",
+          "tvg_id": "8384",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Discovery Life HD US",
+          "tvg_id": "8385",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Disney XD HD US",
+          "tvg_id": "2375",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Duo 3 HD LT",
+          "tvg_id": "9152",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "E! HD US",
+          "tvg_id": "8389",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ESPN Deportes HD US",
+          "tvg_id": "8392",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Estrella TV US",
+          "tvg_id": "11651",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "FilmUA Live HD UA",
+          "tvg_id": "8913",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox 5 WNYW HD US",
+          "tvg_id": "2328",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox Sports 1 HD US",
+          "tvg_id": "4558",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox Sports 2 HD US",
+          "tvg_id": "8407",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox Sports 2 US",
+          "tvg_id": "8407",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fox Sports Racing US",
+          "tvg_id": "88010",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Fuse HD US",
+          "tvg_id": "8410",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "FXM Retro HD US",
+          "tvg_id": "2346",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "FYI HD US",
+          "tvg_id": "8414",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Hallmark Mystery HD US",
+          "tvg_id": "2374",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "HDNet Movies HD US",
+          "tvg_id": "8431",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "History HD US",
+          "tvg_id": "8434",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "HSN2 HD US",
+          "tvg_id": "8439",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "i24 News HD US",
+          "tvg_id": "8440",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ION Television HD US",
+          "tvg_id": "2252",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Justice Central.TV HD US",
+          "tvg_id": "8449",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Kiss Kiss HD IT",
+          "tvg_id": "6116",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Lifetime HD US",
+          "tvg_id": "8451",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "MeTV HD US",
+          "tvg_id": "2337",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Movieplex HD US",
+          "tvg_id": "8471",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "MSG 2 HD US",
+          "tvg_id": "4589",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "MTV2 HD US",
+          "tvg_id": "8481",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "MY9 New Jersey HD US",
+          "tvg_id": "2329",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "NBC New York HD US",
+          "tvg_id": "2258",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "NESN HD US",
+          "tvg_id": "4803",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "New Jersey PBS HD US",
+          "tvg_id": "2336",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "NFL Redzone HD US",
+          "tvg_id": "8491",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Nick Jr. HD US",
+          "tvg_id": "8493",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Nicktoons  HD US",
+          "tvg_id": "8495",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "NRG 91 HD GR",
+          "tvg_id": "4650",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Outdoor Channel HD US",
+          "tvg_id": "322",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Outdoor Channel US",
+          "tvg_id": "322",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Ovation TV HD US",
+          "tvg_id": "8499",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "OWN HD US",
+          "tvg_id": "8500",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Paramount Network HD US",
+          "tvg_id": "8508",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Red Bull TV HD DE",
+          "tvg_id": "6039",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "RetroPlex HD US",
+          "tvg_id": "8521",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Smithsonian Channel HD US",
+          "tvg_id": "8540",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Space City Home Network US",
+          "tvg_id": "9199",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TBS HD US",
+          "tvg_id": "2344",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TBS US",
+          "tvg_id": "2344",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TCM HD US",
+          "tvg_id": "8563",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Telemundo HD US",
+          "tvg_id": "2257",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Thirteen HD US",
+          "tvg_id": "2334",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TLC HD US",
+          "tvg_id": "2345",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TLC US",
+          "tvg_id": "2345",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TNT HD US",
+          "tvg_id": "2343",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TUDN HD US",
+          "tvg_id": "8582",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "TVG Network HD US",
+          "tvg_id": "8589",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "UFC Fight HD",
+          "tvg_id": "11833",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "UniMas HD US",
+          "tvg_id": "2341",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Universal Kids HD US",
+          "tvg_id": "8599",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Univision HD US",
+          "tvg_id": "2340",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "USA HD US",
+          "tvg_id": "2342",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "USA US",
+          "tvg_id": "2342",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "V Sport Ultra HD SE",
+          "tvg_id": "6586",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "V2BEAT HD UK",
+          "tvg_id": "5483",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Viasat Explore HD SE",
+          "tvg_id": "4878",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Viasat History HD SE",
+          "tvg_id": "4893",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 1",
+          "tvg_id": "7539",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 10",
+          "tvg_id": "7548",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 11",
+          "tvg_id": "7549",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 12",
+          "tvg_id": "7550",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 13",
+          "tvg_id": "8832",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 14",
+          "tvg_id": "88001",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 15",
+          "tvg_id": "88018",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 16",
+          "tvg_id": "88019",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 17",
+          "tvg_id": "88020",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 2",
+          "tvg_id": "7540",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 3",
+          "tvg_id": "7541",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 4",
+          "tvg_id": "7542",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 5",
+          "tvg_id": "7543",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 6",
+          "tvg_id": "7544",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 7",
+          "tvg_id": "7545",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 8",
+          "tvg_id": "7546",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ViP Sport 9",
+          "tvg_id": "7547",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Willow HD US",
+          "tvg_id": "8610",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "WLIW HD US",
+          "tvg_id": "2335",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "WPIX HD US",
+          "tvg_id": "2333",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Zerouno TV HD IT",
+          "tvg_id": "5484",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Перший Міський (Кривий Ріг) HD UA",
+          "tvg_id": "8859",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Перший Міський (Одеса) HD UA",
+          "tvg_id": "8860",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Радіо Закарпаття FM UA",
+          "tvg_id": "8863",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Радіо ТВА (Чернівці) UA",
+          "tvg_id": "8862",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Сфера ТВ HD UA",
+          "tvg_id": "9160",
+          "group": "Другие Страны"
+        }
+      ]
+    }
+  }
+}
