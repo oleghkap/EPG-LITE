@@ -17,6 +17,7 @@ EPG-LITE Mix: сборка облегчённого EPG из epg.one (основ
 """
 
 import gzip
+import json
 import os
 import re
 import shutil
@@ -134,6 +135,59 @@ MANUAL_ALIASES = {
 CHANNEL_TIME_SHIFTS = {
     "608": 0,
 }
+
+CONFIG_FILE = "epg_config.json"
+STATUS_FILE = "epg_status.json"
+USE_EPG_ONE = True
+USE_IPTVX_ONE = True
+
+def load_runtime_config():
+    global DROP_EMPTY_CHANNELS, REMOVED_CHANNEL_TAGS, REMOVED_PROGRAMME_TAGS
+    global USE_EPG_ONE, USE_IPTVX_ONE, MANUAL_ALIASES, CHANNEL_TIME_SHIFTS
+    cfg_path = Path(CONFIG_FILE)
+    if not cfg_path.is_file():
+        return
+    try:
+        data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"Ошибка чтения {CONFIG_FILE}: {exc}")
+        return
+
+    src = data.get("sources") or {}
+    USE_EPG_ONE = bool(src.get("epg_one", True))
+    USE_IPTVX_ONE = bool(src.get("iptvx_one", True))
+    DROP_EMPTY_CHANNELS = bool(data.get("drop_empty_channels", True))
+    if data.get("remove_icons", True):
+        REMOVED_CHANNEL_TAGS = {"icon"}
+        REMOVED_PROGRAMME_TAGS = {"icon"}
+    else:
+        REMOVED_CHANNEL_TAGS = set()
+        REMOVED_PROGRAMME_TAGS = set()
+
+    profs = data.get("profiles") or {}
+    for p in OUTPUT_PROFILES:
+        key = p["output_file"].replace(".xml.gz", "")
+        if key in profs and isinstance(profs[key], dict):
+            p["days_before"] = int(profs[key].get("days_before", p["days_before"]))
+            p["days_after"] = int(profs[key].get("days_after", p["days_after"]))
+            mdc = profs[key].get("max_desc_chars", p["max_desc_chars"])
+            p["max_desc_chars"] = int(mdc) if mdc is not None else None
+
+    if isinstance(data.get("manual_aliases"), dict):
+        MANUAL_ALIASES = {
+            str(k): set(v) if isinstance(v, list) else {str(v)}
+            for k, v in data["manual_aliases"].items()
+            if str(k).strip()
+        }
+
+    if isinstance(data.get("time_shifts"), dict):
+        CHANNEL_TIME_SHIFTS = {
+            str(k): int(v)
+            for k, v in data["time_shifts"].items()
+            if str(k).strip()
+        }
+
+load_runtime_config()
 
 
 # ============================================================
@@ -1371,6 +1425,26 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
                 else:
                     coverage_file.write(f"  tvg-id={cid} — пересечений: {ov_cnt}\n")
 
+    return {
+        "file": output_path,
+        "updated_at": datetime.now(MOSCOW).strftime("%Y-%m-%d %H:%M:%S МСК"),
+        "window": f"{first_day} — {last_day} ({total_window_days} дн.)",
+        "total_ref": len(reference_titles),
+        "covered": len(titles_with_programme_total),
+        "by_epgone": len(titles_with_programme_epgone),
+        "by_iptvx": len(titles_with_programme_iptvx),
+        "missing_count": len(still_without_programme),
+        "size_gz_mb": round(output_compressed_size / 1024 / 1024, 2),
+        "missing_channels": [
+            {
+                "title": t,
+                "tvg_id": title_to_tvg_id.get(t, ""),
+                "group": title_to_group.get(t, "")
+            }
+            for t in still_without_programme
+        ]
+    }
+
 
 # ============================================================
 # 9. ТОЧКА ВХОДА (запуск всех этапов по очереди)
@@ -1380,20 +1454,32 @@ def main():
     sync_reference_channels()
     reference_channels = load_reference_channels(REFERENCE_FILE)
 
-    ok_epgone = download_file(EPG_URL, RAW_FILE)
-    ok_iptvx = download_file(IPTVX_EPG_URL, RAW_FILE_IPTVX)
+    ok_epgone = download_file(EPG_URL, RAW_FILE) if USE_EPG_ONE else False
+    ok_iptvx = download_file(IPTVX_EPG_URL, RAW_FILE_IPTVX) if USE_IPTVX_ONE else False
 
     if not ok_epgone and not ok_iptvx:
-        print("ВНИМАНИЕ: оба источника EPG недоступны. Прежний файл сохранён без изменений.")
+        print("ВНИМАНИЕ: оба источника EPG недоступны или отключены. Прежний файл сохранён без изменений.")
         return
 
+    status_summary = {
+        "updated_at": datetime.now(MOSCOW).strftime("%Y-%m-%d %H:%M:%S МСК"),
+        "profiles": {}
+    }
+
     for profile in OUTPUT_PROFILES:
-        build_mix_epg(
+        res = build_mix_epg(
             RAW_FILE if ok_epgone else None,
             RAW_FILE_IPTVX if ok_iptvx else None,
             profile,
             reference_channels,
         )
+        key = profile["output_file"].replace(".xml.gz", "")
+        status_summary["profiles"][key] = res
+
+    Path(STATUS_FILE).write_text(
+        json.dumps(status_summary, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
 
 if __name__ == "__main__":
     main()
