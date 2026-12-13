@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-12 14:00:34 МСК",
+  "updated_at": "2026-12-13 11:57:37 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-12 14:01:10 МСК",
-      "window": "2026-12-12 — 2026-12-13 (2 дн.)",
+      "updated_at": "2026-12-13 11:57:58 МСК",
+      "window": "2026-12-13 — 2026-12-14 (2 дн.)",
       "total_ref": 2198,
       "covered": 1819,
       "by_epgone": 1701,
       "by_iptvx": 118,
       "missing_count": 379,
-      "size_gz_mb": 5.03,
+      "size_gz_mb": 4.73,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
@@ -148,6 +148,11 @@
           "group": "Кино"
         },
         {
+          "title": "Z!Fun HD",
+          "tvg_id": "8791",
+          "group": "Кино"
+        },
+        {
           "title": "Z!Horror HD",
           "tvg_id": "1116",
           "group": "Кино"
@@ -196,11 +201,6 @@
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
-        },
-        {
-          "title": "BOX SportCast Live 6 HD",
-          "tvg_id": "8829",
-          "group": "Спорт"
         },
         {
           "title": "Fint Ga 1",
@@ -1911,14 +1911,14 @@
     },
     "epg_mix5": {
       "file": "epg_mix5.xml.gz",
-      "updated_at": "2026-12-12 14:02:12 МСК",
-      "window": "2026-12-09 — 2026-12-13 (5 дн.)",
+      "updated_at": "2026-12-13 11:58:33 МСК",
+      "window": "2026-12-10 — 2026-12-14 (5 дн.)",
       "total_ref": 2198,
       "covered": 1823,
       "by_epgone": 1710,
       "by_iptvx": 113,
       "missing_count": 375,
-      "size_gz_mb": 10.75,
+      "size_gz_mb": 10.72,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
