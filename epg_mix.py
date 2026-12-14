@@ -1467,7 +1467,6 @@ def main():
 
     status_summary = {
         "updated_at": datetime.now(MOSCOW).strftime("%Y-%m-%d %H:%M:%S МСК"),
-        "iptvx_channels": sorted(IPTVX_CHANNEL_NAMES),
         "profiles": {}
     }
 
@@ -1480,6 +1479,8 @@ def main():
         )
         key = profile["output_file"].replace(".xml.gz", "")
         status_summary["profiles"][key] = res
+
+    status_summary["iptvx_channels"] = sorted(IPTVX_CHANNEL_NAMES)
 
     Path(STATUS_FILE).write_text(
         json.dumps(status_summary, ensure_ascii=False, indent=2),
