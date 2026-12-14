@@ -810,6 +810,8 @@ def format_xmltv_dt(dt):
 #    (фильтрация каналов/передач, буферизация пустых, подмена ID)
 # ============================================================
 
+IPTVX_CHANNEL_NAMES = set()
+
 def process_epg_source(
     source_path,
     programmes_output,
@@ -868,6 +870,8 @@ def process_epg_source(
                     stats["xml_channels_seen"] += 1
                     channel_id = element.get("id", "").strip()
                     display_names = get_display_names(element)
+                    if title_to_output_id is not None and display_names:
+                        IPTVX_CHANNEL_NAMES.update(display_names)
 
                     matched_titles = match_titles_fn(channel_id, display_names)
                     if title_filter is not None:
@@ -1463,6 +1467,7 @@ def main():
 
     status_summary = {
         "updated_at": datetime.now(MOSCOW).strftime("%Y-%m-%d %H:%M:%S МСК"),
+        "iptvx_channels": sorted(IPTVX_CHANNEL_NAMES),
         "profiles": {}
     }
 
