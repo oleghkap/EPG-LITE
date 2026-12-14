@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-14 09:51:07 МСК",
+  "updated_at": "2026-12-14 10:51:06 МСК",
   "iptvx_channels": [],
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-14 09:51:25 МСК",
+      "updated_at": "2026-12-14 10:51:28 МСК",
       "window": "2026-12-14 — 2026-12-15 (2 дн.)",
       "total_ref": 2198,
       "covered": 1803,
@@ -1992,7 +1992,7 @@
     },
     "epg_mix5": {
       "file": "epg_mix5.xml.gz",
-      "updated_at": "2026-12-14 09:51:58 МСК",
+      "updated_at": "2026-12-14 10:52:05 МСК",
       "window": "2026-12-11 — 2026-12-15 (5 дн.)",
       "total_ref": 2198,
       "covered": 1822,
