@@ -1461,6 +1461,7 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
 # ============================================================
 
 def main():
+    IPTVX_CHANNEL_NAMES.clear()
     sync_reference_channels()
     reference_channels = load_reference_channels(REFERENCE_FILE)
 
