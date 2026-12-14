@@ -870,7 +870,7 @@ def process_epg_source(
                     stats["xml_channels_seen"] += 1
                     channel_id = element.get("id", "").strip()
                     display_names = get_display_names(element)
-                    if title_to_output_id is not None and display_names:
+                    if display_names:
                         IPTVX_CHANNEL_NAMES.update(display_names)
 
                     matched_titles = match_titles_fn(channel_id, display_names)
