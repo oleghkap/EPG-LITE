@@ -1,73 +1,18 @@
 {
-  "updated_at": "2026-12-14 10:51:06 МСК",
+  "updated_at": "2026-12-14 11:25:01 МСК",
   "iptvx_channels": [],
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-14 10:51:28 МСК",
+      "updated_at": "2026-12-14 11:25:18 МСК",
       "window": "2026-12-14 — 2026-12-15 (2 дн.)",
       "total_ref": 2198,
-      "covered": 1803,
+      "covered": 1818,
       "by_epgone": 1699,
-      "by_iptvx": 104,
-      "missing_count": 395,
-      "size_gz_mb": 3.92,
+      "by_iptvx": 119,
+      "missing_count": 380,
+      "size_gz_mb": 4.15,
       "missing_channels": [
-        {
-          "title": "Magic Action HD",
-          "tvg_id": "6253",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Adventure HD",
-          "tvg_id": "7487",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Comedy HD",
-          "tvg_id": "6250",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Family HD",
-          "tvg_id": "6337",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Galaxy HD",
-          "tvg_id": "6254",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Horror HD",
-          "tvg_id": "6255",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Karate HD",
-          "tvg_id": "6248",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Love HD",
-          "tvg_id": "6338",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Russian HD",
-          "tvg_id": "8754",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic Thriller HD",
-          "tvg_id": "6252",
-          "group": "Кино"
-        },
-        {
-          "title": "Magic VHS HD",
-          "tvg_id": "6249",
-          "group": "Кино"
-        },
         {
           "title": "PG Insomnia HD",
           "tvg_id": "6836",
@@ -269,11 +214,6 @@
           "group": "Познавательные"
         },
         {
-          "title": "BOX SR Sport 1 Live HDR",
-          "tvg_id": "9305",
-          "group": "Спорт"
-        },
-        {
           "title": "Fint Ga 1",
           "tvg_id": "7531",
           "group": "Спорт"
@@ -371,11 +311,6 @@
         {
           "title": "Окко Event 6",
           "tvg_id": "9389",
-          "group": "Спорт"
-        },
-        {
-          "title": "Окко Спорт HD",
-          "tvg_id": "7889",
           "group": "Спорт"
         },
         {
@@ -477,11 +412,6 @@
           "title": "Триколор Спорт 5",
           "tvg_id": "4584",
           "group": "Спорт"
-        },
-        {
-          "title": "Magic Disney HD",
-          "tvg_id": "6251",
-          "group": "Детские"
         },
         {
           "title": "StrahTV Репка HD",
@@ -1959,11 +1889,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "М2 HD UA",
-          "tvg_id": "3336",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Перший Міський (Кривий Ріг) HD UA",
           "tvg_id": "8859",
           "group": "Другие Страны"
@@ -1992,14 +1917,14 @@
     },
     "epg_mix5": {
       "file": "epg_mix5.xml.gz",
-      "updated_at": "2026-12-14 10:52:05 МСК",
+      "updated_at": "2026-12-14 11:25:48 МСК",
       "window": "2026-12-11 — 2026-12-15 (5 дн.)",
       "total_ref": 2198,
       "covered": 1822,
       "by_epgone": 1707,
       "by_iptvx": 115,
       "missing_count": 376,
-      "size_gz_mb": 10.32,
+      "size_gz_mb": 10.42,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
