@@ -843,6 +843,8 @@ def process_epg_source(
     }
 
     channel_id_to_output_ids = {}
+    all_xml_channel_names = {}
+    channels_with_any_prog = set()
     pending_channels = {}
     kept_channel_chunks = []
     flushed_channel_ids = set()
@@ -870,8 +872,8 @@ def process_epg_source(
                     stats["xml_channels_seen"] += 1
                     channel_id = element.get("id", "").strip()
                     display_names = get_display_names(element)
-                    if display_names:
-                        IPTVX_CHANNEL_NAMES.update(display_names)
+                    if title_to_output_id is not None and channel_id and display_names:
+                        all_xml_channel_names.setdefault(channel_id, set()).update(display_names)
 
                     matched_titles = match_titles_fn(channel_id, display_names)
                     if title_filter is not None:
@@ -948,7 +950,8 @@ def process_epg_source(
                 elif tag == "programme":
                     stats["total_programmes"] += 1
                     channel_id = element.get("channel", "").strip()
-
+                    if title_to_output_id is not None and channel_id:
+                        channels_with_any_prog.add(channel_id)
                     if channel_id in channel_id_to_output_ids:
                         start, stop = get_programme_times(element)
                         if start is not None:
@@ -1026,6 +1029,9 @@ def process_epg_source(
 
     if DROP_EMPTY_CHANNELS:
         stats["channels_dropped"] += len(pending_channels)
+    if title_to_output_id is not None:
+        for cid in channels_with_any_prog:
+            IPTVX_CHANNEL_NAMES.update(all_xml_channel_names.get(cid, ()))
 
     return stats, kept_channel_chunks, root_tag, root_attrib
 
