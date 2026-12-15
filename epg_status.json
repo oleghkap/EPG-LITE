@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-15 16:08:09 МСК",
+  "updated_at": "2026-12-15 20:48:47 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-15 16:08:49 МСК",
+      "updated_at": "2026-12-15 20:49:13 МСК",
       "window": "2026-12-15 — 2026-12-16 (2 дн.)",
       "total_ref": 2198,
-      "covered": 1818,
+      "covered": 1821,
       "by_epgone": 1684,
-      "by_iptvx": 134,
-      "missing_count": 380,
-      "size_gz_mb": 5.82,
+      "by_iptvx": 137,
+      "missing_count": 377,
+      "size_gz_mb": 5.83,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
@@ -270,11 +270,6 @@
         {
           "title": "StrahTV WWE Russian",
           "tvg_id": "4734",
-          "group": "Спорт"
-        },
-        {
-          "title": "Trace Sport Stars HD",
-          "tvg_id": "7507",
           "group": "Спорт"
         },
         {
@@ -678,11 +673,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "Brazzers HD",
-          "tvg_id": "3151",
-          "group": "Взрослые"
-        },
-        {
           "title": "Cherry Pimps",
           "tvg_id": "3154",
           "group": "Взрослые"
@@ -780,11 +770,6 @@
         {
           "title": "Dirty Wives Club",
           "tvg_id": "7726",
-          "group": "Взрослые"
-        },
-        {
-          "title": "Dorcel Club",
-          "tvg_id": "3166",
           "group": "Взрослые"
         },
         {
@@ -1916,14 +1901,14 @@
     },
     "epg_mix5": {
       "file": "epg_mix5.xml.gz",
-      "updated_at": "2026-12-15 16:09:54 МСК",
+      "updated_at": "2026-12-15 20:49:54 МСК",
       "window": "2026-12-12 — 2026-12-16 (5 дн.)",
       "total_ref": 2198,
-      "covered": 1823,
-      "by_epgone": 1693,
-      "by_iptvx": 130,
-      "missing_count": 375,
-      "size_gz_mb": 11.27,
+      "covered": 1825,
+      "by_epgone": 1692,
+      "by_iptvx": 133,
+      "missing_count": 373,
+      "size_gz_mb": 11.28,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
@@ -2576,11 +2561,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "Brazzers HD",
-          "tvg_id": "3151",
-          "group": "Взрослые"
-        },
-        {
           "title": "Cherry Pimps",
           "tvg_id": "3154",
           "group": "Взрослые"
@@ -2678,11 +2658,6 @@
         {
           "title": "Dirty Wives Club",
           "tvg_id": "7726",
-          "group": "Взрослые"
-        },
-        {
-          "title": "Dorcel Club",
-          "tvg_id": "3166",
           "group": "Взрослые"
         },
         {
