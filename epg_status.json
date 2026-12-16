@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-16 06:01:12 МСК",
+  "updated_at": "2026-12-16 17:14:27 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-16 06:01:26 МСК",
+      "updated_at": "2026-12-16 17:14:57 МСК",
       "window": "2026-12-16 — 2026-12-17 (2 дн.)",
-      "total_ref": 1510,
+      "total_ref": 1526,
       "covered": 1285,
-      "by_epgone": 1208,
-      "by_iptvx": 77,
-      "missing_count": 225,
-      "size_gz_mb": 3.96,
+      "by_epgone": 1191,
+      "by_iptvx": 94,
+      "missing_count": 241,
+      "size_gz_mb": 4.29,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
@@ -168,11 +168,6 @@
           "group": "Кино"
         },
         {
-          "title": "Z!Horror HD",
-          "tvg_id": "1116",
-          "group": "Кино"
-        },
-        {
           "title": "Z!Military HD",
           "tvg_id": "8820",
           "group": "Кино"
@@ -280,6 +275,91 @@
         {
           "title": "StrahTV WWE Russian",
           "tvg_id": "4734",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 1",
+          "tvg_id": "7539",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 10",
+          "tvg_id": "7548",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 11",
+          "tvg_id": "7549",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 12",
+          "tvg_id": "7550",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 13",
+          "tvg_id": "8832",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 14",
+          "tvg_id": "88001",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 15",
+          "tvg_id": "88018",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 16",
+          "tvg_id": "88019",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 17",
+          "tvg_id": "88020",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 2",
+          "tvg_id": "7540",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 3",
+          "tvg_id": "7541",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 4",
+          "tvg_id": "7542",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 5",
+          "tvg_id": "7543",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 6",
+          "tvg_id": "7544",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 7",
+          "tvg_id": "7545",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 8",
+          "tvg_id": "7546",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 9",
+          "tvg_id": "7547",
           "group": "Спорт"
         },
         {
@@ -843,18 +923,13 @@
           "group": "Взрослые"
         },
         {
-          "title": "Pink Erotic 6",
-          "tvg_id": "3262",
-          "group": "Взрослые"
-        },
-        {
           "title": "Pink Erotic 6 HD",
           "tvg_id": "4958",
           "group": "Взрослые"
         },
         {
-          "title": "Pink Erotic 7",
-          "tvg_id": "3263",
+          "title": "Pink Erotic 6",
+          "tvg_id": "3262",
           "group": "Взрослые"
         },
         {
@@ -863,13 +938,18 @@
           "group": "Взрослые"
         },
         {
-          "title": "Pink Erotic 8",
-          "tvg_id": "3264",
+          "title": "Pink Erotic 7",
+          "tvg_id": "3263",
           "group": "Взрослые"
         },
         {
           "title": "Pink Erotic 8 HD",
           "tvg_id": "4960",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 8",
+          "tvg_id": "3264",
           "group": "Взрослые"
         },
         {
@@ -1023,12 +1103,12 @@
           "group": "Взрослые"
         },
         {
-          "title": "SexArt",
+          "title": "SexArt HD",
           "tvg_id": "3222",
           "group": "Взрослые"
         },
         {
-          "title": "SexArt HD",
+          "title": "SexArt",
           "tvg_id": "3222",
           "group": "Взрослые"
         },
@@ -1068,12 +1148,12 @@
           "group": "Взрослые"
         },
         {
-          "title": "Tushy",
+          "title": "Tushy HD",
           "tvg_id": "3230",
           "group": "Взрослые"
         },
         {
-          "title": "Tushy HD",
+          "title": "Tushy",
           "tvg_id": "3230",
           "group": "Взрослые"
         },
@@ -1108,12 +1188,12 @@
           "group": "Взрослые"
         },
         {
-          "title": "Wicked",
+          "title": "Wicked HD",
           "tvg_id": "3237",
           "group": "Взрослые"
         },
         {
-          "title": "Wicked HD",
+          "title": "Wicked",
           "tvg_id": "3237",
           "group": "Взрослые"
         },
@@ -1141,14 +1221,14 @@
     },
     "epg_mix5": {
       "file": "epg_mix5.xml.gz",
-      "updated_at": "2026-12-16 06:01:47 МСК",
+      "updated_at": "2026-12-16 17:15:42 МСК",
       "window": "2026-12-13 — 2026-12-17 (5 дн.)",
-      "total_ref": 1510,
+      "total_ref": 1526,
       "covered": 1288,
-      "by_epgone": 1215,
-      "by_iptvx": 73,
-      "missing_count": 222,
-      "size_gz_mb": 8.06,
+      "by_epgone": 1198,
+      "by_iptvx": 90,
+      "missing_count": 238,
+      "size_gz_mb": 8.07,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
@@ -1291,11 +1371,6 @@
           "group": "Кино"
         },
         {
-          "title": "Z!Horror HD",
-          "tvg_id": "1116",
-          "group": "Кино"
-        },
-        {
           "title": "Z!Military HD",
           "tvg_id": "8820",
           "group": "Кино"
@@ -1403,6 +1478,91 @@
         {
           "title": "StrahTV WWE Russian",
           "tvg_id": "4734",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 1",
+          "tvg_id": "7539",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 10",
+          "tvg_id": "7548",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 11",
+          "tvg_id": "7549",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 12",
+          "tvg_id": "7550",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 13",
+          "tvg_id": "8832",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 14",
+          "tvg_id": "88001",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 15",
+          "tvg_id": "88018",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 16",
+          "tvg_id": "88019",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 17",
+          "tvg_id": "88020",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 2",
+          "tvg_id": "7540",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 3",
+          "tvg_id": "7541",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 4",
+          "tvg_id": "7542",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 5",
+          "tvg_id": "7543",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 6",
+          "tvg_id": "7544",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 7",
+          "tvg_id": "7545",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 8",
+          "tvg_id": "7546",
+          "group": "Спорт"
+        },
+        {
+          "title": "ViP Sport 9",
+          "tvg_id": "7547",
           "group": "Спорт"
         },
         {
@@ -1966,18 +2126,13 @@
           "group": "Взрослые"
         },
         {
-          "title": "Pink Erotic 6",
-          "tvg_id": "3262",
-          "group": "Взрослые"
-        },
-        {
           "title": "Pink Erotic 6 HD",
           "tvg_id": "4958",
           "group": "Взрослые"
         },
         {
-          "title": "Pink Erotic 7",
-          "tvg_id": "3263",
+          "title": "Pink Erotic 6",
+          "tvg_id": "3262",
           "group": "Взрослые"
         },
         {
@@ -1986,13 +2141,18 @@
           "group": "Взрослые"
         },
         {
-          "title": "Pink Erotic 8",
-          "tvg_id": "3264",
+          "title": "Pink Erotic 7",
+          "tvg_id": "3263",
           "group": "Взрослые"
         },
         {
           "title": "Pink Erotic 8 HD",
           "tvg_id": "4960",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Pink Erotic 8",
+          "tvg_id": "3264",
           "group": "Взрослые"
         },
         {
@@ -2146,12 +2306,12 @@
           "group": "Взрослые"
         },
         {
-          "title": "SexArt",
+          "title": "SexArt HD",
           "tvg_id": "3222",
           "group": "Взрослые"
         },
         {
-          "title": "SexArt HD",
+          "title": "SexArt",
           "tvg_id": "3222",
           "group": "Взрослые"
         },
@@ -2191,12 +2351,12 @@
           "group": "Взрослые"
         },
         {
-          "title": "Tushy",
+          "title": "Tushy HD",
           "tvg_id": "3230",
           "group": "Взрослые"
         },
         {
-          "title": "Tushy HD",
+          "title": "Tushy",
           "tvg_id": "3230",
           "group": "Взрослые"
         },
@@ -2231,12 +2391,12 @@
           "group": "Взрослые"
         },
         {
-          "title": "Wicked",
+          "title": "Wicked HD",
           "tvg_id": "3237",
           "group": "Взрослые"
         },
         {
-          "title": "Wicked HD",
+          "title": "Wicked",
           "tvg_id": "3237",
           "group": "Взрослые"
         },
@@ -2942,8 +3102,6 @@
     "BOX AutoTrend",
     "BOX AutoTrend HD",
     "BOX Be ON Edge",
-    "BOX Be ON Edge 3 Live",
-    "BOX Be ON Edge 3 Live HD",
     "BOX Be ON Edge HD",
     "BOX Cyber",
     "BOX Cyber HD",
@@ -4883,6 +5041,7 @@
     "Kinosat HD",
     "Kinosweet",
     "Kinosweet HD",
+    "Kinoteatr [UZ]",
     "Kinowelt",
     "Kinowelt HD",
     "Kinowelt [DE]",
@@ -5594,6 +5753,8 @@
     "National TV [RO]",
     "Nautical Channel",
     "Nautical Channel HD",
+    "Navo Telekanali HD [UZ]",
+    "Navo Telekanali [UZ]",
     "NewsMax TV HD [US]",
     "NewsMax TV [US]",
     "NewsNation HD [US]",
@@ -5987,9 +6148,12 @@
     "Outside TV [US]",
     "Outside Television",
     "Outside Television HD",
+    "Ozbekiston",
     "Ozbekiston 24",
     "Ozbekiston 24 HD",
     "Ozbekiston 24 [UZ]",
+    "Ozbekiston HD",
+    "Ozbekiston [UZ]",
     "OŃTÚSTIK",
     "OŃTÚSTIK [KZ]",
     "PRO Business",
@@ -7327,6 +7491,8 @@
     "Swiss Sport TV [CH]",
     "SÝN Sport 1",
     "SÝN Sport 1 HD",
+    "SÝN Sport 2",
+    "SÝN Sport 2 HD",
     "TALIM TV",
     "TBN Armenia",
     "TBN [AM]",
@@ -8125,16 +8291,6 @@
     "Timeless Dizi Channel",
     "Timeless Dizi Channel HD",
     "Tiny4k UHD",
-    "Tivibu Spor 1 HD [TR]",
-    "Tivibu Spor 1 [TR]",
-    "Tivibu Spor 2 HD [TR]",
-    "Tivibu Spor 2 [TR]",
-    "Tivibu Spor 3 HD [TR]",
-    "Tivibu Spor 3 [TR]",
-    "Tivibu Spor 4 HD [TR]",
-    "Tivibu Spor 4 [TR]",
-    "Tivibu Spor HD [TR]",
-    "Tivibu Spor [TR]",
     "Top Movies Polska",
     "Top Secret",
     "Top Secret HD",
@@ -8875,10 +9031,10 @@
     "Yes+ Love HD [IL]",
     "Yes+ Love [IL]",
     "Your Play!",
-    "Z!Comedy HD",
     "Z!Drama HD",
     "Z!Fantastic HD",
     "Z!History HD",
+    "Z!Horror HD",
     "Z!Science HD",
     "Z!Serial HD",
     "Z!Sitcom HD",
@@ -8956,8 +9112,6 @@
     "beIN Sports Global MENA",
     "beIN Sports HD",
     "beIN Sports HD [US]",
-    "beIN Sports Haber HD [TR]",
-    "beIN Sports Haber [TR]",
     "beIN Sports MENA",
     "beIN Sports Max 10 HD [FR]",
     "beIN Sports Max 10 [FR]",
@@ -9740,7 +9894,6 @@
     "Кинокомедия HD",
     "Кинокомедия International",
     "Кинокомедия Международный",
-    "Кинолаффка",
     "Киноман",
     "Киноман HD",
     "Киномульт",
