@@ -29,7 +29,6 @@ from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-
 # ============================================================
 # 1. НАСТРОЙКИ СКРИПТА (ссылки, имена файлов, окно дат, обрезка)
 # ============================================================
@@ -42,27 +41,30 @@ MAX_PLAYLIST_SIZE = 50 * 1024 * 1024
 RAW_PLAYLIST_FILE = "raw_playlist_lite.m3u"
 
 REFERENCE_FILE = "channels.txt"
+REFERENCE_RES_FILE = "channels_res.txt"
 
 RAW_FILE = "raw_epg_mix.xml.gz"
 RAW_FILE_IPTVX = "raw_epg_mix_iptvx.xml.gz"
 
 # Профили сборки итоговых файлов (скачивание исходников выполняется один раз):
-#   1) epg_mix.xml.gz  — лёгкий для Samsung TV (сегодня + завтра, описание 450 симв.)
-#   2) epg_mix5.xml.gz — с архивом для Televizo / Android TV (3 дня до + сегодня + завтра, описание 400 симв.)
+#   1) epg_mix.xml.gz — лёгкий для Основного плейлиста (сегодня + завтра, 450 симв.)
+#   2) epg_res.xml.gz — общий для Резерв 1 и Резерв 2 (вчера + сегодня + завтра, 450 симв.)
 OUTPUT_PROFILES = [
     {
         "output_file": "epg_mix.xml.gz",
         "coverage_file": "epg_mix_coverage.txt",
+        "ref_file": REFERENCE_FILE,
         "days_before": 0,
         "days_after": 1,
         "max_desc_chars": 450,
     },
     {
-        "output_file": "epg_mix5.xml.gz",
-        "coverage_file": "epg_mix5_coverage.txt",
-        "days_before": 3,
+        "output_file": "epg_res.xml.gz",
+        "coverage_file": "epg_res_coverage.txt",
+        "ref_file": REFERENCE_RES_FILE,
+        "days_before": 1,
         "days_after": 1,
-        "max_desc_chars": 400,
+        "max_desc_chars": 450,
     },
 ]
 
@@ -79,7 +81,6 @@ MOSCOW = ZoneInfo("Europe/Moscow")
 DOWNLOAD_TIMEOUT = 90
 GZIP_LEVEL = 6
 BUFFER_SIZE = 1024 * 1024
-
 
 # ============================================================
 # 2. СЛОВАРИ И ПРАВИЛА ОЧИСТКИ НАЗВАНИЙ КАНАЛОВ
@@ -188,7 +189,6 @@ def load_runtime_config():
         }
 
 load_runtime_config()
-
 
 # ============================================================
 # 3. УТИЛИТЫ НОРМАЛИЗАЦИИ И СРАВНЕНИЯ ИМЁН КАНАЛОВ
@@ -305,7 +305,6 @@ MANUAL_ALIASES_EXACT_KEYS = {normalize_name(k) for k in MANUAL_ALIASES}
 def local_name(tag):
     """Убирает XML namespace из имени тега."""
     return tag.rsplit("}", 1)[-1]
-
 
 # ============================================================
 # 4. РАБОТА С ПЛЕЙЛИСТОМ M3U И ФАЙЛОМ channels.txt
@@ -425,36 +424,12 @@ def render_reference_channels(channels):
     return "\n".join(lines) + "\n"
 
 
-def sync_reference_channels():
-    """Обновляет channels.txt из плейлиста, только если в нём появились изменения."""
-    path = Path(REFERENCE_FILE)
-    playlist_url = os.environ.get(PLAYLIST_URL_ENV, "").strip()
-
-    if not playlist_url:
-        if path.is_file():
-            print(f"{PLAYLIST_URL_ENV} не задан — использую существующий {REFERENCE_FILE}.")
-            return
-        raise RuntimeError(f"{PLAYLIST_URL_ENV} не задан, а {REFERENCE_FILE} не существует.")
-
-    try:
-        download_playlist(playlist_url, RAW_PLAYLIST_FILE, MAX_PLAYLIST_SIZE)
-        channels = parse_m3u_playlist(RAW_PLAYLIST_FILE)
-    except Exception as exc:
-        if path.is_file():
-            print(f"Не удалось обновить {REFERENCE_FILE} ({exc}); использую прежний список.")
-            return
-        raise RuntimeError(f"Не удалось получить список каналов из плейлиста: {exc}") from exc
-    finally:
-        if os.path.exists(RAW_PLAYLIST_FILE):
-            os.remove(RAW_PLAYLIST_FILE)
-
+def _write_reference_if_changed(path, channels, label):
     updated_content = render_reference_channels(channels)
     previous_content = path.read_text(encoding="utf-8-sig") if path.exists() else None
-
     if previous_content == updated_content:
-        print(f"Плейлист: {len(channels)} каналов; {REFERENCE_FILE} уже актуален.")
+        print(f"{label}: {len(channels)} каналов; {path.name} уже актуален.")
         return
-
     temporary_path = path.with_name(path.name + ".pending")
     try:
         temporary_path.write_text(updated_content, encoding="utf-8")
@@ -462,8 +437,60 @@ def sync_reference_channels():
     finally:
         if temporary_path.exists():
             temporary_path.unlink()
+    print(f"{label}: {len(channels)} каналов; {path.name} обновлён.")
 
-    print(f"Плейлист: {len(channels)} каналов; {REFERENCE_FILE} обновлён.")
+
+def sync_reference_channels():
+    """Обновляет channels.txt (Основной) и channels_res.txt (Резерв 1 + Резерв 2)."""
+    path_main = Path(REFERENCE_FILE)
+    path_res = Path(REFERENCE_RES_FILE)
+    playlist_url = os.environ.get(PLAYLIST_URL_ENV, "").strip()
+
+    if not playlist_url:
+        if path_main.is_file():
+            print(f"{PLAYLIST_URL_ENV} не задан — использую существующий {REFERENCE_FILE}.")
+            return
+        raise RuntimeError(f"{PLAYLIST_URL_ENV} не задан, а {REFERENCE_FILE} не существует.")
+
+    try:
+        download_playlist(playlist_url, RAW_PLAYLIST_FILE, MAX_PLAYLIST_SIZE)
+        main_channels = parse_m3u_playlist(RAW_PLAYLIST_FILE)
+        _write_reference_if_changed(path_main, main_channels, "Основной плейлист")
+    except Exception as exc:
+        if path_main.is_file():
+            print(f"Не удалось обновить {REFERENCE_FILE} ({exc}); использую прежний список.")
+        else:
+            raise RuntimeError(f"Не удалось получить список каналов из плейлиста: {exc}") from exc
+    finally:
+        if os.path.exists(RAW_PLAYLIST_FILE):
+            os.remove(RAW_PLAYLIST_FILE)
+
+    base_dir = playlist_url.rsplit("/", 1)[0]
+    res_urls = [f"{base_dir}/playlist1.m3u8", f"{base_dir}/playlist2.m3u8"]
+    merged_res = []
+    seen_res = set()
+    res_ok = False
+
+    for idx, r_url in enumerate(res_urls, start=1):
+        try:
+            download_playlist(r_url, RAW_PLAYLIST_FILE, MAX_PLAYLIST_SIZE)
+            ch_list = parse_m3u_playlist(RAW_PLAYLIST_FILE)
+            res_ok = True
+            for ch in ch_list:
+                key = (ch["title"], ch.get("tvg_id") or "")
+                if key not in seen_res:
+                    seen_res.add(key)
+                    merged_res.append(ch)
+        except Exception as exc:
+            print(f"Не удалось загрузить Резерв {idx} ({exc}).")
+        finally:
+            if os.path.exists(RAW_PLAYLIST_FILE):
+                os.remove(RAW_PLAYLIST_FILE)
+
+    if res_ok and merged_res:
+        _write_reference_if_changed(path_res, merged_res, "Резервные плейлисты (1+2)")
+    elif not path_res.is_file() and path_main.is_file():
+        shutil.copyfile(path_main, path_res)
 
 
 def load_reference_channels(path):
@@ -499,7 +526,6 @@ def load_reference_channels(path):
         raise RuntimeError(f"{path} не содержит ни одной строки с каналом.")
 
     return channels
-
 
 # ============================================================
 # 5. ПОСТРОЕНИЕ ИНДЕКСОВ И СОПОСТАВЛЕНИЕ КАНАЛОВ
@@ -620,7 +646,6 @@ def match_reference_titles_iptvx(channel_id, display_names, by_name, by_base_nam
                 matched.add(candidate_title)
 
     return matched
-
 
 # ============================================================
 # 6. СКАЧИВАНИЕ EPG, РАЗБОР ДАТ И ОЧИСТКА ТЕГОВ XMLTV
@@ -803,7 +828,6 @@ def format_xmltv_dt(dt):
     base = dt.strftime("%Y%m%d%H%M%S")
     tz = dt.strftime("%z")
     return f"{base} {tz}" if tz else base
-
 
 # ============================================================
 # 7. ПОТОКОВАЯ ОБРАБОТКА ОДНОГО ИСТОЧНИКА EPG
@@ -1034,7 +1058,6 @@ def process_epg_source(
             IPTVX_CHANNEL_NAMES.update(all_xml_channel_names.get(cid, ()))
 
     return stats, kept_channel_chunks, root_tag, root_attrib
-
 
 # ============================================================
 # 8. СБОРКА ИТОГОВОГО ФАЙЛА И ФОРМИРОВАНИЕ ОТЧЁТА ПОКРЫТИЯ
@@ -1455,7 +1478,6 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
         ]
     }
 
-
 # ============================================================
 # 9. ТОЧКА ВХОДА (запуск всех этапов по очереди)
 # ============================================================
@@ -1463,7 +1485,6 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
 def main():
     IPTVX_CHANNEL_NAMES.clear()
     sync_reference_channels()
-    reference_channels = load_reference_channels(REFERENCE_FILE)
 
     ok_epgone = download_file(EPG_URL, RAW_FILE) if USE_EPG_ONE else False
     ok_iptvx = download_file(IPTVX_EPG_URL, RAW_FILE_IPTVX) if USE_IPTVX_ONE else False
@@ -1478,14 +1499,29 @@ def main():
     }
 
     for profile in OUTPUT_PROFILES:
+        ref_path = profile.get("ref_file", REFERENCE_FILE)
+        if not Path(ref_path).is_file():
+            ref_path = REFERENCE_FILE
+        ref_channels = load_reference_channels(ref_path)
         res = build_mix_epg(
             RAW_FILE if ok_epgone else None,
             RAW_FILE_IPTVX if ok_iptvx else None,
             profile,
-            reference_channels,
+            ref_channels,
         )
         key = profile["output_file"].replace(".xml.gz", "")
         status_summary["profiles"][key] = res
+
+    # Объединяем недостающие каналы из epg_mix и epg_res для отображения в панели
+    all_missing = []
+    seen_missing = set()
+    for p_data in status_summary["profiles"].values():
+        for m in p_data.get("missing_channels") or []:
+            if m["title"] not in seen_missing:
+                seen_missing.add(m["title"])
+                all_missing.append(m)
+    if "epg_mix" in status_summary["profiles"]:
+        status_summary["profiles"]["epg_mix"]["missing_channels"] = all_missing
 
     status_summary["iptvx_channels"] = sorted(IPTVX_CHANNEL_NAMES)
 
