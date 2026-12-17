@@ -1091,7 +1091,7 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
     print("=" * 55)
     print("EPG-LITE mix: epg.one + iptvx.one")
     print("=" * 55)
-    print(f"Эталонных каналов ({REFERENCE_FILE}): {len(reference_titles)}")
+    print(f"Эталонных каналов (profile.get("ref_file", REFERENCE_FILE)): {len(reference_titles)}")
     print(f"Окно дат: {first_day} — {last_day} ({total_window_days} дн.)")
 
     epgone_source_size = os.path.getsize(epgone_path) if epgone_path else 0
@@ -1320,7 +1320,7 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
         f"Удалять пустые каналы <channel>: {'да' if DROP_EMPTY_CHANNELS else 'нет'}",
         "",
         "ИСТОЧНИК 1 (основной) epg.one:",
-        f"  Всего непокрытых каналов из {REFERENCE_FILE}:  {len(reference_titles)}",
+        f"  Всего непокрытых каналов из {profile.get('ref_file', REFERENCE_FILE)}:  {len(reference_titles)}",
         f"    - сопоставлено каналов:                  {len(matched_titles_epgone)} ({len(matched_titles_epgone) / total_ref:.1%})",
         f"      * с передачами в окне дат:             {len(titles_with_programme_epgone)}",
         f"      * без передач в окне дат:              {len(titles_without_programme_epgone)}",
