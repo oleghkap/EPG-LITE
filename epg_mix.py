@@ -1091,7 +1091,7 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
     print("=" * 55)
     print("EPG-LITE mix: epg.one + iptvx.one")
     print("=" * 55)
-    print(f"Эталонных каналов (profile.get("ref_file", REFERENCE_FILE)): {len(reference_titles)}")
+    print(f"Эталонных каналов ({profile.get('ref_file', REFERENCE_FILE)}): {len(reference_titles)}")
     print(f"Окно дат: {first_day} — {last_day} ({total_window_days} дн.)")
 
     epgone_source_size = os.path.getsize(epgone_path) if epgone_path else 0
