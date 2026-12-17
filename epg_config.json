@@ -11,10 +11,10 @@
       "days_after": 1,
       "max_desc_chars": 450
     },
-    "epg_mix5": {
-      "days_before": 3,
+    "epg_res": {
+      "days_before": 1,
       "days_after": 1,
-      "max_desc_chars": 400
+      "max_desc_chars": 450
     }
   },
   "manual_aliases": {
