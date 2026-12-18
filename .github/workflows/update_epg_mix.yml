@@ -45,7 +45,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
 
-          git add channels.txt channels_res.txt epg_mix.xml.gz epg_mix_coverage.txt epg_res.xml.gz epg_res_coverage.txt epg_status.json
+          git add channels.txt channels_res.txt epg_mix.xml.gz epg_mix_coverage.txt epg_res.xml.gz epg_res_coverage.txt idx_epgone.txt.gz idx_iptvx.txt.gz epg_status.json
 
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update Mix EPG files [skip ci]"
