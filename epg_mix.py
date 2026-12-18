@@ -1482,6 +1482,54 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
 # 9. ТОЧКА ВХОДА (запуск всех этапов по очереди)
 # ============================================================
 
+def build_search_index(xml_gz_path, out_gz_path):
+    """Создаёт компактный индекс (100% каналов + 100% передач с временем и названием, без <desc>)."""
+    if not xml_gz_path or not os.path.isfile(xml_gz_path):
+        return
+    tmp_out = out_gz_path + ".tmp"
+    ch_cnt = 0
+    pr_cnt = 0
+    try:
+        with gzip.open(xml_gz_path, "rb") as src, gzip.open(tmp_out, "wt", encoding="utf-8", compresslevel=6) as dst:
+            root_el = None
+            depth = 0
+            for event, elem in ET.iterparse(src, events=("start", "end")):
+                if event == "start":
+                    depth += 1
+                    if depth == 1:
+                        root_el = elem
+                    continue
+                if depth == 2:
+                    tag = local_name(elem.tag)
+                    if tag == "channel":
+                        cid = (elem.get("id") or "").strip().replace("|", " ")
+                        names = [n.replace("|", " ") for n in get_display_names(elem) if n]
+                        if cid or names:
+                            dst.write(f"CH|{cid}|{' / '.join(names)}\n")
+                            ch_cnt += 1
+                    elif tag == "programme":
+                        cid = (elem.get("channel") or "").strip().replace("|", " ")
+                        st = (elem.get("start") or "").strip()
+                        sp = (elem.get("stop") or "").strip()
+                        title = ""
+                        for child in elem:
+                            if local_name(child.tag) == "title":
+                                title = "".join(child.itertext()).strip().replace("\n", " ").replace("|", " ")
+                                break
+                        dst.write(f"PR|{cid}|{st}|{sp}|{title}\n")
+                        pr_cnt += 1
+                    if root_el is not None:
+                        root_el.remove(elem)
+                    elem.clear()
+                depth -= 1
+        os.replace(tmp_out, out_gz_path)
+        size_mb = os.path.getsize(out_gz_path) / 1024 / 1024
+        print(f"Поисковый индекс {out_gz_path}: {ch_cnt} кан., {pr_cnt} передач ({size_mb:.2f} МБ)")
+    except Exception as exc:
+        print(f"Ошибка создания индекса {out_gz_path}: {exc}")
+        if os.path.exists(tmp_out):
+            os.remove(tmp_out)
+
 def main():
     IPTVX_CHANNEL_NAMES.clear()
     sync_reference_channels()
@@ -1492,6 +1540,11 @@ def main():
     if not ok_epgone and not ok_iptvx:
         print("ВНИМАНИЕ: оба источника EPG недоступны или отключены. Прежний файл сохранён без изменений.")
         return
+    
+    if ok_epgone:
+        build_search_index(RAW_FILE, "idx_epgone.txt.gz")
+    if ok_iptvx:
+        build_search_index(RAW_FILE_IPTVX, "idx_iptvx.txt.gz")
 
     status_summary = {
         "updated_at": datetime.now(MOSCOW).strftime("%Y-%m-%d %H:%M:%S МСК"),
