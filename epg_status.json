@@ -1,17 +1,27 @@
 {
-  "updated_at": "2026-12-17 21:51:26 МСК",
+  "updated_at": "2026-12-18 06:01:19 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-17 21:51:47 МСК",
-      "window": "2026-12-17 — 2026-12-18 (2 дн.)",
+      "updated_at": "2026-12-18 06:01:37 МСК",
+      "window": "2026-12-18 — 2026-12-19 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1286,
-      "by_epgone": 1192,
+      "covered": 1284,
+      "by_epgone": 1190,
       "by_iptvx": 94,
-      "missing_count": 240,
-      "size_gz_mb": 4.25,
+      "missing_count": 242,
+      "size_gz_mb": 3.99,
       "missing_channels": [
+        {
+          "title": "Liberty Криминал 4K",
+          "tvg_id": "8926",
+          "group": "Кино"
+        },
+        {
+          "title": "Liberty РусФильм 4K",
+          "tvg_id": "6231",
+          "group": "Кино"
+        },
         {
           "title": "PG Insomnia HD",
           "tvg_id": "6836",
@@ -1946,14 +1956,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-17 21:52:23 МСК",
-      "window": "2026-12-16 — 2026-12-18 (3 дн.)",
+      "updated_at": "2026-12-18 06:02:10 МСК",
+      "window": "2026-12-17 — 2026-12-19 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2069,
-      "by_epgone": 1863,
-      "by_iptvx": 206,
-      "missing_count": 385,
-      "size_gz_mb": 8.46,
+      "covered": 2068,
+      "by_epgone": 1864,
+      "by_iptvx": 204,
+      "missing_count": 386,
+      "size_gz_mb": 8.42,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
@@ -2108,6 +2118,11 @@
         {
           "title": "Z!Russian HD",
           "tvg_id": "8790",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Thriller HD",
+          "tvg_id": "8782",
           "group": "Кино"
         },
         {
