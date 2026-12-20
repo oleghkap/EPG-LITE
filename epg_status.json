@@ -1,17 +1,22 @@
 {
-  "updated_at": "2026-12-19 06:01:28 МСК",
+  "updated_at": "2026-12-20 06:01:37 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-19 06:01:49 МСК",
-      "window": "2026-12-19 — 2026-12-20 (2 дн.)",
+      "updated_at": "2026-12-20 06:01:52 МСК",
+      "window": "2026-12-20 — 2026-12-21 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1286,
-      "by_epgone": 1192,
-      "by_iptvx": 94,
-      "missing_count": 240,
-      "size_gz_mb": 4.06,
+      "covered": 1283,
+      "by_epgone": 1187,
+      "by_iptvx": 96,
+      "missing_count": 243,
+      "size_gz_mb": 3.66,
       "missing_channels": [
+        {
+          "title": "Fast & Fun Box HD",
+          "tvg_id": "2362",
+          "group": "Мой Выбор"
+        },
         {
           "title": "PG Insomnia HD",
           "tvg_id": "6836",
@@ -123,11 +128,6 @@
           "group": "Кино"
         },
         {
-          "title": "Z!Adventure HD",
-          "tvg_id": "8784",
-          "group": "Кино"
-        },
-        {
           "title": "Z!Biography HD",
           "tvg_id": "8821",
           "group": "Кино"
@@ -230,6 +230,21 @@
         {
           "title": "Media Sport HD",
           "tvg_id": "11819",
+          "group": "Спорт"
+        },
+        {
+          "title": "MMA-TV.com HD",
+          "tvg_id": "2326",
+          "group": "Спорт"
+        },
+        {
+          "title": "MMA-TV.com orig",
+          "tvg_id": "2326",
+          "group": "Спорт"
+        },
+        {
+          "title": "MMA-TV.com",
+          "tvg_id": "2326",
           "group": "Спорт"
         },
         {
@@ -1946,14 +1961,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-19 06:02:26 МСК",
-      "window": "2026-12-18 — 2026-12-20 (3 дн.)",
+      "updated_at": "2026-12-20 06:02:19 МСК",
+      "window": "2026-12-19 — 2026-12-21 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2070,
-      "by_epgone": 1866,
-      "by_iptvx": 204,
-      "missing_count": 384,
-      "size_gz_mb": 8.62,
+      "covered": 2069,
+      "by_epgone": 1867,
+      "by_iptvx": 202,
+      "missing_count": 385,
+      "size_gz_mb": 8.12,
       "missing_channels": [
         {
           "title": "PG Insomnia HD",
@@ -2066,11 +2081,6 @@
           "group": "Кино"
         },
         {
-          "title": "Z!Adventure HD",
-          "tvg_id": "8784",
-          "group": "Кино"
-        },
-        {
           "title": "Z!Biography HD",
           "tvg_id": "8821",
           "group": "Кино"
@@ -2086,6 +2096,11 @@
           "group": "Кино"
         },
         {
+          "title": "Z!Fantastic HD",
+          "tvg_id": "8788",
+          "group": "Кино"
+        },
+        {
           "title": "Z!Fun HD",
           "tvg_id": "8791",
           "group": "Кино"
@@ -2098,6 +2113,11 @@
         {
           "title": "Z!Russian HD",
           "tvg_id": "8790",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Serial HD",
+          "tvg_id": "5898",
           "group": "Кино"
         },
         {
@@ -4568,8 +4588,6 @@
     "BOX AutoTrend",
     "BOX AutoTrend HD",
     "BOX Be ON Edge",
-    "BOX Be ON Edge 3 Live",
-    "BOX Be ON Edge 3 Live HD",
     "BOX Be ON Edge HD",
     "BOX Cyber",
     "BOX Cyber HD",
@@ -5216,6 +5234,8 @@
     "Canal+ Sport 6 [CZ]",
     "Canal+ Sport 7 HD [CZ]",
     "Canal+ Sport 7 [CZ]",
+    "Canal+ Sport 8 HD [CZ]",
+    "Canal+ Sport 8 [CZ]",
     "Canal+ Sport HD [CZ]",
     "Canal+ Sport HD [FR]",
     "Canal+ Sport HD [PL]",
@@ -6246,12 +6266,6 @@
     "Hub Premier 5 [SG]",
     "Hub Premier 6 HD [SG]",
     "Hub Premier 6 [SG]",
-    "Hub Premier 7 HD [SG]",
-    "Hub Premier 7 [SG]",
-    "Hub Premier 8 HD [SG]",
-    "Hub Premier 8 [SG]",
-    "Hub Premier 9 HD [SG]",
-    "Hub Premier 9 [SG]",
     "Hub Sports 1 HD [SG]",
     "Hub Sports 1 [SG]",
     "Hub Sports 2 HD [SG]",
@@ -9289,8 +9303,10 @@
     "TEAM вДудь HD",
     "TET",
     "TET HD",
+    "TLC",
     "TLC Balkans",
     "TLC Balkans [BG]",
+    "TLC HD",
     "TLC HD Balkans",
     "TLC HD [BG]",
     "TLC HD [PL]",
@@ -9984,6 +10000,9 @@
     "Ultra TV 4K",
     "Ultra TV 4K [PL]",
     "UltraHD Cinema 4K",
+    "Ulytau",
+    "Ulytau HD",
+    "Ulytau [KZ]",
     "Univer TV",
     "Universmotri",
     "Universmotri.Ru",
@@ -10556,6 +10575,7 @@
     "Yes+ Love HD [IL]",
     "Yes+ Love [IL]",
     "Your Play!",
+    "Z!Adventure HD",
     "Z!Comedy HD",
     "Z!Crime HD",
     "Z!Drama HD",
@@ -13060,8 +13080,6 @@
     "Трофей Premium HD",
     "Туапсе 24",
     "Туапсе24",
-    "Тува 24",
-    "Тува 24 HD",
     "Туган Тел",
     "Туган Тел HD",
     "Тумар TV [KG]",
