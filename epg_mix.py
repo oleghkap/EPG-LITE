@@ -1141,10 +1141,20 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
                 print("Источник 1 (epg.one) недоступен — весь список передаётся в источник 2.")
                 stats_epgone, ch_chunks_1 = dict(empty_stats), []
 
-            titles_with_programme_epgone = {
-                title
+            covered_ids_1 = {
+                (title_to_tvg_id.get(t) or ch_id).casefold()
                 for ch_id in stats_epgone["channels_with_kept_programme"]
-                for title in stats_epgone["channel_id_to_titles"].get(ch_id, ())
+                for t in stats_epgone["channel_id_to_titles"].get(ch_id, ())
+            }
+            titles_with_programme_epgone = {
+                ch["title"]
+                for ch in reference_channels
+                if (ch.get("tvg_id") or "").strip().casefold() in covered_ids_1
+                or ch["title"] in {
+                    t
+                    for cid in stats_epgone["channels_with_kept_programme"]
+                    for t in stats_epgone["channel_id_to_titles"].get(cid, ())
+                }
             }
             remaining_titles = set(reference_titles) - titles_with_programme_epgone
 
@@ -1273,10 +1283,23 @@ def build_mix_epg(epgone_path, iptvx_path, profile, reference_channels):
         for num, ch in enumerate(reference_channels, start=1)
     }
 
-    titles_with_programme_iptvx = {
-        title
+    covered_ids_2 = {
+        (title_to_tvg_id.get(t) or ch_id).casefold()
         for ch_id in stats_iptvx["channels_with_kept_programme"]
-        for title in stats_iptvx["channel_id_to_titles"].get(ch_id, ())
+        for t in stats_iptvx["channel_id_to_titles"].get(ch_id, ())
+    }
+    titles_with_programme_iptvx = {
+        ch["title"]
+        for ch in reference_channels
+        if ch["title"] not in titles_with_programme_epgone
+        and (
+            (ch.get("tvg_id") or "").strip().casefold() in covered_ids_2
+            or ch["title"] in {
+                t
+                for cid in stats_iptvx["channels_with_kept_programme"]
+                for t in stats_iptvx["channel_id_to_titles"].get(cid, ())
+            }
+        )
     }
     titles_with_programme_total = titles_with_programme_epgone | titles_with_programme_iptvx
 
