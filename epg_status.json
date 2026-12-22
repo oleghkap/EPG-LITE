@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-22 06:01:29 МСК",
+  "updated_at": "2026-12-22 17:10:17 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-22 06:01:47 МСК",
+      "updated_at": "2026-12-22 17:10:36 МСК",
       "window": "2026-12-22 — 2026-12-23 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1278,
-      "by_epgone": 1125,
-      "by_iptvx": 153,
-      "missing_count": 248,
-      "size_gz_mb": 4.05,
+      "covered": 1280,
+      "by_epgone": 1140,
+      "by_iptvx": 140,
+      "missing_count": 246,
+      "size_gz_mb": 4.4,
       "missing_channels": [
         {
           "title": "RT Док HD",
@@ -168,11 +168,6 @@
           "group": "Кино"
         },
         {
-          "title": "Z!Serial HD",
-          "tvg_id": "5898",
-          "group": "Кино"
-        },
-        {
           "title": "Z!Thriller HD",
           "tvg_id": "8782",
           "group": "Кино"
@@ -221,11 +216,6 @@
           "title": "RT Док",
           "tvg_id": "2295",
           "group": "Познавательные"
-        },
-        {
-          "title": "BOX SR Sport 1 Live HDR",
-          "tvg_id": "9305",
-          "group": "Спорт"
         },
         {
           "title": "Fint Ga 1",
@@ -1408,6 +1398,16 @@
           "group": "Региональные"
         },
         {
+          "title": "Россия 1 +5 (Иркутск)",
+          "tvg_id": "19",
+          "group": "Региональные"
+        },
+        {
+          "title": "Россия 1 +7 (Владивосток)",
+          "tvg_id": "7989",
+          "group": "Региональные"
+        },
+        {
           "title": "СПАС +7 (Владивосток)",
           "tvg_id": "93253",
           "group": "Региональные"
@@ -1971,14 +1971,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-22 06:02:17 МСК",
+      "updated_at": "2026-12-22 17:11:06 МСК",
       "window": "2026-12-21 — 2026-12-23 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2067,
-      "by_epgone": 1818,
-      "by_iptvx": 249,
-      "missing_count": 387,
-      "size_gz_mb": 8.35,
+      "covered": 2066,
+      "by_epgone": 1861,
+      "by_iptvx": 205,
+      "missing_count": 388,
+      "size_gz_mb": 8.32,
       "missing_channels": [
         {
           "title": "RT Док HD",
@@ -2123,11 +2123,6 @@
         {
           "title": "Z!Russian HD",
           "tvg_id": "8790",
-          "group": "Кино"
-        },
-        {
-          "title": "Z!Serial HD",
-          "tvg_id": "5898",
           "group": "Кино"
         },
         {
@@ -3356,6 +3351,16 @@
           "group": "Региональные"
         },
         {
+          "title": "Россия 1 +5 (Иркутск)",
+          "tvg_id": "19",
+          "group": "Региональные"
+        },
+        {
+          "title": "Россия 1 +7 (Владивосток)",
+          "tvg_id": "7989",
+          "group": "Региональные"
+        },
+        {
           "title": "СПАС +7 (Владивосток)",
           "tvg_id": "93253",
           "group": "Региональные"
@@ -4205,9 +4210,6 @@
     "A Haber",
     "A Haber HD",
     "A Haber [TR]",
-    "A News",
-    "A News HD",
-    "A News [TR]",
     "A Para",
     "A Para HD",
     "A Para [TR]",
@@ -4240,6 +4242,10 @@
     "ATR",
     "ATR HD",
     "ATR [UA]",
+    "ATV Bazmoc TV",
+    "ATV Bazmoc TV [AM]",
+    "ATV Filmzone",
+    "ATV Filmzone [AM]",
     "ATV HD [TR]",
     "ATV [AM]",
     "ATV [TR]",
@@ -5557,14 +5563,8 @@
     "Delfi.TV",
     "Delfi.TV HD",
     "Delfi.TV [LT]",
-    "Deluxe Dance HD [DE]",
-    "Deluxe Dance [DE]",
-    "Deluxe Lounge HD [DE]",
-    "Deluxe Lounge [DE]",
     "Deluxe Music HD [DE]",
     "Deluxe Music [DE]",
-    "Deluxe Rap HD [DE]",
-    "Deluxe Rap [DE]",
     "Detective Jam",
     "Detective Jam HD",
     "DetectiveJam",
@@ -5747,7 +5747,6 @@
     "Epic Drama HD [PL]",
     "Epic Drama [PL]",
     "Epic HD",
-    "Epic Media Love",
     "Epoque",
     "Equalympic",
     "Equalympic HD",
@@ -6359,6 +6358,8 @@
     "ID Xtra [EU]",
     "ID Xtra Европа",
     "ITV [UA]",
+    "Ictimai",
+    "Ictimai TV",
     "Idman",
     "InRating",
     "InRating HD",
@@ -8526,8 +8527,6 @@
     "Sat.1 Gold HD",
     "Sat.1 Gold [DE]",
     "Sat.1 HD",
-    "Schlager Deluxe HD [DE]",
-    "Schlager Deluxe [DE]",
     "Sci Fi HD [PL]",
     "Sci Fi [PL]",
     "Scream",
@@ -9097,8 +9096,6 @@
     "Swiss Sport TV [CH]",
     "SÝN Sport 1",
     "SÝN Sport 1 HD",
-    "SÝN Sport 2",
-    "SÝN Sport 2 HD",
     "Sälem, älem!",
     "Sälem, älem! [KZ]",
     "TALIM TV",
@@ -10265,7 +10262,6 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
-    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
@@ -10685,6 +10681,7 @@
     "Z!Fantasy HD",
     "Z!History HD",
     "Z!Science HD",
+    "Z!Serial HD",
     "Z!Sitcom HD",
     "Z!Smile HD",
     "Z!Travel HD",
@@ -11542,7 +11539,6 @@
     "Кино 1",
     "Кино 1 International",
     "Кино 18+",
-    "Кино 18+ International",
     "Кино 2",
     "Кино UHD",
     "Кино Ultra HD",
@@ -11631,8 +11627,6 @@
     "Класика Кінематографу HD",
     "Классика Кино",
     "Классика Кино HD",
-    "Клюква ТВ",
-    "Клюква ТВ HD",
     "Ключ",
     "Ключ HD",
     "Кнопка",
@@ -12794,6 +12788,7 @@
     "Сити Эдем - КиноМистика",
     "Сити Эдем - КиноСемья",
     "Сити Эдем - КиноЭкшен",
+    "Сити Эдем - Теленовелла",
     "Сказки Зайки",
     "Сказки Зайки HD",
     "СкиФ (Витебск)",
@@ -13431,6 +13426,8 @@
     "Югра",
     "Югра HD",
     "Югра Тревел",
+    "Юрган",
+    "Юрган HD",
     "Юрчишини",
     "Юрчишини HD",
     "ЯПервый",
@@ -13447,6 +13444,8 @@
     "Ямал-Регион HD",
     "Яснае TV Мінск",
     "Яснае ТВ",
-    "Яснае ТВ [BY]"
+    "Яснае ТВ [BY]",
+    "Բազմոց tv",
+    "ՖՒԼՄԶՈՆ"
   ]
 }
