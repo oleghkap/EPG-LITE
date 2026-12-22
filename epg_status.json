@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-21 21:47:13 МСК",
+  "updated_at": "2026-12-22 06:01:29 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-21 21:47:41 МСК",
-      "window": "2026-12-21 — 2026-12-22 (2 дн.)",
+      "updated_at": "2026-12-22 06:01:47 МСК",
+      "window": "2026-12-22 — 2026-12-23 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1282,
-      "by_epgone": 1160,
-      "by_iptvx": 122,
-      "missing_count": 244,
-      "size_gz_mb": 4.38,
+      "covered": 1278,
+      "by_epgone": 1125,
+      "by_iptvx": 153,
+      "missing_count": 248,
+      "size_gz_mb": 4.05,
       "missing_channels": [
         {
           "title": "RT Док HD",
@@ -18,9 +18,19 @@
           "group": "Мой Выбор"
         },
         {
+          "title": "Океан HD",
+          "tvg_id": "55",
+          "group": "Мой Выбор"
+        },
+        {
           "title": "Fast & Fun Box HD",
           "tvg_id": "2362",
           "group": "Мой Выбор"
+        },
+        {
+          "title": "Liberty Турк Фильм 4K",
+          "tvg_id": "6727",
+          "group": "Кино"
         },
         {
           "title": "PG Insomnia HD",
@@ -211,6 +221,11 @@
           "title": "RT Док",
           "tvg_id": "2295",
           "group": "Познавательные"
+        },
+        {
+          "title": "BOX SR Sport 1 Live HDR",
+          "tvg_id": "9305",
+          "group": "Спорт"
         },
         {
           "title": "Fint Ga 1",
@@ -1178,6 +1193,11 @@
           "group": "Взрослые"
         },
         {
+          "title": "Tviksel Кино 18+ International",
+          "tvg_id": "6322",
+          "group": "Взрослые"
+        },
+        {
           "title": "Venus",
           "tvg_id": "3253",
           "group": "Взрослые"
@@ -1385,6 +1405,11 @@
         {
           "title": "Радио Хит HD (Орск)",
           "tvg_id": "6191",
+          "group": "Региональные"
+        },
+        {
+          "title": "СПАС +7 (Владивосток)",
+          "tvg_id": "93253",
           "group": "Региональные"
         },
         {
@@ -1946,15 +1971,20 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-21 21:48:30 МСК",
-      "window": "2026-12-20 — 2026-12-22 (3 дн.)",
+      "updated_at": "2026-12-22 06:02:17 МСК",
+      "window": "2026-12-21 — 2026-12-23 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2071,
-      "by_epgone": 1863,
-      "by_iptvx": 208,
-      "missing_count": 383,
-      "size_gz_mb": 8.65,
+      "covered": 2067,
+      "by_epgone": 1818,
+      "by_iptvx": 249,
+      "missing_count": 387,
+      "size_gz_mb": 8.35,
       "missing_channels": [
+        {
+          "title": "RT Док HD",
+          "tvg_id": "2295",
+          "group": "Мой Выбор"
+        },
         {
           "title": "Fast & Fun Box HD",
           "tvg_id": "2362",
@@ -2139,6 +2169,16 @@
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
+        },
+        {
+          "title": "RT Док HD orig",
+          "tvg_id": "2295",
+          "group": "Познавательные"
+        },
+        {
+          "title": "RT Док",
+          "tvg_id": "2295",
+          "group": "Познавательные"
         },
         {
           "title": "Fint Ga 1",
@@ -3313,6 +3353,11 @@
         {
           "title": "Радио Хит HD (Орск)",
           "tvg_id": "6191",
+          "group": "Региональные"
+        },
+        {
+          "title": "СПАС +7 (Владивосток)",
+          "tvg_id": "93253",
           "group": "Региональные"
         },
         {
@@ -7753,6 +7798,8 @@
     "Planeta 4K [BG]",
     "Planeta Folk HD [BG]",
     "Planeta Folk [BG]",
+    "Planeta HD (Болгария)",
+    "Planeta HD [BG]",
     "Planeta UltraHD 4K [BG]",
     "Planete+ HD [PL]",
     "Planete+ [PL]",
@@ -12308,6 +12355,8 @@
     "Пингвин Лоло",
     "Пингвин Лоло HD",
     "Планета HD",
+    "Планета HD [BG]",
+    "Планета ТВ [BG]",
     "Плюс Минус 16",
     "Плюс Плюс",
     "ПлюсПлюс",
@@ -12638,6 +12687,8 @@
     "СТВ [BY]",
     "СТВ Беларусь",
     "СТВ Севастополь HD",
+    "СТК (Солигорск)",
+    "СТК-Солигорск",
     "СТРК",
     "СТРК HD",
     "СТС",
