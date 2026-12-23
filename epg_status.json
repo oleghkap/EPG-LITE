@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-22 17:10:17 МСК",
+  "updated_at": "2026-12-23 06:01:33 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-22 17:10:36 МСК",
-      "window": "2026-12-22 — 2026-12-23 (2 дн.)",
+      "updated_at": "2026-12-23 06:02:00 МСК",
+      "window": "2026-12-23 — 2026-12-24 (2 дн.)",
       "total_ref": 1526,
       "covered": 1280,
       "by_epgone": 1140,
       "by_iptvx": 140,
       "missing_count": 246,
-      "size_gz_mb": 4.4,
+      "size_gz_mb": 4.02,
       "missing_channels": [
         {
           "title": "RT Док HD",
@@ -1368,6 +1368,16 @@
           "group": "Музыка"
         },
         {
+          "title": "Шансон ТВ orig",
+          "tvg_id": "2278",
+          "group": "Музыка"
+        },
+        {
+          "title": "Шансон ТВ",
+          "tvg_id": "2278",
+          "group": "Музыка"
+        },
+        {
           "title": "11 канал. Экспресс (Пенза)",
           "tvg_id": "88053",
           "group": "Региональные"
@@ -1971,13 +1981,13 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-22 17:11:06 МСК",
-      "window": "2026-12-21 — 2026-12-23 (3 дн.)",
+      "updated_at": "2026-12-23 06:02:48 МСК",
+      "window": "2026-12-22 — 2026-12-24 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2066,
-      "by_epgone": 1861,
-      "by_iptvx": 205,
-      "missing_count": 388,
+      "covered": 2061,
+      "by_epgone": 1804,
+      "by_iptvx": 257,
+      "missing_count": 393,
       "size_gz_mb": 8.32,
       "missing_channels": [
         {
@@ -1986,9 +1996,19 @@
           "group": "Мой Выбор"
         },
         {
+          "title": "Океан HD",
+          "tvg_id": "55",
+          "group": "Мой Выбор"
+        },
+        {
           "title": "Fast & Fun Box HD",
           "tvg_id": "2362",
           "group": "Мой Выбор"
+        },
+        {
+          "title": "Liberty Турк Фильм 4K",
+          "tvg_id": "6727",
+          "group": "Кино"
         },
         {
           "title": "PG Insomnia HD",
@@ -2598,6 +2618,16 @@
         {
           "title": "Z!Rock HD",
           "tvg_id": "5291",
+          "group": "Музыка"
+        },
+        {
+          "title": "Шансон ТВ orig",
+          "tvg_id": "2278",
+          "group": "Музыка"
+        },
+        {
+          "title": "Шансон ТВ",
+          "tvg_id": "2278",
           "group": "Музыка"
         },
         {
@@ -3263,6 +3293,11 @@
         {
           "title": "Tushy RAW HD",
           "tvg_id": "3231",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Tviksel Кино 18+ International",
+          "tvg_id": "6322",
           "group": "Взрослые"
         },
         {
@@ -4210,6 +4245,9 @@
     "A Haber",
     "A Haber HD",
     "A Haber [TR]",
+    "A News",
+    "A News HD",
+    "A News [TR]",
     "A Para",
     "A Para HD",
     "A Para [TR]",
@@ -5563,8 +5601,14 @@
     "Delfi.TV",
     "Delfi.TV HD",
     "Delfi.TV [LT]",
+    "Deluxe Dance HD [DE]",
+    "Deluxe Dance [DE]",
+    "Deluxe Lounge HD [DE]",
+    "Deluxe Lounge [DE]",
     "Deluxe Music HD [DE]",
     "Deluxe Music [DE]",
+    "Deluxe Rap HD [DE]",
+    "Deluxe Rap [DE]",
     "Detective Jam",
     "Detective Jam HD",
     "DetectiveJam",
@@ -8527,6 +8571,8 @@
     "Sat.1 Gold HD",
     "Sat.1 Gold [DE]",
     "Sat.1 HD",
+    "Schlager Deluxe HD [DE]",
+    "Schlager Deluxe [DE]",
     "Sci Fi HD [PL]",
     "Sci Fi [PL]",
     "Scream",
@@ -9260,6 +9306,8 @@
     "TEAM Western HD",
     "TEAM Woman",
     "TEAM Woman HD",
+    "TEAM WorldBio",
+    "TEAM WorldBio HD",
     "TEAM ZauberZeit",
     "TEAM ZauberZeit HD",
     "TEAM Авторадио",
@@ -9313,6 +9361,8 @@
     "TEAM МашаПлюс HD",
     "TEAM Мультариум",
     "TEAM Мультариум HD",
+    "TEAM Мультик",
+    "TEAM Мультик HD",
     "TEAM Мурка-ТВ",
     "TEAM Мурка-ТВ HD",
     "TEAM Мусагалиев",
@@ -9933,6 +9983,8 @@
     "Trace Latina [FR]",
     "Trace Sport",
     "Trace Sport Stars",
+    "Trace Sport Stars HD [RU]",
+    "Trace Sport Stars [RU]",
     "Trace Toca HD",
     "Trace Toca [PT]",
     "Trace Urban",
@@ -10262,6 +10314,7 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
+    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
@@ -11627,6 +11680,8 @@
     "Класика Кінематографу HD",
     "Классика Кино",
     "Классика Кино HD",
+    "Клюква ТВ",
+    "Клюква ТВ HD",
     "Ключ",
     "Ключ HD",
     "Кнопка",
