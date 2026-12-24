@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-24 16:34:42 МСК",
+  "updated_at": "2026-12-24 16:46:10 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-24 16:35:08 МСК",
+      "updated_at": "2026-12-24 16:46:37 МСК",
       "window": "2026-12-24 — 2026-12-25 (2 дн.)",
       "total_ref": 1526,
       "covered": 1286,
@@ -1743,11 +1743,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Q Arena HD KZ",
-          "tvg_id": "7235",
-          "group": "Другие Страны"
-        },
-        {
           "title": "RetroPlex HD US",
           "tvg_id": "8521",
           "group": "Другие Страны"
@@ -1911,14 +1906,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-24 16:35:55 МСК",
+      "updated_at": "2026-12-24 16:47:24 МСК",
       "window": "2026-12-23 — 2026-12-25 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2077,
+      "covered": 2078,
       "by_epgone": 1827,
-      "by_iptvx": 250,
-      "missing_count": 377,
-      "size_gz_mb": 8.25,
+      "by_iptvx": 251,
+      "missing_count": 376,
+      "size_gz_mb": 8.26,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -3641,11 +3636,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Q Arena HD KZ",
-          "tvg_id": "7235",
-          "group": "Другие Страны"
-        },
-        {
           "title": "RetroPlex HD US",
           "tvg_id": "8521",
           "group": "Другие Страны"
@@ -3980,8 +3970,14 @@
     "4Y",
     "4Y Baltic",
     "4Y HD",
+    "4ever Cinema",
+    "4ever Cinema HD",
+    "4ever Drama",
+    "4ever Drama HD",
     "4ever Music",
     "4ever Music HD",
+    "4ever Theater",
+    "4ever Theater HD",
     "4fun",
     "4fun Dance",
     "4fun Dance HD",
@@ -6311,6 +6307,7 @@
     "KBC Walt Disney",
     "KBC Walt Disney VHS",
     "KBC Ёлочный",
+    "KBC Биография",
     "KBC ВОВ",
     "KBC Вестерн",
     "KBC Видак",
@@ -6356,6 +6353,7 @@
     "KBC-Walt Disney",
     "KBC-Walt Disney VHS",
     "KBC-Ёлочный",
+    "KBC-Биография",
     "KBC-ВОВ",
     "KBC-Вестерн",
     "KBC-Видак",
@@ -10165,6 +10163,7 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
+    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
