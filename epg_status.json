@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-24 06:01:22 МСК",
+  "updated_at": "2026-12-24 10:52:43 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-24 06:01:38 МСК",
+      "updated_at": "2026-12-24 10:52:56 МСК",
       "window": "2026-12-24 — 2026-12-25 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1278,
+      "covered": 1281,
       "by_epgone": 1151,
-      "by_iptvx": 127,
-      "missing_count": 248,
-      "size_gz_mb": 4.05,
+      "by_iptvx": 130,
+      "missing_count": 245,
+      "size_gz_mb": 4.07,
       "missing_channels": [
         {
           "title": "RT Док HD",
@@ -250,21 +250,6 @@
         {
           "title": "Media Sport HD",
           "tvg_id": "11819",
-          "group": "Спорт"
-        },
-        {
-          "title": "MMA-TV.com HD",
-          "tvg_id": "2326",
-          "group": "Спорт"
-        },
-        {
-          "title": "MMA-TV.com orig",
-          "tvg_id": "2326",
-          "group": "Спорт"
-        },
-        {
-          "title": "MMA-TV.com",
-          "tvg_id": "2326",
           "group": "Спорт"
         },
         {
@@ -1388,11 +1373,6 @@
           "group": "Музыка"
         },
         {
-          "title": "11 канал. Экспресс (Пенза)",
-          "tvg_id": "88053",
-          "group": "Региональные"
-        },
-        {
           "title": "360 (Иркутск)",
           "tvg_id": "11465",
           "group": "Региональные"
@@ -1405,11 +1385,6 @@
         {
           "title": "БТК HD (Белорецк)",
           "tvg_id": "9157",
-          "group": "Региональные"
-        },
-        {
-          "title": "Миллет HD (Крым)",
-          "tvg_id": "6680",
           "group": "Региональные"
         },
         {
@@ -1986,14 +1961,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-24 06:02:05 МСК",
+      "updated_at": "2026-12-24 10:53:18 МСК",
       "window": "2026-12-23 — 2026-12-25 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2062,
+      "covered": 2067,
       "by_epgone": 1827,
-      "by_iptvx": 235,
-      "missing_count": 392,
-      "size_gz_mb": 8.34,
+      "by_iptvx": 240,
+      "missing_count": 387,
+      "size_gz_mb": 8.25,
       "missing_channels": [
         {
           "title": "RT Док HD",
@@ -2223,21 +2198,6 @@
         {
           "title": "Media Sport HD",
           "tvg_id": "11819",
-          "group": "Спорт"
-        },
-        {
-          "title": "MMA-TV.com HD",
-          "tvg_id": "2326",
-          "group": "Спорт"
-        },
-        {
-          "title": "MMA-TV.com orig",
-          "tvg_id": "2326",
-          "group": "Спорт"
-        },
-        {
-          "title": "MMA-TV.com",
-          "tvg_id": "2326",
           "group": "Спорт"
         },
         {
@@ -3361,11 +3321,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "11 канал. Экспресс (Пенза)",
-          "tvg_id": "88053",
-          "group": "Региональные"
-        },
-        {
           "title": "360 (Иркутск)",
           "tvg_id": "11465",
           "group": "Региональные"
@@ -3378,11 +3333,6 @@
         {
           "title": "БТК HD (Белорецк)",
           "tvg_id": "9157",
-          "group": "Региональные"
-        },
-        {
-          "title": "Миллет HD (Крым)",
-          "tvg_id": "6680",
           "group": "Региональные"
         },
         {
@@ -4130,14 +4080,8 @@
     "4Y",
     "4Y Baltic",
     "4Y HD",
-    "4ever Cinema",
-    "4ever Cinema HD",
-    "4ever Drama",
-    "4ever Drama HD",
     "4ever Music",
     "4ever Music HD",
-    "4ever Theater",
-    "4ever Theater HD",
     "4fun",
     "4fun Dance",
     "4fun Dance HD",
@@ -4379,8 +4323,6 @@
     "Arena Sport 10 HD [RS]",
     "Arena Sport 10 [HR]",
     "Arena Sport 10 [RS]",
-    "Arena Sport 1x2 HD [RS]",
-    "Arena Sport 1x2 [RS]",
     "Arena Sport 2 HD [HR]",
     "Arena Sport 2 HD [RS]",
     "Arena Sport 2 HD [SI]",
@@ -4650,6 +4592,8 @@
     "BOX AutoTrend",
     "BOX AutoTrend HD",
     "BOX Be ON Edge",
+    "BOX Be ON Edge 3 Live",
+    "BOX Be ON Edge 3 Live HD",
     "BOX Be ON Edge HD",
     "BOX Cyber",
     "BOX Cyber HD",
@@ -4694,8 +4638,6 @@
     "BOX Russian 4K",
     "BOX SR Sport 1 Live 4K",
     "BOX SR Sport 1 Live HDR",
-    "BOX SR Sport 10 Live 4K",
-    "BOX SR Sport 10 Live HDR",
     "BOX SR Sport 2 Live 4K",
     "BOX SR Sport 2 Live HDR",
     "BOX SR Sport 3 Live 4K",
@@ -4705,8 +4647,6 @@
     "BOX SR Sport 4K",
     "BOX SR Sport 5 Live 4K",
     "BOX SR Sport 5 Live HDR",
-    "BOX SR Sport 6 Live 4K",
-    "BOX SR Sport 6 Live HDR",
     "BOX SR Sport 7 Live 4K",
     "BOX SR Sport 7 Live HDR",
     "BOX SR Sport 9 Live 4K",
@@ -4726,8 +4666,6 @@
     "BOX Sport 11 Live 4K",
     "BOX Sport 12 Live",
     "BOX Sport 12 Live HD",
-    "BOX Sport 13 Live",
-    "BOX Sport 13 Live HD",
     "BOX Sport 14 Live",
     "BOX Sport 14 Live HD",
     "BOX Sport 2 Live",
@@ -5792,7 +5730,6 @@
     "Epic Drama HD [PL]",
     "Epic Drama [PL]",
     "Epic HD",
-    "Epic Media Love",
     "Epic Media Plus",
     "Epoque",
     "Equalympic",
@@ -6244,8 +6181,6 @@
     "Go3 Sport 1 [LV]",
     "Go3 Sport 2 [LV]",
     "Go3 Sport 3",
-    "Go3 Sport 4",
-    "Go3 Sport 4 HD",
     "Go3 Sport Open HD [LT]",
     "Go3 Sport Open [LT]",
     "Gold Line Brief",
@@ -7437,6 +7372,8 @@
     "Nitro",
     "Nitro HD",
     "Nitro [DE]",
+    "Nomad TV HD [KG]",
+    "Nomad TV [KG]",
     "Nor Hayastan (Армения)",
     "Nor Hayastan [AM]",
     "Noroc TV Moldova",
@@ -10328,7 +10265,6 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
-    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
