@@ -84,6 +84,33 @@
     "Миллет HD (Крым)": [
       "Миллет",
       "Миллет HD"
+    ],
+    "Fast & Fun Box HD": [
+      "Fast FunBox",
+      "Fast FunBox HD"
+    ],
+    "Океан HD": [
+      "Океан ТВ",
+      "Океан ТВ HD"
+    ],
+    "RT Док HD": [
+      "RT Д Русский",
+      "RTД HD",
+      "RT Doc"
+    ],
+    "RT Док HD orig": [
+      "RT Д Русский",
+      "RTД HD",
+      "RT Doc"
+    ],
+    "RT Док": [
+      "RT Д Русский",
+      "RTД HD",
+      "RT Doc"
+    ],
+    "Liberty Турк Фильм 4K": [
+      "Liberty ТуркФильм",
+      "Liberty ТуркФильм 4K"
     ]
   },
   "time_shifts": {
