@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-24 13:55:10 МСК",
+  "updated_at": "2026-12-24 16:12:05 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-24 13:55:23 МСК",
+      "updated_at": "2026-12-24 16:12:32 МСК",
       "window": "2026-12-24 — 2026-12-25 (2 дн.)",
       "total_ref": 1526,
       "covered": 1286,
       "by_epgone": 1151,
       "by_iptvx": 135,
       "missing_count": 240,
-      "size_gz_mb": 4.08,
+      "size_gz_mb": 4.25,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -1936,14 +1936,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-24 13:55:47 МСК",
+      "updated_at": "2026-12-24 16:13:18 МСК",
       "window": "2026-12-23 — 2026-12-25 (3 дн.)",
       "total_ref": 2454,
       "covered": 2072,
       "by_epgone": 1827,
       "by_iptvx": 245,
       "missing_count": 382,
-      "size_gz_mb": 8.26,
+      "size_gz_mb": 8.25,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
