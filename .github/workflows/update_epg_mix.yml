@@ -93,4 +93,3 @@ jobs:
           gh api "repos/${{ github.repository }}/actions/runs?status=completed&per_page=100" \
             --jq '.workflow_runs[].id' | tail -n +4 | \
             xargs -r -I {} gh api -X DELETE "repos/${{ github.repository }}/actions/runs/{}" || true
-      
