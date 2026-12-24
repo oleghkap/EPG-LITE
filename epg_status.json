@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-24 16:12:05 МСК",
+  "updated_at": "2026-12-24 16:21:58 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-24 16:12:32 МСК",
+      "updated_at": "2026-12-24 16:22:24 МСК",
       "window": "2026-12-24 — 2026-12-25 (2 дн.)",
       "total_ref": 1526,
       "covered": 1286,
@@ -1338,16 +1338,6 @@
           "group": "Музыка"
         },
         {
-          "title": "Шансон ТВ orig",
-          "tvg_id": "2278",
-          "group": "Музыка"
-        },
-        {
-          "title": "Шансон ТВ",
-          "tvg_id": "2278",
-          "group": "Музыка"
-        },
-        {
           "title": "360 (Иркутск)",
           "tvg_id": "11465",
           "group": "Региональные"
@@ -1355,11 +1345,6 @@
         {
           "title": "Sochi Live HD",
           "tvg_id": "6035",
-          "group": "Региональные"
-        },
-        {
-          "title": "БТК HD (Белорецк)",
-          "tvg_id": "9157",
           "group": "Региональные"
         },
         {
@@ -1936,13 +1921,13 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-24 16:13:18 МСК",
+      "updated_at": "2026-12-24 16:23:11 МСК",
       "window": "2026-12-23 — 2026-12-25 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2072,
+      "covered": 2075,
       "by_epgone": 1827,
-      "by_iptvx": 245,
-      "missing_count": 382,
+      "by_iptvx": 248,
+      "missing_count": 379,
       "size_gz_mb": 8.25,
       "missing_channels": [
         {
@@ -2533,16 +2518,6 @@
         {
           "title": "Z!Rock HD",
           "tvg_id": "5291",
-          "group": "Музыка"
-        },
-        {
-          "title": "Шансон ТВ orig",
-          "tvg_id": "2278",
-          "group": "Музыка"
-        },
-        {
-          "title": "Шансон ТВ",
-          "tvg_id": "2278",
           "group": "Музыка"
         },
         {
@@ -3278,11 +3253,6 @@
         {
           "title": "Sochi Live HD",
           "tvg_id": "6035",
-          "group": "Региональные"
-        },
-        {
-          "title": "БТК HD (Белорецк)",
-          "tvg_id": "9157",
           "group": "Региональные"
         },
         {
