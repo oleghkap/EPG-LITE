@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-24 16:46:10 МСК",
+  "updated_at": "2026-12-24 17:15:16 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-24 16:46:37 МСК",
+      "updated_at": "2026-12-24 17:15:42 МСК",
       "window": "2026-12-24 — 2026-12-25 (2 дн.)",
       "total_ref": 1526,
       "covered": 1286,
@@ -1906,7 +1906,7 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-24 16:47:24 МСК",
+      "updated_at": "2026-12-24 17:16:29 МСК",
       "window": "2026-12-23 — 2026-12-25 (3 дн.)",
       "total_ref": 2454,
       "covered": 2078,
