@@ -65,6 +65,25 @@
     "Dorcel Club": [
       "Dorcel TV",
       "Dorcel HD"
+    ],
+    "MMA-TV.com HD": [
+      "MMA-TV",
+      "MMA-TV HD"
+    ],
+    "MMA-TV.com orig": [
+      "MMA-TV",
+      "MMA-TV HD"
+    ],
+    "MMA-TV.com": [
+      "MMA-TV",
+      "MMA-TV HD"
+    ],
+    "11 канал. Экспресс (Пенза)": [
+      "11 Экспресс"
+    ],
+    "Миллет HD (Крым)": [
+      "Миллет",
+      "Миллет HD"
     ]
   },
   "time_shifts": {
