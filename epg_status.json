@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-23 06:01:33 МСК",
+  "updated_at": "2026-12-24 06:01:22 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-23 06:02:00 МСК",
-      "window": "2026-12-23 — 2026-12-24 (2 дн.)",
+      "updated_at": "2026-12-24 06:01:38 МСК",
+      "window": "2026-12-24 — 2026-12-25 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1280,
-      "by_epgone": 1140,
-      "by_iptvx": 140,
-      "missing_count": 246,
-      "size_gz_mb": 4.02,
+      "covered": 1278,
+      "by_epgone": 1151,
+      "by_iptvx": 127,
+      "missing_count": 248,
+      "size_gz_mb": 4.05,
       "missing_channels": [
         {
           "title": "RT Док HD",
@@ -153,8 +153,18 @@
           "group": "Кино"
         },
         {
+          "title": "Z!Drama HD",
+          "tvg_id": "8786",
+          "group": "Кино"
+        },
+        {
           "title": "Z!Fun HD",
           "tvg_id": "8791",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Horror HD",
+          "tvg_id": "1116",
           "group": "Кино"
         },
         {
@@ -1405,11 +1415,6 @@
         {
           "title": "Радио Хит HD (Орск)",
           "tvg_id": "6191",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 1 +5 (Иркутск)",
-          "tvg_id": "19",
           "group": "Региональные"
         },
         {
@@ -1981,14 +1986,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-23 06:02:48 МСК",
-      "window": "2026-12-22 — 2026-12-24 (3 дн.)",
+      "updated_at": "2026-12-24 06:02:05 МСК",
+      "window": "2026-12-23 — 2026-12-25 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2061,
-      "by_epgone": 1804,
-      "by_iptvx": 257,
-      "missing_count": 393,
-      "size_gz_mb": 8.32,
+      "covered": 2062,
+      "by_epgone": 1827,
+      "by_iptvx": 235,
+      "missing_count": 392,
+      "size_gz_mb": 8.34,
       "missing_channels": [
         {
           "title": "RT Док HD",
@@ -3383,11 +3388,6 @@
         {
           "title": "Радио Хит HD (Орск)",
           "tvg_id": "6191",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 1 +5 (Иркутск)",
-          "tvg_id": "19",
           "group": "Региональные"
         },
         {
@@ -4285,6 +4285,8 @@
     "ATV Filmzone",
     "ATV Filmzone [AM]",
     "ATV HD [TR]",
+    "ATV Kinoman",
+    "ATV Kinoman [AM]",
     "ATV [AM]",
     "ATV [TR]",
     "ATV Армения",
@@ -4648,8 +4650,6 @@
     "BOX AutoTrend",
     "BOX AutoTrend HD",
     "BOX Be ON Edge",
-    "BOX Be ON Edge 3 Live",
-    "BOX Be ON Edge 3 Live HD",
     "BOX Be ON Edge HD",
     "BOX Cyber",
     "BOX Cyber HD",
@@ -4709,8 +4709,6 @@
     "BOX SR Sport 6 Live HDR",
     "BOX SR Sport 7 Live 4K",
     "BOX SR Sport 7 Live HDR",
-    "BOX SR Sport 8 Live 4K",
-    "BOX SR Sport 8 Live HDR",
     "BOX SR Sport 9 Live 4K",
     "BOX SR Sport 9 Live HDR",
     "BOX SR Sport HDR",
@@ -4732,8 +4730,6 @@
     "BOX Sport 13 Live HD",
     "BOX Sport 14 Live",
     "BOX Sport 14 Live HD",
-    "BOX Sport 15 Live",
-    "BOX Sport 15 Live HD",
     "BOX Sport 2 Live",
     "BOX Sport 2 Live HD",
     "BOX Sport 3 Live",
@@ -5678,6 +5674,11 @@
     "Duck TV HD",
     "Duck TV Plus",
     "Duck TV Plus HD",
+    "Dunyo",
+    "Dunyo HD",
+    "Dunyo [UZ]",
+    "Dunyo bo`ylab",
+    "Dunyo bo`ylab HD",
     "Duo 3 Baltic HD",
     "Duo 3 HD [EE]",
     "Duo 3 [EE]",
@@ -5791,6 +5792,8 @@
     "Epic Drama HD [PL]",
     "Epic Drama [PL]",
     "Epic HD",
+    "Epic Media Love",
+    "Epic Media Plus",
     "Epoque",
     "Equalympic",
     "Equalympic HD",
@@ -6156,6 +6159,8 @@
     "Fuel TV HD",
     "FunBox UHD",
     "Funny Kids",
+    "Futbol TV HD [UZ]",
+    "Futbol TV Telekanali [UZ]",
     "GINX Esports",
     "GINX Esports TV",
     "GL Brief",
@@ -6705,6 +6710,7 @@
     "Kinosat HD",
     "Kinosweet",
     "Kinosweet HD",
+    "Kinoteatr [UZ]",
     "Kinowelt",
     "Kinowelt HD",
     "Kinowelt [DE]",
@@ -7409,6 +7415,8 @@
     "National TV [RO]",
     "Nautical Channel",
     "Nautical Channel HD",
+    "Navo Telekanali HD [UZ]",
+    "Navo Telekanali [UZ]",
     "NewsMax TV HD [US]",
     "NewsMax TV [US]",
     "NewsNation HD [US]",
@@ -7800,9 +7808,12 @@
     "Outside TV [US]",
     "Outside Television",
     "Outside Television HD",
+    "Ozbekiston",
     "Ozbekiston 24",
     "Ozbekiston 24 HD",
     "Ozbekiston 24 [UZ]",
+    "Ozbekiston HD",
+    "Ozbekiston [UZ]",
     "OŃTÚSTIK",
     "OŃTÚSTIK [KZ]",
     "PRO Business",
@@ -8898,6 +8909,7 @@
     "Sport 6 [IL]",
     "Sport Extra HD [RO]",
     "Sport Extra [RO]",
+    "Sport HD [UZ]",
     "Sport Klub 1 HD [HR]",
     "Sport Klub 1 HD [RS]",
     "Sport Klub 1 HD [SI]",
@@ -8962,6 +8974,7 @@
     "Sport TV2 [SI]",
     "Sport TV3 HD [SI]",
     "Sport TV3 [SI]",
+    "Sport [UZ]",
     "Sport en France HD [FR]",
     "Sport en France [FR]",
     "Sport+ HD [KZ]",
@@ -10131,6 +10144,7 @@
     "Universmotri",
     "Universmotri.Ru",
     "Unknown Planet",
+    "UzSport",
     "V Sport 1 HD [NO]",
     "V Sport 1 HD [SE]",
     "V Sport 1 [NO]",
@@ -10728,7 +10742,6 @@
     "Z!Channel HD",
     "Z!Comedy HD",
     "Z!Crime HD",
-    "Z!Drama HD",
     "Z!Family HD",
     "Z!Fantastic HD",
     "Z!Fantasy HD",
@@ -13501,6 +13514,7 @@
     "Яснае ТВ",
     "Яснае ТВ [BY]",
     "Բազմոց tv",
+    "ԿԻՆՈՄԱՆ",
     "ՖՒԼՄԶՈՆ"
   ]
 }
