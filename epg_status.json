@@ -1,32 +1,17 @@
 {
-  "updated_at": "2026-12-24 10:52:43 МСК",
+  "updated_at": "2026-12-24 11:34:09 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-24 10:52:56 МСК",
+      "updated_at": "2026-12-24 11:34:24 МСК",
       "window": "2026-12-24 — 2026-12-25 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1281,
+      "covered": 1286,
       "by_epgone": 1151,
-      "by_iptvx": 130,
-      "missing_count": 245,
-      "size_gz_mb": 4.07,
+      "by_iptvx": 135,
+      "missing_count": 240,
+      "size_gz_mb": 4.08,
       "missing_channels": [
-        {
-          "title": "RT Док HD",
-          "tvg_id": "2295",
-          "group": "Мой Выбор"
-        },
-        {
-          "title": "Океан HD",
-          "tvg_id": "55",
-          "group": "Мой Выбор"
-        },
-        {
-          "title": "Fast & Fun Box HD",
-          "tvg_id": "2362",
-          "group": "Мой Выбор"
-        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
@@ -216,16 +201,6 @@
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
-        },
-        {
-          "title": "RT Док HD orig",
-          "tvg_id": "2295",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RT Док",
-          "tvg_id": "2295",
-          "group": "Познавательные"
         },
         {
           "title": "Fint Ga 1",
@@ -1961,30 +1936,15 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-24 10:53:18 МСК",
+      "updated_at": "2026-12-24 11:34:52 МСК",
       "window": "2026-12-23 — 2026-12-25 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2067,
+      "covered": 2072,
       "by_epgone": 1827,
-      "by_iptvx": 240,
-      "missing_count": 387,
-      "size_gz_mb": 8.25,
+      "by_iptvx": 245,
+      "missing_count": 382,
+      "size_gz_mb": 8.26,
       "missing_channels": [
-        {
-          "title": "RT Док HD",
-          "tvg_id": "2295",
-          "group": "Мой Выбор"
-        },
-        {
-          "title": "Океан HD",
-          "tvg_id": "55",
-          "group": "Мой Выбор"
-        },
-        {
-          "title": "Fast & Fun Box HD",
-          "tvg_id": "2362",
-          "group": "Мой Выбор"
-        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
@@ -2164,16 +2124,6 @@
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
-        },
-        {
-          "title": "RT Док HD orig",
-          "tvg_id": "2295",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RT Док",
-          "tvg_id": "2295",
-          "group": "Познавательные"
         },
         {
           "title": "Fint Ga 1",
