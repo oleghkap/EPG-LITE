@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-25 14:56:57 МСК",
+  "updated_at": "2026-12-25 21:00:36 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-25 14:57:13 МСК",
+      "updated_at": "2026-12-25 21:00:56 МСК",
       "window": "2026-12-25 — 2026-12-26 (2 дн.)",
       "total_ref": 1526,
       "covered": 1286,
       "by_epgone": 1151,
       "by_iptvx": 135,
       "missing_count": 240,
-      "size_gz_mb": 3.64,
+      "size_gz_mb": 3.89,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -1886,14 +1886,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-25 14:57:41 МСК",
+      "updated_at": "2026-12-25 21:01:31 МСК",
       "window": "2026-12-24 — 2026-12-26 (3 дн.)",
       "total_ref": 2453,
       "covered": 2079,
       "by_epgone": 1824,
       "by_iptvx": 255,
       "missing_count": 374,
-      "size_gz_mb": 7.66,
+      "size_gz_mb": 7.71,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -2494,6 +2494,26 @@
           "title": "Z!Rock HD",
           "tvg_id": "5291",
           "group": "Музыка"
+        },
+        {
+          "title": "Sochi Live HD",
+          "tvg_id": "6035",
+          "group": "Региональные"
+        },
+        {
+          "title": "Радио Хит HD (Орск)",
+          "tvg_id": "6191",
+          "group": "Региональные"
+        },
+        {
+          "title": "ТРК555 HD (Алушта)",
+          "tvg_id": "6787",
+          "group": "Региональные"
+        },
+        {
+          "title": "Экоспаскоми (Коми)",
+          "tvg_id": "9052",
+          "group": "Региональные"
         },
         {
           "title": "21 Sextury",
@@ -3221,26 +3241,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "Sochi Live HD",
-          "tvg_id": "6035",
-          "group": "Региональные"
-        },
-        {
-          "title": "Радио Хит HD (Орск)",
-          "tvg_id": "6191",
-          "group": "Региональные"
-        },
-        {
-          "title": "ТРК555 HD (Алушта)",
-          "tvg_id": "6787",
-          "group": "Региональные"
-        },
-        {
-          "title": "Экоспаскоми (Коми)",
-          "tvg_id": "9052",
-          "group": "Региональные"
-        },
-        {
           "title": "100% News UA",
           "tvg_id": "103",
           "group": "Другие Страны"
@@ -3942,6 +3942,8 @@
     "4Y HD",
     "4ever Cinema",
     "4ever Cinema HD",
+    "4ever Drama",
+    "4ever Drama HD",
     "4ever Music",
     "4ever Music HD",
     "4ever Theater",
@@ -10168,6 +10170,7 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
+    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
