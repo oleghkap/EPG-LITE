@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-25 14:51:45 МСК",
+  "updated_at": "2026-12-25 14:56:57 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-25 14:52:06 МСК",
+      "updated_at": "2026-12-25 14:57:13 МСК",
       "window": "2026-12-25 — 2026-12-26 (2 дн.)",
       "total_ref": 1526,
       "covered": 1286,
@@ -1338,11 +1338,6 @@
           "group": "Музыка"
         },
         {
-          "title": "360 (Иркутск)",
-          "tvg_id": "11465",
-          "group": "Региональные"
-        },
-        {
           "title": "Sochi Live HD",
           "tvg_id": "6035",
           "group": "Региональные"
@@ -1891,13 +1886,13 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-25 14:52:41 МСК",
+      "updated_at": "2026-12-25 14:57:41 МСК",
       "window": "2026-12-24 — 2026-12-26 (3 дн.)",
-      "total_ref": 2454,
+      "total_ref": 2453,
       "covered": 2079,
       "by_epgone": 1824,
       "by_iptvx": 255,
-      "missing_count": 375,
+      "missing_count": 374,
       "size_gz_mb": 7.66,
       "missing_channels": [
         {
@@ -3224,11 +3219,6 @@
           "title": "XY Plus HD",
           "tvg_id": "3257",
           "group": "Взрослые"
-        },
-        {
-          "title": "360 (Иркутск)",
-          "tvg_id": "11465",
-          "group": "Региональные"
         },
         {
           "title": "Sochi Live HD",
