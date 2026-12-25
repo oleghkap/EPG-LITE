@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-24 17:15:16 МСК",
+  "updated_at": "2026-12-25 06:01:27 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-24 17:15:42 МСК",
-      "window": "2026-12-24 — 2026-12-25 (2 дн.)",
+      "updated_at": "2026-12-25 06:01:43 МСК",
+      "window": "2026-12-25 — 2026-12-26 (2 дн.)",
       "total_ref": 1526,
       "covered": 1286,
       "by_epgone": 1151,
       "by_iptvx": 135,
       "missing_count": 240,
-      "size_gz_mb": 4.25,
+      "size_gz_mb": 3.62,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -1906,14 +1906,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-24 17:16:29 МСК",
-      "window": "2026-12-23 — 2026-12-25 (3 дн.)",
+      "updated_at": "2026-12-25 06:02:11 МСК",
+      "window": "2026-12-24 — 2026-12-26 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2078,
-      "by_epgone": 1827,
-      "by_iptvx": 251,
-      "missing_count": 376,
-      "size_gz_mb": 8.26,
+      "covered": 2076,
+      "by_epgone": 1824,
+      "by_iptvx": 252,
+      "missing_count": 378,
+      "size_gz_mb": 7.8,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -2041,8 +2041,18 @@
           "group": "Кино"
         },
         {
+          "title": "Z!Drama HD",
+          "tvg_id": "8786",
+          "group": "Кино"
+        },
+        {
           "title": "Z!Fun HD",
           "tvg_id": "8791",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Horror HD",
+          "tvg_id": "1116",
           "group": "Кино"
         },
         {
@@ -6237,9 +6247,12 @@
     "ID Investigation Discovery Европа",
     "ID Xtra [EU]",
     "ID Xtra Европа",
+    "IRBIS",
+    "IRBIS HD",
     "ITV [UA]",
     "Ictimai",
     "Ictimai TV",
+    "Ictimai [AZ]",
     "Idman",
     "InRating",
     "InRating HD",
@@ -6258,6 +6271,7 @@
     "Inter TV HD",
     "Inter TV [IT]",
     "Iльдана",
+    "Iльдана (Черкаси)",
     "Iльдана HD",
     "Iнтер",
     "Iнтер HD",
@@ -6815,6 +6829,7 @@
     "M6 Music [FR]",
     "MANGYSTAY",
     "MAŃǴYSTAÝ",
+    "MATUR TV",
     "MAX Sport 1 HD [BG]",
     "MAX Sport 1 [BG]",
     "MAX Sport 2 HD [BG]",
@@ -8993,6 +9008,7 @@
     "Sälem, älem!",
     "Sälem, älem! [KZ]",
     "TALIM TV",
+    "TALIM TV [KZ]",
     "TBN Armenia",
     "TBN [AM]",
     "TEAM 18 plus 4K",
@@ -11350,6 +11366,7 @@
     "Информационный Канал Севастополя",
     "Ирбис",
     "Ирбис HD",
+    "Ирбис [KZ]",
     "Искушение",
     "Искушение HD",
     "Исландия",
@@ -11424,6 +11441,7 @@
     "Карусель International",
     "Карусель Международный",
     "Каскад 24",
+    "Каскад 24 (Калининград)",
     "Каскад 24 HD",
     "Каскад-24",
     "Каскад-24 HD",
@@ -11615,6 +11633,7 @@
     "ЛДПР ТВ",
     "ЛДПР ТВ HD",
     "ЛОТ 47",
+    "ЛТВ",
     "ЛТВ (Люберцы)",
     "Лавстори",
     "Лавстори HD",
@@ -13205,6 +13224,7 @@
     "Хабаровск HD",
     "Халык Арна",
     "Халык Арна HD",
+    "Халык Арна [KZ]",
     "Хамдан-Калмыкия 24",
     "Хамдан-Калмыкия 24 (Элиста)",
     "Хит",
