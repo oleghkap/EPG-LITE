@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-25 14:24:34 МСК",
+  "updated_at": "2026-12-25 14:51:45 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-25 14:24:55 МСК",
+      "updated_at": "2026-12-25 14:52:06 МСК",
       "window": "2026-12-25 — 2026-12-26 (2 дн.)",
       "total_ref": 1526,
       "covered": 1286,
@@ -1603,11 +1603,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Hallmark Mystery HD US",
-          "tvg_id": "2374",
-          "group": "Другие Страны"
-        },
-        {
           "title": "HDNet Movies HD US",
           "tvg_id": "8431",
           "group": "Другие Страны"
@@ -1896,13 +1891,13 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-25 14:25:33 МСК",
+      "updated_at": "2026-12-25 14:52:41 МСК",
       "window": "2026-12-24 — 2026-12-26 (3 дн.)",
       "total_ref": 2454,
-      "covered": 2078,
+      "covered": 2079,
       "by_epgone": 1824,
-      "by_iptvx": 254,
-      "missing_count": 376,
+      "by_iptvx": 255,
+      "missing_count": 375,
       "size_gz_mb": 7.66,
       "missing_channels": [
         {
@@ -3493,11 +3488,6 @@
         {
           "title": "FYI HD US",
           "tvg_id": "8414",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Hallmark Mystery HD US",
-          "tvg_id": "2374",
           "group": "Другие Страны"
         },
         {
