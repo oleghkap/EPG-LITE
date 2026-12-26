@@ -1,17 +1,57 @@
 {
-  "updated_at": "2026-12-25 21:00:36 МСК",
+  "updated_at": "2026-12-26 06:01:36 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-25 21:00:56 МСК",
-      "window": "2026-12-25 — 2026-12-26 (2 дн.)",
+      "updated_at": "2026-12-26 06:01:51 МСК",
+      "window": "2026-12-26 — 2026-12-27 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1286,
-      "by_epgone": 1151,
-      "by_iptvx": 135,
-      "missing_count": 240,
-      "size_gz_mb": 3.89,
+      "covered": 1267,
+      "by_epgone": 879,
+      "by_iptvx": 388,
+      "missing_count": 259,
+      "size_gz_mb": 3.98,
       "missing_channels": [
+        {
+          "title": "ТВ Центр +8",
+          "tvg_id": "3039",
+          "group": "Общие"
+        },
+        {
+          "title": "Deutsche Welle Russian",
+          "tvg_id": "11750",
+          "group": "Общие"
+        },
+        {
+          "title": "Euronews Россия orig",
+          "tvg_id": "2266",
+          "group": "Общие"
+        },
+        {
+          "title": "Euronews Россия",
+          "tvg_id": "2266",
+          "group": "Общие"
+        },
+        {
+          "title": "OstWest DE",
+          "tvg_id": "7670",
+          "group": "Общие"
+        },
+        {
+          "title": "RTVi HD orig",
+          "tvg_id": "2401",
+          "group": "Общие"
+        },
+        {
+          "title": "RTVi HD",
+          "tvg_id": "2401",
+          "group": "Общие"
+        },
+        {
+          "title": "Liberty Сериалы FHD",
+          "tvg_id": "6058",
+          "group": "Кино"
+        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
@@ -113,6 +153,11 @@
           "group": "Кино"
         },
         {
+          "title": "Tviksel Кино 1 International",
+          "tvg_id": "6258",
+          "group": "Кино"
+        },
+        {
           "title": "VF Кино 4K",
           "tvg_id": "4804",
           "group": "Кино"
@@ -198,9 +243,49 @@
           "group": "Кино"
         },
         {
+          "title": "ТВ 21 orig",
+          "tvg_id": "309",
+          "group": "Кино"
+        },
+        {
+          "title": "ТВ 21",
+          "tvg_id": "309",
+          "group": "Кино"
+        },
+        {
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
+        },
+        {
+          "title": "Investigation Discovery FHD orig",
+          "tvg_id": "2507",
+          "group": "Познавательные"
+        },
+        {
+          "title": "Investigation Discovery HD orig",
+          "tvg_id": "2507",
+          "group": "Познавательные"
+        },
+        {
+          "title": "Investigation Discovery HD",
+          "tvg_id": "2507",
+          "group": "Познавательные"
+        },
+        {
+          "title": "Investigation Discovery",
+          "tvg_id": "2507",
+          "group": "Познавательные"
+        },
+        {
+          "title": "Nano",
+          "tvg_id": "2428",
+          "group": "Познавательные"
+        },
+        {
+          "title": "Страна ТВ HD",
+          "tvg_id": "5369",
+          "group": "Познавательные"
         },
         {
           "title": "Fint Ga 1",
@@ -255,6 +340,16 @@
         {
           "title": "Pimple TV 6",
           "tvg_id": "8839",
+          "group": "Спорт"
+        },
+        {
+          "title": "Setanta Baltic 1 HD orig",
+          "tvg_id": "6861",
+          "group": "Спорт"
+        },
+        {
+          "title": "Setanta Baltic 1 HD",
+          "tvg_id": "6861",
           "group": "Спорт"
         },
         {
@@ -1855,6 +1950,11 @@
         {
           "title": "Zerouno TV HD IT",
           "tvg_id": "5484",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Армія TV HD UA",
+          "tvg_id": "8886",
           "group": "Другие Страны"
         },
         {
@@ -1886,14 +1986,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-25 21:01:31 МСК",
-      "window": "2026-12-24 — 2026-12-26 (3 дн.)",
+      "updated_at": "2026-12-26 06:02:15 МСК",
+      "window": "2026-12-25 — 2026-12-27 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2079,
-      "by_epgone": 1824,
-      "by_iptvx": 255,
-      "missing_count": 374,
-      "size_gz_mb": 7.71,
+      "covered": 2078,
+      "by_epgone": 1818,
+      "by_iptvx": 260,
+      "missing_count": 375,
+      "size_gz_mb": 7.02,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -3738,6 +3838,11 @@
         {
           "title": "Zerouno TV HD IT",
           "tvg_id": "5484",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Армія TV HD UA",
+          "tvg_id": "8886",
           "group": "Другие Страны"
         },
         {
