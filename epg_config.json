@@ -139,6 +139,13 @@
     "Hallmark Mystery HD US": [
       "Hallmark Channel HD [US]",
       "Hallmark Channel [US]"
+    ],
+    "Euronews Россия": [
+      "Euronews [RU]"
+    ],
+    "RTVi HD": [
+      "RTVI [EU]",
+      "RTVi Европа"
     ]
   },
   "time_shifts": {
