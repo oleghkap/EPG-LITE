@@ -271,14 +271,14 @@ NON_CIS_COUNTRIES = {
 
 
 def base_names_compatible_iptvx(source_name, reference_name):
-    """Проверка совместимости для iptvx.one: не подставляем русские каналы без метки страны в US/EU/GR и др."""
+    """Проверка совместимости для iptvx.one: не подставляем иностранные версии [PL]/[US] в каналы без метки страны."""
     source_countries = edge_country_codes(source_name)
     reference_countries = edge_country_codes(reference_name)
 
     if source_countries and reference_countries:
         return not source_countries.isdisjoint(reference_countries)
 
-    if reference_countries & NON_CIS_COUNTRIES and not source_countries:
+    if source_countries & NON_CIS_COUNTRIES and not reference_countries:
         return False
 
     return True
