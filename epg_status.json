@@ -1,22 +1,17 @@
 {
-  "updated_at": "2026-12-27 06:01:29 МСК",
+  "updated_at": "2026-12-27 17:26:27 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-27 06:01:54 МСК",
+      "updated_at": "2026-12-27 17:26:52 МСК",
       "window": "2026-12-27 — 2026-12-28 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1268,
-      "by_epgone": 1011,
-      "by_iptvx": 257,
-      "missing_count": 258,
-      "size_gz_mb": 3.66,
+      "covered": 1279,
+      "by_epgone": 1088,
+      "by_iptvx": 191,
+      "missing_count": 247,
+      "size_gz_mb": 3.71,
       "missing_channels": [
-        {
-          "title": "Deutsche Welle Russian",
-          "tvg_id": "11750",
-          "group": "Общие"
-        },
         {
           "title": "Euronews Россия orig",
           "tvg_id": "2266",
@@ -25,11 +20,6 @@
         {
           "title": "Euronews Россия",
           "tvg_id": "2266",
-          "group": "Общие"
-        },
-        {
-          "title": "OstWest DE",
-          "tvg_id": "7670",
           "group": "Общие"
         },
         {
@@ -143,11 +133,6 @@
           "group": "Кино"
         },
         {
-          "title": "Tviksel Кино 1 International",
-          "tvg_id": "6258",
-          "group": "Кино"
-        },
-        {
           "title": "VF Кино 4K",
           "tvg_id": "4804",
           "group": "Кино"
@@ -208,49 +193,14 @@
           "group": "Кино"
         },
         {
-          "title": "Кинозал 1 (Триколор)",
-          "tvg_id": "2952",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 2 (Триколор)",
-          "tvg_id": "2953",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 3 (Триколор)",
-          "tvg_id": "2954",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 4 (Триколор)",
-          "tvg_id": "2955",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 5 (Триколор)",
-          "tvg_id": "2956",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 6 (Триколор)",
-          "tvg_id": "2957",
-          "group": "Кино"
-        },
-        {
-          "title": "ТВ 21 orig",
-          "tvg_id": "309",
-          "group": "Кино"
-        },
-        {
-          "title": "ТВ 21",
-          "tvg_id": "309",
-          "group": "Кино"
-        },
-        {
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
+        },
+        {
+          "title": "GNC HD",
+          "tvg_id": "2130",
+          "group": "Познавательные"
         },
         {
           "title": "Investigation Discovery FHD orig",
@@ -1243,11 +1193,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "Tviksel Кино 18+ International",
-          "tvg_id": "6322",
-          "group": "Взрослые"
-        },
-        {
           "title": "Venus",
           "tvg_id": "3253",
           "group": "Взрослые"
@@ -1375,6 +1320,11 @@
         {
           "title": "Kiss Kiss Italia HD",
           "tvg_id": "6117",
+          "group": "Музыка"
+        },
+        {
+          "title": "MTV Classic",
+          "tvg_id": "6426",
           "group": "Музыка"
         },
         {
@@ -1628,11 +1578,6 @@
           "group": "Региональные"
         },
         {
-          "title": "Эхо ТВ",
-          "tvg_id": "2479",
-          "group": "Региональные"
-        },
-        {
           "title": "ЯПервый HD (Ярославль)",
           "tvg_id": "88051",
           "group": "Региональные"
@@ -1663,11 +1608,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "AMC HD US",
-          "tvg_id": "2376",
-          "group": "Другие Страны"
-        },
-        {
           "title": "American Heroes Channel HD US",
           "tvg_id": "8336",
           "group": "Другие Страны"
@@ -1695,26 +1635,6 @@
         {
           "title": "BBC First UK",
           "tvg_id": "6596",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "beIN Sports 4 US",
-          "tvg_id": "9216",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "beIN Sports 5 US",
-          "tvg_id": "9217",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "beIN Sports 6 US",
-          "tvg_id": "9218",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "beIN Sports 7 US",
-          "tvg_id": "9219",
           "group": "Другие Страны"
         },
         {
@@ -1813,11 +1733,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Discovery Channel HD US",
-          "tvg_id": "8381",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Discovery Family HD US",
           "tvg_id": "8384",
           "group": "Другие Страны"
@@ -1865,6 +1780,11 @@
         {
           "title": "FilmUA Live HD UA",
           "tvg_id": "8913",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Food Network HD",
+          "tvg_id": "2741",
           "group": "Другие Страны"
         },
         {
@@ -1920,11 +1840,6 @@
         {
           "title": "HDNet Movies HD US",
           "tvg_id": "8431",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "History HD US",
-          "tvg_id": "8434",
           "group": "Другие Страны"
         },
         {
@@ -2018,26 +1933,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "NHK World HD JP",
-          "tvg_id": "921",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Nick Jr. HD US",
-          "tvg_id": "8493",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Nicktoons  HD US",
-          "tvg_id": "8495",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Now 80s UK",
-          "tvg_id": "6627",
-          "group": "Другие Страны"
-        },
-        {
           "title": "NRG 91 HD GR",
           "tvg_id": "4650",
           "group": "Другие Страны"
@@ -2068,8 +1963,13 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Retro Music TV CZ",
-          "tvg_id": "88046",
+          "title": "Red Bull TV HD",
+          "tvg_id": "6039",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Red Bull TV HD DE",
+          "tvg_id": "6039",
           "group": "Другие Страны"
         },
         {
@@ -2125,16 +2025,6 @@
         {
           "title": "Thirteen HD US",
           "tvg_id": "2334",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "TLC HD US",
-          "tvg_id": "2345",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "TLC US",
-          "tvg_id": "2345",
           "group": "Другие Страны"
         },
         {
@@ -2200,16 +2090,6 @@
         {
           "title": "V2BEAT HD UK",
           "tvg_id": "5483",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Viasat Explore HD SE",
-          "tvg_id": "4878",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Viasat History HD SE",
-          "tvg_id": "4893",
           "group": "Другие Страны"
         },
         {
@@ -2291,20 +2171,15 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-27 06:02:38 МСК",
+      "updated_at": "2026-12-27 17:27:34 МСК",
       "window": "2026-12-26 — 2026-12-28 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2000,
-      "by_epgone": 1456,
-      "by_iptvx": 544,
-      "missing_count": 453,
-      "size_gz_mb": 7.65,
+      "covered": 2024,
+      "by_epgone": 1552,
+      "by_iptvx": 472,
+      "missing_count": 429,
+      "size_gz_mb": 7.09,
       "missing_channels": [
-        {
-          "title": "Deutsche Welle Russian",
-          "tvg_id": "11750",
-          "group": "Общие"
-        },
         {
           "title": "Euronews Россия orig",
           "tvg_id": "2266",
@@ -2313,11 +2188,6 @@
         {
           "title": "Euronews Россия",
           "tvg_id": "2266",
-          "group": "Общие"
-        },
-        {
-          "title": "OstWest DE",
-          "tvg_id": "7670",
           "group": "Общие"
         },
         {
@@ -2431,11 +2301,6 @@
           "group": "Кино"
         },
         {
-          "title": "Tviksel Кино 1 International",
-          "tvg_id": "6258",
-          "group": "Кино"
-        },
-        {
           "title": "VF Кино 4K",
           "tvg_id": "4804",
           "group": "Кино"
@@ -2486,49 +2351,14 @@
           "group": "Кино"
         },
         {
-          "title": "Кинозал 1 (Триколор)",
-          "tvg_id": "2952",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 2 (Триколор)",
-          "tvg_id": "2953",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 3 (Триколор)",
-          "tvg_id": "2954",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 4 (Триколор)",
-          "tvg_id": "2955",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 5 (Триколор)",
-          "tvg_id": "2956",
-          "group": "Кино"
-        },
-        {
-          "title": "Кинозал 6 (Триколор)",
-          "tvg_id": "2957",
-          "group": "Кино"
-        },
-        {
-          "title": "ТВ 21 orig",
-          "tvg_id": "309",
-          "group": "Кино"
-        },
-        {
-          "title": "ТВ 21",
-          "tvg_id": "309",
-          "group": "Кино"
-        },
-        {
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
+        },
+        {
+          "title": "GNC HD",
+          "tvg_id": "2130",
+          "group": "Познавательные"
         },
         {
           "title": "Investigation Discovery FHD orig",
@@ -2931,6 +2761,11 @@
           "group": "Музыка"
         },
         {
+          "title": "MTV Classic",
+          "tvg_id": "6426",
+          "group": "Музыка"
+        },
+        {
           "title": "SONGTV Россия HD",
           "tvg_id": "3358",
           "group": "Музыка"
@@ -3178,11 +3013,6 @@
         {
           "title": "Эхо 24 (Новоуральск)",
           "tvg_id": "6776",
-          "group": "Региональные"
-        },
-        {
-          "title": "Эхо ТВ",
-          "tvg_id": "2479",
           "group": "Региональные"
         },
         {
@@ -3856,11 +3686,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "Tviksel Кино 18+ International",
-          "tvg_id": "6322",
-          "group": "Взрослые"
-        },
-        {
           "title": "Venus",
           "tvg_id": "3253",
           "group": "Взрослые"
@@ -3941,11 +3766,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "AMC HD US",
-          "tvg_id": "2376",
-          "group": "Другие Страны"
-        },
-        {
           "title": "American Heroes Channel HD US",
           "tvg_id": "8336",
           "group": "Другие Страны"
@@ -3973,26 +3793,6 @@
         {
           "title": "BBC First UK",
           "tvg_id": "6596",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "beIN Sports 4 US",
-          "tvg_id": "9216",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "beIN Sports 5 US",
-          "tvg_id": "9217",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "beIN Sports 6 US",
-          "tvg_id": "9218",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "beIN Sports 7 US",
-          "tvg_id": "9219",
           "group": "Другие Страны"
         },
         {
@@ -4091,11 +3891,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Discovery Channel HD US",
-          "tvg_id": "8381",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Discovery Family HD US",
           "tvg_id": "8384",
           "group": "Другие Страны"
@@ -4143,6 +3938,11 @@
         {
           "title": "FilmUA Live HD UA",
           "tvg_id": "8913",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Food Network HD",
+          "tvg_id": "2741",
           "group": "Другие Страны"
         },
         {
@@ -4198,11 +3998,6 @@
         {
           "title": "HDNet Movies HD US",
           "tvg_id": "8431",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "History HD US",
-          "tvg_id": "8434",
           "group": "Другие Страны"
         },
         {
@@ -4296,26 +4091,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "NHK World HD JP",
-          "tvg_id": "921",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Nick Jr. HD US",
-          "tvg_id": "8493",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Nicktoons  HD US",
-          "tvg_id": "8495",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Now 80s UK",
-          "tvg_id": "6627",
-          "group": "Другие Страны"
-        },
-        {
           "title": "NRG 91 HD GR",
           "tvg_id": "4650",
           "group": "Другие Страны"
@@ -4346,8 +4121,13 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Retro Music TV CZ",
-          "tvg_id": "88046",
+          "title": "Red Bull TV HD",
+          "tvg_id": "6039",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Red Bull TV HD DE",
+          "tvg_id": "6039",
           "group": "Другие Страны"
         },
         {
@@ -4403,16 +4183,6 @@
         {
           "title": "Thirteen HD US",
           "tvg_id": "2334",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "TLC HD US",
-          "tvg_id": "2345",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "TLC US",
-          "tvg_id": "2345",
           "group": "Другие Страны"
         },
         {
@@ -4478,16 +4248,6 @@
         {
           "title": "V2BEAT HD UK",
           "tvg_id": "5483",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Viasat Explore HD SE",
-          "tvg_id": "4878",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Viasat History HD SE",
-          "tvg_id": "4893",
           "group": "Другие Страны"
         },
         {
@@ -5011,9 +4771,7 @@
     "Arena Sport 1 [RS]",
     "Arena Sport 1 [SI]",
     "Arena Sport 1 [SK]",
-    "Arena Sport 10 HD [HR]",
     "Arena Sport 10 HD [RS]",
-    "Arena Sport 10 [HR]",
     "Arena Sport 10 [RS]",
     "Arena Sport 1x2 HD [RS]",
     "Arena Sport 1x2 [RS]",
@@ -5053,9 +4811,7 @@
     "Arena Sport 8 HD [RS]",
     "Arena Sport 8 [HR]",
     "Arena Sport 8 [RS]",
-    "Arena Sport 9 HD [HR]",
     "Arena Sport 9 HD [RS]",
-    "Arena Sport 9 [HR]",
     "Arena Sport 9 [RS]",
     "Arena Tenis HD [RS]",
     "Arena Tenis [RS]",
@@ -5286,8 +5042,6 @@
     "BOX AutoTrend",
     "BOX AutoTrend HD",
     "BOX Be ON Edge",
-    "BOX Be ON Edge 3 Live",
-    "BOX Be ON Edge 3 Live HD",
     "BOX Be ON Edge HD",
     "BOX Cyber",
     "BOX Cyber HD",
@@ -5333,8 +5087,6 @@
     "BOX Russian 4K",
     "BOX SR Sport 1 Live 4K",
     "BOX SR Sport 1 Live HDR",
-    "BOX SR Sport 10 Live 4K",
-    "BOX SR Sport 10 Live HDR",
     "BOX SR Sport 2 Live 4K",
     "BOX SR Sport 2 Live HDR",
     "BOX SR Sport 4 Live 4K",
@@ -5342,8 +5094,6 @@
     "BOX SR Sport 4K",
     "BOX SR Sport 5 Live 4K",
     "BOX SR Sport 5 Live HDR",
-    "BOX SR Sport 7 Live 4K",
-    "BOX SR Sport 7 Live HDR",
     "BOX SR Sport 8 Live 4K",
     "BOX SR Sport 8 Live HDR",
     "BOX SR Sport 9 Live 4K",
@@ -5363,8 +5113,6 @@
     "BOX Sport 11 Live 4K",
     "BOX Sport 12 Live",
     "BOX Sport 12 Live HD",
-    "BOX Sport 14 Live",
-    "BOX Sport 14 Live HD",
     "BOX Sport 15 Live",
     "BOX Sport 15 Live HD",
     "BOX Sport 2 Live",
@@ -5937,8 +5685,6 @@
     "Canal+ Sport 6 [CZ]",
     "Canal+ Sport 7 HD [CZ]",
     "Canal+ Sport 7 [CZ]",
-    "Canal+ Sport 8 HD [CZ]",
-    "Canal+ Sport 8 [CZ]",
     "Canal+ Sport HD [CZ]",
     "Canal+ Sport HD [FR]",
     "Canal+ Sport HD [PL]",
@@ -7135,7 +6881,6 @@
     "KBC Вестерн",
     "KBC Видак",
     "KBC Гай Ritchie And Tarantino",
-    "KBC Гармония Животных",
     "KBC Драмаtic",
     "KBC Дух Рока",
     "KBC КиноNeW РУ",
@@ -7182,7 +6927,6 @@
     "KBC-Вестерн",
     "KBC-Видак",
     "KBC-Гай Ritchie And Tarantino",
-    "KBC-Гармония Животных",
     "KBC-Гоблин",
     "KBC-Драмаtic",
     "KBC-Дух Рока",
@@ -8402,16 +8146,12 @@
     "Olsib Конфетка FHD",
     "Olsib Криминальная Одесса",
     "Olsib Криминальная Одесса FHD",
-    "Olsib Легавый",
-    "Olsib Легавый FHD",
     "Olsib Литейный, 4",
     "Olsib Литейный, 4 FHD",
     "Olsib Лихач",
     "Olsib Лихач FHD",
     "Olsib МастерШеф. Битва сезонів UA",
     "Olsib МастерШеф. Битва сезонів UA FHD",
-    "Olsib Меч",
-    "Olsib Меч FHD",
     "Olsib Мини-сериалы",
     "Olsib Мини-сериалы FHD",
     "Olsib Мир Человека",
@@ -9122,8 +8862,6 @@
     "SKY HIGH KID 18+ 4K HDR",
     "SKY HIGH KID 6+ 4K",
     "SKY HIGH KID 6+ 4K HDR",
-    "SKY HIGH LEGENDS",
-    "SKY HIGH LEGENDS HDR",
     "SKY HIGH MAGIC S 4K",
     "SKY HIGH MAGIC S 4K HDR",
     "SKY HIGH MARVEL 4K",
@@ -9837,10 +9575,6 @@
     "SÝN Sport 2 HD",
     "SÝN Sport 3",
     "SÝN Sport 3 HD",
-    "SÝN Sport 4",
-    "SÝN Sport 4 HD",
-    "SÝN Sport 5",
-    "SÝN Sport 5 HD",
     "Sälem, älem!",
     "Sälem, älem! [KZ]",
     "TALIM TV",
@@ -10298,8 +10032,6 @@
     "TV1 [KG]",
     "TV1 [LT]",
     "TV1.KG Bishkek city",
-    "TV1.KG Cinemastan HD [KG]",
-    "TV1.KG Cinemastan [KG]",
     "TV1.KG Бишкек шаары",
     "TV1000",
     "TV1000 Action",
@@ -11020,7 +10752,6 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
-    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
@@ -11028,7 +10759,6 @@
     "VeleS Аниме",
     "VeleS Вестерн",
     "VeleS Гоблин",
-    "VeleS Киноплёнка",
     "VeleS Киносерия",
     "VeleS Комедия",
     "VeleS Криминальный",
@@ -11431,7 +11161,6 @@
     "Yes+ Love [IL]",
     "Your Play!",
     "Z!Channel HD",
-    "Z!Comedy HD",
     "Z!Crime HD",
     "Z!Fantastic HD",
     "Z!Fantasy HD",
@@ -11440,6 +11169,7 @@
     "Z!Serial HD",
     "Z!Sitcom HD",
     "Z!Smile HD",
+    "Z!Thriller HD",
     "Z!Travel HD",
     "ZDF",
     "ZDF HD",
@@ -11755,8 +11485,6 @@
     "Астана ТВ",
     "Астрахань 24",
     "Астрахань 24 HD",
-    "Астрахань Live",
-    "Астрахань Live HD",
     "Асыл Арна",
     "Афонтово",
     "Афонтово (Красноярск)",
@@ -13562,10 +13290,8 @@
     "Симферополь 24 HD",
     "Синий трактор",
     "Синий трактор HD",
-    "Сити Эдем - КиноАзия",
     "Сити Эдем - КиноКлассика",
     "Сити Эдем - КиноМистика",
-    "Сити Эдем - КиноСемья",
     "Сити Эдем - КиноЭкшен",
     "Сказки Зайки",
     "Сказки Зайки HD",
@@ -14000,6 +13726,8 @@
     "Трофей Premium HD",
     "Туапсе 24",
     "Туапсе24",
+    "Тува 24",
+    "Тува 24 HD",
     "Туган Тел",
     "Туган Тел HD",
     "Тумар TV [KG]",
