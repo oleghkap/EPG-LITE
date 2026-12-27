@@ -1,37 +1,17 @@
 {
-  "updated_at": "2026-12-27 17:26:27 МСК",
+  "updated_at": "2026-12-27 17:37:35 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-27 17:26:52 МСК",
+      "updated_at": "2026-12-27 17:37:51 МСК",
       "window": "2026-12-27 — 2026-12-28 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1279,
+      "covered": 1283,
       "by_epgone": 1088,
-      "by_iptvx": 191,
-      "missing_count": 247,
+      "by_iptvx": 195,
+      "missing_count": 243,
       "size_gz_mb": 3.71,
       "missing_channels": [
-        {
-          "title": "Euronews Россия orig",
-          "tvg_id": "2266",
-          "group": "Общие"
-        },
-        {
-          "title": "Euronews Россия",
-          "tvg_id": "2266",
-          "group": "Общие"
-        },
-        {
-          "title": "RTVi HD orig",
-          "tvg_id": "2401",
-          "group": "Общие"
-        },
-        {
-          "title": "RTVi HD",
-          "tvg_id": "2401",
-          "group": "Общие"
-        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
@@ -2171,35 +2151,15 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-27 17:27:34 МСК",
+      "updated_at": "2026-12-27 17:38:17 МСК",
       "window": "2026-12-26 — 2026-12-28 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2024,
+      "covered": 2028,
       "by_epgone": 1552,
-      "by_iptvx": 472,
-      "missing_count": 429,
+      "by_iptvx": 476,
+      "missing_count": 425,
       "size_gz_mb": 7.09,
       "missing_channels": [
-        {
-          "title": "Euronews Россия orig",
-          "tvg_id": "2266",
-          "group": "Общие"
-        },
-        {
-          "title": "Euronews Россия",
-          "tvg_id": "2266",
-          "group": "Общие"
-        },
-        {
-          "title": "RTVi HD orig",
-          "tvg_id": "2401",
-          "group": "Общие"
-        },
-        {
-          "title": "RTVi HD",
-          "tvg_id": "2401",
-          "group": "Общие"
-        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
