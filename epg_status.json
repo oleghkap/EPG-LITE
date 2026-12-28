@@ -1,20 +1,80 @@
 {
-  "updated_at": "2026-12-27 17:37:35 МСК",
+  "updated_at": "2026-12-28 06:01:20 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-27 17:37:51 МСК",
-      "window": "2026-12-27 — 2026-12-28 (2 дн.)",
+      "updated_at": "2026-12-28 06:01:32 МСК",
+      "window": "2026-12-28 — 2026-12-29 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1283,
-      "by_epgone": 1088,
-      "by_iptvx": 195,
-      "missing_count": 243,
-      "size_gz_mb": 3.71,
+      "covered": 1268,
+      "by_epgone": 1107,
+      "by_iptvx": 161,
+      "missing_count": 258,
+      "size_gz_mb": 3.24,
       "missing_channels": [
+        {
+          "title": "BOX Fantasy HD",
+          "tvg_id": "7490",
+          "group": "Кино"
+        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Action HD",
+          "tvg_id": "6253",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Adventure HD",
+          "tvg_id": "7487",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Comedy HD",
+          "tvg_id": "6250",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Family HD",
+          "tvg_id": "6337",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Galaxy HD",
+          "tvg_id": "6254",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Horror HD",
+          "tvg_id": "6255",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Karate HD",
+          "tvg_id": "6248",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Love HD",
+          "tvg_id": "6338",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Russian HD",
+          "tvg_id": "8754",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic Thriller HD",
+          "tvg_id": "6252",
+          "group": "Кино"
+        },
+        {
+          "title": "Magic VHS HD",
+          "tvg_id": "6249",
           "group": "Кино"
         },
         {
@@ -60,11 +120,6 @@
         {
           "title": "PG VHS HD",
           "tvg_id": "5462",
-          "group": "Кино"
-        },
-        {
-          "title": "PG Victory HD",
-          "tvg_id": "4722",
           "group": "Кино"
         },
         {
@@ -138,6 +193,11 @@
           "group": "Кино"
         },
         {
+          "title": "Z!Comedy HD",
+          "tvg_id": "1114",
+          "group": "Кино"
+        },
+        {
           "title": "Z!Detective HD",
           "tvg_id": "8785",
           "group": "Кино"
@@ -173,6 +233,11 @@
           "group": "Кино"
         },
         {
+          "title": "FashionBox HD",
+          "tvg_id": "9097",
+          "group": "Развлекательные"
+        },
+        {
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
@@ -203,14 +268,24 @@
           "group": "Познавательные"
         },
         {
-          "title": "Nano",
-          "tvg_id": "2428",
+          "title": "Про Бизнес",
+          "tvg_id": "2753",
           "group": "Познавательные"
         },
         {
           "title": "Страна ТВ HD",
           "tvg_id": "5369",
           "group": "Познавательные"
+        },
+        {
+          "title": "BOX Be ON Edge HD",
+          "tvg_id": "6852",
+          "group": "Спорт"
+        },
+        {
+          "title": "BOX SR Sport 2 Live HDR",
+          "tvg_id": "9306",
+          "group": "Спорт"
         },
         {
           "title": "Fint Ga 1",
@@ -1308,11 +1383,6 @@
           "group": "Музыка"
         },
         {
-          "title": "SONGTV Россия HD",
-          "tvg_id": "3358",
-          "group": "Музыка"
-        },
-        {
           "title": "Spirit TV HD",
           "tvg_id": "4657",
           "group": "Музыка"
@@ -1360,26 +1430,6 @@
         {
           "title": "Z!Rock HD",
           "tvg_id": "5291",
-          "group": "Музыка"
-        },
-        {
-          "title": "Курай ТВ HD orig",
-          "tvg_id": "2410",
-          "group": "Музыка"
-        },
-        {
-          "title": "Курай ТВ HD",
-          "tvg_id": "2410",
-          "group": "Музыка"
-        },
-        {
-          "title": "Курай ТВ orig",
-          "tvg_id": "2410",
-          "group": "Музыка"
-        },
-        {
-          "title": "Курай ТВ",
-          "tvg_id": "2410",
           "group": "Музыка"
         },
         {
@@ -1513,16 +1563,6 @@
           "group": "Региональные"
         },
         {
-          "title": "Тамыр (Уфа) orig",
-          "tvg_id": "2440",
-          "group": "Региональные"
-        },
-        {
-          "title": "Тамыр (Уфа)",
-          "tvg_id": "2440",
-          "group": "Региональные"
-        },
-        {
           "title": "ТВ7 (Абакан)",
           "tvg_id": "5775",
           "group": "Региональные"
@@ -1595,6 +1635,11 @@
         {
           "title": "Arena Fight HD RS",
           "tvg_id": "9270",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Arena Sport 1×2 HD RS",
+          "tvg_id": "9283",
           "group": "Другие Страны"
         },
         {
@@ -1915,16 +1960,6 @@
         {
           "title": "NRG 91 HD GR",
           "tvg_id": "4650",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Outdoor Channel HD US",
-          "tvg_id": "322",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Outdoor Channel US",
-          "tvg_id": "322",
           "group": "Другие Страны"
         },
         {
@@ -2151,14 +2186,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-27 17:38:17 МСК",
-      "window": "2026-12-26 — 2026-12-28 (3 дн.)",
+      "updated_at": "2026-12-28 06:01:53 МСК",
+      "window": "2026-12-27 — 2026-12-29 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2028,
-      "by_epgone": 1552,
-      "by_iptvx": 476,
-      "missing_count": 425,
-      "size_gz_mb": 7.09,
+      "covered": 2036,
+      "by_epgone": 1590,
+      "by_iptvx": 446,
+      "missing_count": 417,
+      "size_gz_mb": 7.03,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -2208,11 +2243,6 @@
         {
           "title": "PG VHS HD",
           "tvg_id": "5462",
-          "group": "Кино"
-        },
-        {
-          "title": "PG Victory HD",
-          "tvg_id": "4722",
           "group": "Кино"
         },
         {
@@ -2276,6 +2306,11 @@
           "group": "Кино"
         },
         {
+          "title": "Z!Adventure HD",
+          "tvg_id": "8784",
+          "group": "Кино"
+        },
+        {
           "title": "Z!Biography HD",
           "tvg_id": "8821",
           "group": "Кино"
@@ -2288,6 +2323,11 @@
         {
           "title": "Z!Drama HD",
           "tvg_id": "8786",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Family HD",
+          "tvg_id": "8787",
           "group": "Кино"
         },
         {
@@ -2338,11 +2378,6 @@
         {
           "title": "Investigation Discovery",
           "tvg_id": "2507",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Nano",
-          "tvg_id": "2428",
           "group": "Познавательные"
         },
         {
@@ -2644,341 +2679,6 @@
           "title": "Триколор Спорт 5",
           "tvg_id": "4584",
           "group": "Спорт"
-        },
-        {
-          "title": "StrahTV Репка HD",
-          "tvg_id": "8800",
-          "group": "Детские"
-        },
-        {
-          "title": "StrahTV Том и Джерри",
-          "tvg_id": "8828",
-          "group": "Детские"
-        },
-        {
-          "title": "CHD-TV Rock HD",
-          "tvg_id": "11512",
-          "group": "Музыка"
-        },
-        {
-          "title": "Dance TV Mainstream EDM",
-          "tvg_id": "11647",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Concerts HD",
-          "tvg_id": "6279",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Dance HD",
-          "tvg_id": "6275",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Hits HD",
-          "tvg_id": "6272",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Lyrics HD",
-          "tvg_id": "6281",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Retro HD",
-          "tvg_id": "6280",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Rock Covers HD",
-          "tvg_id": "6277",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Rock HD",
-          "tvg_id": "6276",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Russian Hits HD",
-          "tvg_id": "6273",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Russian Rap HD",
-          "tvg_id": "6278",
-          "group": "Музыка"
-        },
-        {
-          "title": "FRESH Sad Music HD",
-          "tvg_id": "6274",
-          "group": "Музыка"
-        },
-        {
-          "title": "Kiss Kiss Italia HD",
-          "tvg_id": "6117",
-          "group": "Музыка"
-        },
-        {
-          "title": "MTV Classic",
-          "tvg_id": "6426",
-          "group": "Музыка"
-        },
-        {
-          "title": "SONGTV Россия HD",
-          "tvg_id": "3358",
-          "group": "Музыка"
-        },
-        {
-          "title": "Spirit TV HD",
-          "tvg_id": "4657",
-          "group": "Музыка"
-        },
-        {
-          "title": "Tviksel Музыка 1 HD",
-          "tvg_id": "6265",
-          "group": "Музыка"
-        },
-        {
-          "title": "Tviksel Музыка 1 International",
-          "tvg_id": "6266",
-          "group": "Музыка"
-        },
-        {
-          "title": "Tviksel Музыка 2 HD",
-          "tvg_id": "6267",
-          "group": "Музыка"
-        },
-        {
-          "title": "Tviksel Музыка 2 International",
-          "tvg_id": "6268",
-          "group": "Музыка"
-        },
-        {
-          "title": "Tviksel Музыка Кино HD",
-          "tvg_id": "6269",
-          "group": "Музыка"
-        },
-        {
-          "title": "Tviksel Музыка Кино International",
-          "tvg_id": "6270",
-          "group": "Музыка"
-        },
-        {
-          "title": "VeleS Магнитофон",
-          "tvg_id": "8808",
-          "group": "Музыка"
-        },
-        {
-          "title": "Z!Music HD",
-          "tvg_id": "5290",
-          "group": "Музыка"
-        },
-        {
-          "title": "Z!Rock HD",
-          "tvg_id": "5291",
-          "group": "Музыка"
-        },
-        {
-          "title": "Курай ТВ HD orig",
-          "tvg_id": "2410",
-          "group": "Музыка"
-        },
-        {
-          "title": "Курай ТВ HD",
-          "tvg_id": "2410",
-          "group": "Музыка"
-        },
-        {
-          "title": "Курай ТВ orig",
-          "tvg_id": "2410",
-          "group": "Музыка"
-        },
-        {
-          "title": "Курай ТВ",
-          "tvg_id": "2410",
-          "group": "Музыка"
-        },
-        {
-          "title": "450 (Самара)",
-          "tvg_id": "88052",
-          "group": "Региональные"
-        },
-        {
-          "title": "Sochi Live HD",
-          "tvg_id": "6035",
-          "group": "Региональные"
-        },
-        {
-          "title": "Аист (Иркутск)",
-          "tvg_id": "5816",
-          "group": "Региональные"
-        },
-        {
-          "title": "Арис 24 HD (Башкортостан)",
-          "tvg_id": "7708",
-          "group": "Региональные"
-        },
-        {
-          "title": "Архыз 24 HD (Черкесск)",
-          "tvg_id": "2157",
-          "group": "Региональные"
-        },
-        {
-          "title": "АТВ Ставрополь",
-          "tvg_id": "5767",
-          "group": "Региональные"
-        },
-        {
-          "title": "Волга (Нижний Новгород) orig",
-          "tvg_id": "2468",
-          "group": "Региональные"
-        },
-        {
-          "title": "Волга (Нижний Новгород)",
-          "tvg_id": "2468",
-          "group": "Региональные"
-        },
-        {
-          "title": "Волга 24 HD (Нижний Новгород)",
-          "tvg_id": "6756",
-          "group": "Региональные"
-        },
-        {
-          "title": "Восток 24 FHD (Владивосток)",
-          "tvg_id": "7705",
-          "group": "Региональные"
-        },
-        {
-          "title": "Губерния (Хабаровск)",
-          "tvg_id": "6751",
-          "group": "Региональные"
-        },
-        {
-          "title": "Енисей (Красноярск)",
-          "tvg_id": "5819",
-          "group": "Региональные"
-        },
-        {
-          "title": "Катунь 24 (Барнаул)",
-          "tvg_id": "5705",
-          "group": "Региональные"
-        },
-        {
-          "title": "Матур ТВ HD (Башкортостан)",
-          "tvg_id": "5765",
-          "group": "Региональные"
-        },
-        {
-          "title": "Мегаполис HD (Югра)",
-          "tvg_id": "9120",
-          "group": "Региональные"
-        },
-        {
-          "title": "ННТВ HD (Нижний Новгород)",
-          "tvg_id": "5706",
-          "group": "Региональные"
-        },
-        {
-          "title": "НСК 49 (Новосибирск)",
-          "tvg_id": "4625",
-          "group": "Региональные"
-        },
-        {
-          "title": "Обком ТВ (Омск)",
-          "tvg_id": "6743",
-          "group": "Региональные"
-        },
-        {
-          "title": "ОТВ (Владивосток)",
-          "tvg_id": "5867",
-          "group": "Региональные"
-        },
-        {
-          "title": "Прима HD (Красноярск)",
-          "tvg_id": "5818",
-          "group": "Региональные"
-        },
-        {
-          "title": "Прима (Красноярск)",
-          "tvg_id": "5818",
-          "group": "Региональные"
-        },
-        {
-          "title": "Радио Хит HD (Орск)",
-          "tvg_id": "6191",
-          "group": "Региональные"
-        },
-        {
-          "title": "Самара ГИС FHD",
-          "tvg_id": "6760",
-          "group": "Региональные"
-        },
-        {
-          "title": "Север HD (Нарьян-Мар)",
-          "tvg_id": "7690",
-          "group": "Региональные"
-        },
-        {
-          "title": "Среда HD (Каспийск)",
-          "tvg_id": "9083",
-          "group": "Региональные"
-        },
-        {
-          "title": "Сургут 1 FHD",
-          "tvg_id": "6792",
-          "group": "Региональные"
-        },
-        {
-          "title": "Тамыр (Уфа) orig",
-          "tvg_id": "2440",
-          "group": "Региональные"
-        },
-        {
-          "title": "Тамыр (Уфа)",
-          "tvg_id": "2440",
-          "group": "Региональные"
-        },
-        {
-          "title": "ТВ7 (Абакан)",
-          "tvg_id": "5775",
-          "group": "Региональные"
-        },
-        {
-          "title": "ТЕО ТВ HD (Москва)",
-          "tvg_id": "6783",
-          "group": "Региональные"
-        },
-        {
-          "title": "Толк HD (Барнаул)",
-          "tvg_id": "2473",
-          "group": "Региональные"
-        },
-        {
-          "title": "Тооку (Якутия)",
-          "tvg_id": "9327",
-          "group": "Региональные"
-        },
-        {
-          "title": "ТРК555 HD (Алушта)",
-          "tvg_id": "6787",
-          "group": "Региональные"
-        },
-        {
-          "title": "Экоспаскоми (Коми)",
-          "tvg_id": "9052",
-          "group": "Региональные"
-        },
-        {
-          "title": "Эхо 24 (Новоуральск)",
-          "tvg_id": "6776",
-          "group": "Региональные"
-        },
-        {
-          "title": "ЯПервый HD (Ярославль)",
-          "tvg_id": "88051",
-          "group": "Региональные"
         },
         {
           "title": "21 Sextury",
@@ -3701,6 +3401,306 @@
           "group": "Взрослые"
         },
         {
+          "title": "StrahTV Репка HD",
+          "tvg_id": "8800",
+          "group": "Детские"
+        },
+        {
+          "title": "StrahTV Том и Джерри",
+          "tvg_id": "8828",
+          "group": "Детские"
+        },
+        {
+          "title": "CHD-TV Rock HD",
+          "tvg_id": "11512",
+          "group": "Музыка"
+        },
+        {
+          "title": "Dance TV Mainstream EDM",
+          "tvg_id": "11647",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Concerts HD",
+          "tvg_id": "6279",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Dance HD",
+          "tvg_id": "6275",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Hits HD",
+          "tvg_id": "6272",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Lyrics HD",
+          "tvg_id": "6281",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Retro HD",
+          "tvg_id": "6280",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Rock Covers HD",
+          "tvg_id": "6277",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Rock HD",
+          "tvg_id": "6276",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Russian Hits HD",
+          "tvg_id": "6273",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Russian Rap HD",
+          "tvg_id": "6278",
+          "group": "Музыка"
+        },
+        {
+          "title": "FRESH Sad Music HD",
+          "tvg_id": "6274",
+          "group": "Музыка"
+        },
+        {
+          "title": "Kiss Kiss Italia HD",
+          "tvg_id": "6117",
+          "group": "Музыка"
+        },
+        {
+          "title": "MTV Classic",
+          "tvg_id": "6426",
+          "group": "Музыка"
+        },
+        {
+          "title": "Spirit TV HD",
+          "tvg_id": "4657",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 1 HD",
+          "tvg_id": "6265",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 1 International",
+          "tvg_id": "6266",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 2 HD",
+          "tvg_id": "6267",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка 2 International",
+          "tvg_id": "6268",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка Кино HD",
+          "tvg_id": "6269",
+          "group": "Музыка"
+        },
+        {
+          "title": "Tviksel Музыка Кино International",
+          "tvg_id": "6270",
+          "group": "Музыка"
+        },
+        {
+          "title": "VeleS Магнитофон",
+          "tvg_id": "8808",
+          "group": "Музыка"
+        },
+        {
+          "title": "Z!Music HD",
+          "tvg_id": "5290",
+          "group": "Музыка"
+        },
+        {
+          "title": "Z!Rock HD",
+          "tvg_id": "5291",
+          "group": "Музыка"
+        },
+        {
+          "title": "450 (Самара)",
+          "tvg_id": "88052",
+          "group": "Региональные"
+        },
+        {
+          "title": "Sochi Live HD",
+          "tvg_id": "6035",
+          "group": "Региональные"
+        },
+        {
+          "title": "Аист (Иркутск)",
+          "tvg_id": "5816",
+          "group": "Региональные"
+        },
+        {
+          "title": "Арис 24 HD (Башкортостан)",
+          "tvg_id": "7708",
+          "group": "Региональные"
+        },
+        {
+          "title": "Архыз 24 HD (Черкесск)",
+          "tvg_id": "2157",
+          "group": "Региональные"
+        },
+        {
+          "title": "АТВ Ставрополь",
+          "tvg_id": "5767",
+          "group": "Региональные"
+        },
+        {
+          "title": "Волга (Нижний Новгород) orig",
+          "tvg_id": "2468",
+          "group": "Региональные"
+        },
+        {
+          "title": "Волга (Нижний Новгород)",
+          "tvg_id": "2468",
+          "group": "Региональные"
+        },
+        {
+          "title": "Волга 24 HD (Нижний Новгород)",
+          "tvg_id": "6756",
+          "group": "Региональные"
+        },
+        {
+          "title": "Восток 24 FHD (Владивосток)",
+          "tvg_id": "7705",
+          "group": "Региональные"
+        },
+        {
+          "title": "Губерния (Хабаровск)",
+          "tvg_id": "6751",
+          "group": "Региональные"
+        },
+        {
+          "title": "Енисей (Красноярск)",
+          "tvg_id": "5819",
+          "group": "Региональные"
+        },
+        {
+          "title": "Катунь 24 (Барнаул)",
+          "tvg_id": "5705",
+          "group": "Региональные"
+        },
+        {
+          "title": "Матур ТВ HD (Башкортостан)",
+          "tvg_id": "5765",
+          "group": "Региональные"
+        },
+        {
+          "title": "Мегаполис HD (Югра)",
+          "tvg_id": "9120",
+          "group": "Региональные"
+        },
+        {
+          "title": "ННТВ HD (Нижний Новгород)",
+          "tvg_id": "5706",
+          "group": "Региональные"
+        },
+        {
+          "title": "НСК 49 (Новосибирск)",
+          "tvg_id": "4625",
+          "group": "Региональные"
+        },
+        {
+          "title": "Обком ТВ (Омск)",
+          "tvg_id": "6743",
+          "group": "Региональные"
+        },
+        {
+          "title": "ОТВ (Владивосток)",
+          "tvg_id": "5867",
+          "group": "Региональные"
+        },
+        {
+          "title": "Прима HD (Красноярск)",
+          "tvg_id": "5818",
+          "group": "Региональные"
+        },
+        {
+          "title": "Прима (Красноярск)",
+          "tvg_id": "5818",
+          "group": "Региональные"
+        },
+        {
+          "title": "Радио Хит HD (Орск)",
+          "tvg_id": "6191",
+          "group": "Региональные"
+        },
+        {
+          "title": "Самара ГИС FHD",
+          "tvg_id": "6760",
+          "group": "Региональные"
+        },
+        {
+          "title": "Север HD (Нарьян-Мар)",
+          "tvg_id": "7690",
+          "group": "Региональные"
+        },
+        {
+          "title": "Среда HD (Каспийск)",
+          "tvg_id": "9083",
+          "group": "Региональные"
+        },
+        {
+          "title": "Сургут 1 FHD",
+          "tvg_id": "6792",
+          "group": "Региональные"
+        },
+        {
+          "title": "ТВ7 (Абакан)",
+          "tvg_id": "5775",
+          "group": "Региональные"
+        },
+        {
+          "title": "ТЕО ТВ HD (Москва)",
+          "tvg_id": "6783",
+          "group": "Региональные"
+        },
+        {
+          "title": "Толк HD (Барнаул)",
+          "tvg_id": "2473",
+          "group": "Региональные"
+        },
+        {
+          "title": "Тооку (Якутия)",
+          "tvg_id": "9327",
+          "group": "Региональные"
+        },
+        {
+          "title": "ТРК555 HD (Алушта)",
+          "tvg_id": "6787",
+          "group": "Региональные"
+        },
+        {
+          "title": "Экоспаскоми (Коми)",
+          "tvg_id": "9052",
+          "group": "Региональные"
+        },
+        {
+          "title": "Эхо 24 (Новоуральск)",
+          "tvg_id": "6776",
+          "group": "Региональные"
+        },
+        {
+          "title": "ЯПервый HD (Ярославль)",
+          "tvg_id": "88051",
+          "group": "Региональные"
+        },
+        {
           "title": "100% News UA",
           "tvg_id": "103",
           "group": "Другие Страны"
@@ -3733,6 +3733,11 @@
         {
           "title": "Arena Fight HD RS",
           "tvg_id": "9270",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Arena Sport 1×2 HD RS",
+          "tvg_id": "9283",
           "group": "Другие Страны"
         },
         {
@@ -4053,16 +4058,6 @@
         {
           "title": "NRG 91 HD GR",
           "tvg_id": "4650",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Outdoor Channel HD US",
-          "tvg_id": "322",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Outdoor Channel US",
-          "tvg_id": "322",
           "group": "Другие Страны"
         },
         {
@@ -4553,6 +4548,7 @@
     "6 соток HD",
     "6ТВ",
     "6ТВ (Хабаровск)",
+    "7 TV [MD]",
     "7 ТВ",
     "7 канал (Казахстан)",
     "7 канал (Красноярск)",
@@ -4563,6 +4559,7 @@
     "77TV [KZ]",
     "78",
     "78 (Санкт Петербург)",
+    "7TV [MD]",
     "7ТВ",
     "8 канал",
     "8 канал (Владивосток)",
@@ -4619,6 +4616,8 @@
     "ACC Network [US]",
     "AIVA",
     "AIVA HD",
+    "AIVA TV",
+    "AIVA TV HD",
     "ALO-TV HD [EE]",
     "ALO-TV [EE]",
     "AMC",
@@ -4662,6 +4661,11 @@
     "AXN [PL]",
     "Abai TV",
     "Abai TV [KZ]",
+    "Acasa Gold",
+    "Acasa Gold HD",
+    "Acasă Gold",
+    "Acasă Gold HD",
+    "Acasă Gold [RO]",
     "Action Prime HD",
     "Active Family HD [PL]",
     "Active Family [PL]",
@@ -4677,7 +4681,13 @@
     "Ale Kino+",
     "Ale Kino+ HD",
     "Ale Kino+ [PL]",
+    "Alfa Omega",
+    "Alfa Omega HD",
+    "Alfa Omega TV",
+    "Alfa Omega TV HD",
+    "Alfa Omega TV [RO]",
     "Almaty TV",
+    "Almaty TV [KZ]",
     "Altai",
     "Altai [KZ]",
     "Amedia 1",
@@ -4704,6 +4714,15 @@
     "Anime TV HD",
     "Antena 1 HD [RO]",
     "Antena 1 [RO]",
+    "Antena 3 CNN",
+    "Antena 3 CNN HD",
+    "Antena 3 CNN [RO]",
+    "Antena International",
+    "Antena International HD",
+    "Antena International [RO]",
+    "Antena Stars",
+    "Antena Stars HD",
+    "Antena Stars [RO]",
     "Aquarium 4K",
     "Aquarium UHD",
     "Aquarium UltraHD",
@@ -4781,6 +4800,8 @@
     "Arirang HD",
     "Armenia 1",
     "Armenia 2",
+    "Armenia TV HD",
+    "Armenia TV [AM]",
     "Arte HD",
     "Astana",
     "Astana TV",
@@ -5561,6 +5582,7 @@
     "CNL (Сибирь)",
     "CNL Европа",
     "CNN International",
+    "CNN International Europe",
     "CNN International HD",
     "CNN TÜRK",
     "CNN TÜRK HD",
@@ -5725,6 +5747,7 @@
     "Cinema Legend HD",
     "Cinema Megahit HD",
     "Cinema Prime HD",
+    "Cinema UHD",
     "Cinema [BY]",
     "Cinemax",
     "Cinemax 2",
@@ -5817,6 +5840,9 @@
     "Cosmote Sport 7 [GR]",
     "Cosmote Sport 8 [GR]",
     "Cosmote Sport 9 [GR]",
+    "Credo TV",
+    "Credo TV HD",
+    "Credo TV [RO]",
     "CricBuzz",
     "CricBuzz HD",
     "Crime + Investigation [PL]",
@@ -5976,8 +6002,19 @@
     "Diema Sport 3 [BG]",
     "Diema Sport HD [BG]",
     "Diema Sport [BG]",
+    "Digi 24",
+    "Digi 24 HD",
+    "Digi 24 [RO]",
     "Digi 4K",
     "Digi 4K [RO]",
+    "Digi Animal World",
+    "Digi Animal World HD",
+    "Digi Animal World [RO]",
+    "Digi Life",
+    "Digi Life HD",
+    "Digi Life [RO]",
+    "Digi24",
+    "Digi24 HD",
     "Digital Desire",
     "Digital Desire HD",
     "Disco Polo Music",
@@ -6028,10 +6065,17 @@
     "Dream Türk [TR]",
     "Drive",
     "Drive HD",
+    "Duck",
+    "Duck HD",
+    "Duck Plus",
     "Duck TV",
     "Duck TV HD",
     "Duck TV Plus",
     "Duck TV Plus HD",
+    "DuckTV",
+    "DuckTV HD",
+    "DuckTV Plus",
+    "DuckTV Plus HD",
     "Dunyo",
     "Dunyo HD",
     "Dunyo [UZ]",
@@ -6210,6 +6254,7 @@
     "Eska TV Extra",
     "Eska TV Extra HD",
     "Eska TV HD",
+    "Esti",
     "Etaplius TV",
     "Etaplius TV HD",
     "Etaplius TV [LV]",
@@ -6223,8 +6268,14 @@
     "EuroNews",
     "Eurochannel",
     "Euronews (английский)",
+    "Euronews Moldova",
+    "Euronews Romania",
+    "Euronews Romania HD",
     "Euronews [EN]",
+    "Euronews [MD]",
+    "Euronews [RO]",
     "Euronews [RU]",
+    "Euronews Россия",
     "Europa Plus TV",
     "Europa Plus TV HD",
     "Europe 2 Pop TV HD [FR]",
@@ -6339,6 +6390,10 @@
     "FastFun Box",
     "FastFun Box HD",
     "FastFunBox HD",
+    "Favorit HD",
+    "Favorit TV",
+    "Favorit TV HD",
+    "Favorit TV [RO]",
     "Fenerbahçe TV",
     "Fenerbahçe TV HD",
     "Festival 4K",
@@ -6474,9 +6529,11 @@
     "France 24 En",
     "France 24 Eng",
     "France 24 English",
-    "France 24 Fr",
     "France 24 Francais",
+    "France 24 Francais HD",
     "France 24 HD",
+    "France 24 HD [FR]",
+    "France 24 [FR]",
     "FreeDOM",
     "FreeДОМ",
     "FreeДОМ [UA]",
@@ -6532,6 +6589,8 @@
     "GL Hostage",
     "GL Island",
     "GL Motivation",
+    "GL Naked and Funny",
+    "GL Naked and Funny (Голые и cмешные)",
     "GL Naked&Funny",
     "GL Psycho",
     "GL Series",
@@ -6548,6 +6607,7 @@
     "GNC Европа",
     "Gags Network",
     "Gags Network HD",
+    "Galaxy HD",
     "Galaxy TV",
     "Galaxy-TV",
     "Gametoon",
@@ -6841,6 +6901,7 @@
     "KBC Вестерн",
     "KBC Видак",
     "KBC Гай Ritchie And Tarantino",
+    "KBC Гармония Животных",
     "KBC Драмаtic",
     "KBC Дух Рока",
     "KBC КиноNeW РУ",
@@ -6887,6 +6948,7 @@
     "KBC-Вестерн",
     "KBC-Видак",
     "KBC-Гай Ritchie And Tarantino",
+    "KBC-Гармония Животных",
     "KBC-Гоблин",
     "KBC-Драмаtic",
     "KBC-Дух Рока",
@@ -7163,6 +7225,7 @@
     "Liberty Pixar 4K",
     "Liberty Pixar FHD",
     "Liberty Pixar HD",
+    "Liberty Plankton FHD",
     "Liberty South Park",
     "Liberty South Park 4K",
     "Liberty South Park HD",
@@ -7224,6 +7287,7 @@
     "Liberty Куб 4K",
     "Liberty Легенда",
     "Liberty Легенда 4K",
+    "Liberty Марвел FHD",
     "Liberty Медивал",
     "Liberty Медивал 4K",
     "Liberty Мелодрамы",
@@ -7249,6 +7313,7 @@
     "Liberty Наука HD",
     "Liberty Оскар 4K",
     "Liberty Оскар 4K HDR",
+    "Liberty Пиксар FHD",
     "Liberty Планета360 4K",
     "Liberty Планета360 FHD",
     "Liberty Планета360 HD",
@@ -7295,6 +7360,7 @@
     "Liberty Эротика 4K",
     "Liberty Эротика FHD",
     "Liberty Эротика HD",
+    "Liberty Южный Парк",
     "Lietuvos rytas TV",
     "Lietuvos rytas televizija",
     "Lietuvos ryto TV",
@@ -7518,6 +7584,7 @@
     "Magic VHS",
     "Magnat",
     "Magnat HD",
+    "Maidan",
     "Maincast",
     "Maincast HD",
     "Maincast Sport",
@@ -7582,8 +7649,13 @@
     "Mixtape [PL]",
     "Moldova 1",
     "Moldova 1 HD",
+    "Moldova 1 [MD]",
     "Moldova 2",
     "Moldova 2 HD",
+    "Moldova 2 [MD]",
+    "Moldova TV",
+    "Moldova TV HD",
+    "Moldova TV [RO]",
     "Mooz",
     "Mooz Dance",
     "Mooz Dance HD",
@@ -7769,6 +7841,10 @@
     "Nat Geo Wild HD",
     "Nat Geo Wild СНГ",
     "Nat Geo Wild СНГ HD",
+    "National 24 Plus",
+    "National 24 Plus HD",
+    "National 24 Plus [RO]",
+    "National 24+",
     "National Geographic",
     "National Geographic (Украина, Литва, СНГ)",
     "National Geographic Baltic",
@@ -7889,6 +7965,8 @@
     "Nu.ART TV HD",
     "Nuta TV",
     "Nuta.TV",
+    "O2TV",
+    "O2TV HD",
     "ONE",
     "ONE HD",
     "ONE [IL]",
@@ -8106,12 +8184,16 @@
     "Olsib Конфетка FHD",
     "Olsib Криминальная Одесса",
     "Olsib Криминальная Одесса FHD",
+    "Olsib Легавый",
+    "Olsib Легавый FHD",
     "Olsib Литейный, 4",
     "Olsib Литейный, 4 FHD",
     "Olsib Лихач",
     "Olsib Лихач FHD",
     "Olsib МастерШеф. Битва сезонів UA",
     "Olsib МастерШеф. Битва сезонів UA FHD",
+    "Olsib Меч",
+    "Olsib Меч FHD",
     "Olsib Мини-сериалы",
     "Olsib Мини-сериалы FHD",
     "Olsib Мир Человека",
@@ -8575,6 +8657,9 @@
     "Real Madrid TV HD",
     "Real Time HD [IT]",
     "Real Time [IT]",
+    "Realitatea Plus",
+    "Realitatea Plus HD",
+    "Realitatea Plus [RO]",
     "Reality Kings",
     "Reality Kings HD",
     "Rebel",
@@ -8822,6 +8907,8 @@
     "SKY HIGH KID 18+ 4K HDR",
     "SKY HIGH KID 6+ 4K",
     "SKY HIGH KID 6+ 4K HDR",
+    "SKY HIGH LEGENDS",
+    "SKY HIGH LEGENDS HDR",
     "SKY HIGH MAGIC S 4K",
     "SKY HIGH MAGIC S 4K HDR",
     "SKY HIGH MARVEL 4K",
@@ -8944,6 +9031,7 @@
     "STV Pirmā! HD",
     "STV Pirmā! [LV]",
     "STVR Šport [SK]",
+    "Saga HD",
     "Saga TV",
     "Saga TV HD",
     "Salem Alem",
@@ -9582,6 +9670,8 @@
     "TEAM Comedy Club",
     "TEAM Comedy Club HD",
     "TEAM Comedy HD",
+    "TEAM CrimMind",
+    "TEAM CrimMind HD",
     "TEAM Crime24",
     "TEAM Crime24 HD",
     "TEAM CrimeEmpire",
@@ -9992,6 +10082,8 @@
     "TV1 [KG]",
     "TV1 [LT]",
     "TV1.KG Bishkek city",
+    "TV1.KG Cinemastan HD [KG]",
+    "TV1.KG Cinemastan [KG]",
     "TV1.KG Бишкек шаары",
     "TV1000",
     "TV1000 Action",
@@ -10227,6 +10319,8 @@
     "TVP World [PL]",
     "TVP [PL]",
     "TVPlay 6 Кадров",
+    "TVPlay Anime",
+    "TVPlay Anime HD",
     "TVPlay DCComics HD",
     "TVPlay GameZone",
     "TVPlay Indian Cinema",
@@ -10240,6 +10334,7 @@
     "TVPlay ZOMBIE",
     "TVPlay Авторский перевод",
     "TVPlay Альф",
+    "TVPlay Аниме",
     "TVPlay Аниме HD",
     "TVPlay Балабанов",
     "TVPlay Баффи HD",
@@ -10291,6 +10386,9 @@
     "TVPlay Элен и ребята",
     "TVPlay Юмор",
     "TVR International",
+    "TVR Moldova",
+    "TVR Moldova HD",
+    "TVR Moldova [MD]",
     "TVR Sport",
     "TVR Sport HD",
     "TVR Sport [RO]",
@@ -10300,6 +10398,9 @@
     "TVR2",
     "TVR2 HD",
     "TVR2 [RO]",
+    "TVR3",
+    "TVR3 HD",
+    "TVR3 [RO]",
     "TVRi",
     "TVRi HD",
     "TVRi [RO]",
@@ -10418,6 +10519,11 @@
     "Tring Sport 2 [AL]",
     "Tring Sport 3 HD [AL]",
     "Tring Sport 3 [AL]",
+    "Trinitas",
+    "Trinitas HD",
+    "Trinitas TV",
+    "Trinitas TV HD",
+    "Trinitas TV [RO]",
     "Trwam",
     "Turkistan",
     "Turkistan [KZ]",
@@ -10500,9 +10606,13 @@
     "UA:Чернигов",
     "UA:Чернігів",
     "UATV",
+    "UDAR TV",
+    "UDAR TV HD",
     "UFC",
     "UFC HD",
     "UFC ТВ",
+    "UPL ТВ",
+    "UPL ТВ HD",
     "UPL.TV",
     "UPL.TV HD",
     "URAL1",
@@ -10634,6 +10744,8 @@
     "VF Маски Шоу",
     "VF Мосфильм",
     "VF Музыка",
+    "VF Музыкальный Новый год",
+    "VF Музыкальный Новый год!",
     "VF Мультфильмы СССР",
     "VF Мыльные оперы",
     "VF Наша Раша",
@@ -10648,6 +10760,8 @@
     "VF Привет из 90х",
     "VF Реальные пацаны",
     "VF Рижская киностудия",
+    "VF Рыбалка",
+    "VF Рыбалка HD",
     "VF С новым Годом!",
     "VF СашаТаня",
     "VF Сваты",
@@ -10712,6 +10826,7 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
+    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
@@ -10719,6 +10834,7 @@
     "VeleS Аниме",
     "VeleS Вестерн",
     "VeleS Гоблин",
+    "VeleS Киноплёнка",
     "VeleS Киносерия",
     "VeleS Комедия",
     "VeleS Криминальный",
@@ -10990,7 +11106,10 @@
     "Wydarzenia 24",
     "Wydarzenia 24 HD",
     "Wydarzenia 24 [PL]",
-    "XITE HD [NL]",
+    "XITE",
+    "XITE HD",
+    "XITE TV",
+    "XITE TV HD",
     "XITE [NL]",
     "XXL",
     "XXL HD",
@@ -11241,8 +11360,6 @@
     "daCiebie.tv HD",
     "dlaCiebie.tv",
     "dlaCiebie.tv [PL]",
-    "ducktv",
-    "ducktv plus",
     "eQtv",
     "eQtv HD",
     "iConcerts",
@@ -11404,6 +11521,7 @@
     "Алмазный край",
     "Алмазный край HD",
     "Алматы",
+    "Алматы ТВ",
     "Амурское областное телевидение",
     "АнТВ",
     "Анекдот ТВ",
@@ -11428,6 +11546,7 @@
     "Армения ТВ HD",
     "Армія ТБ",
     "Армія ТБ HD",
+    "Армія ТВ",
     "Арсенал",
     "Арсенал HD",
     "Арсенал ТВ",
@@ -11558,6 +11677,8 @@
     "Брянская Губерния HD",
     "БубОККО",
     "БубОККО ТВ HD",
+    "БубОкко TV",
+    "БубОкко TV HD",
     "БубОкко ТВ",
     "Буг ТВ",
     "Буг-ТВ",
@@ -11774,6 +11895,7 @@
     "Еспресо HD",
     "Еспресо TV",
     "Еспресо TV HD",
+    "Етно HD",
     "Етно канал",
     "Етно канал HD",
     "ЖВЛ+ HD",
@@ -11807,6 +11929,8 @@
     "Загублений світ+ HD",
     "Закон ТБ",
     "Закон ТБ HD",
+    "Закон ТВ",
+    "Закон ТВ HD",
     "Зал 01 (Триколор)",
     "Зал 02 (Триколор)",
     "Зал 03 (Триколор)",
@@ -11880,6 +12004,8 @@
     "Знаєм 24",
     "Знаєм 24 HD",
     "Зоо ТВ",
+    "Зоопарк",
+    "Зоопарк HD",
     "Зоосвіт",
     "Зоосвіт HD",
     "ИКС ТВ",
@@ -11954,6 +12080,8 @@
     "Кавказ 24 HD",
     "КазСпорт",
     "Казахстан",
+    "Калейдоскоп TV",
+    "Калейдоскоп TV HD",
     "Калейдоскоп ТВ",
     "Калейдоскоп ТВ HD",
     "Камеди",
@@ -12007,7 +12135,9 @@
     "Кинеко",
     "Кинеко HD",
     "Кино 1",
+    "Кино 1 International",
     "Кино 18+",
+    "Кино 18+ International",
     "Кино 2",
     "Кино UHD",
     "Кино Ultra HD",
@@ -12019,10 +12149,13 @@
     "Кино ТВ HD (+7)",
     "Кино и Жизнь",
     "Кино и Жизнь HD",
+    "Кино24",
     "КиноБоевик HD [KZ]",
     "КиноБоевик [KZ]",
     "КиноКульт",
     "КиноКульт HD",
+    "КиноЛивинг",
+    "КиноЛивинг HD",
     "КиноМикс",
     "КиноМикс HD",
     "КиноМикс HD International",
@@ -12046,6 +12179,42 @@
     "Кинодрама HD [KZ]",
     "Кинодрама [KZ]",
     "Киножелезо",
+    "Кинозал 1 (Триколор)",
+    "Кинозал 10 (Триколор)",
+    "Кинозал 11 (Триколор)",
+    "Кинозал 12 (Триколор)",
+    "Кинозал 13 (Триколор)",
+    "Кинозал 14 (Триколор)",
+    "Кинозал 15 (Триколор)",
+    "Кинозал 16 (Триколор)",
+    "Кинозал 17 (Триколор)",
+    "Кинозал 18 (Триколор)",
+    "Кинозал 19 (Триколор)",
+    "Кинозал 2 (Триколор)",
+    "Кинозал 20 (Триколор)",
+    "Кинозал 21 (Триколор)",
+    "Кинозал 22 (Триколор)",
+    "Кинозал 23 (Триколор)",
+    "Кинозал 24 (Триколор)",
+    "Кинозал 25 (Триколор)",
+    "Кинозал 26 (Триколор)",
+    "Кинозал 27 (Триколор)",
+    "Кинозал 28 (Триколор)",
+    "Кинозал 29 (Триколор)",
+    "Кинозал 3 (Триколор)",
+    "Кинозал 30 (Триколор)",
+    "Кинозал 31 (Триколор)",
+    "Кинозал 32 (Триколор)",
+    "Кинозал 33 (Триколор)",
+    "Кинозал 35 (Триколор)",
+    "Кинозал 36 (Триколор)",
+    "Кинозал 37 (Триколор)",
+    "Кинозал 4 (Триколор)",
+    "Кинозал 5 (Триколор)",
+    "Кинозал 6 (Триколор)",
+    "Кинозал 7 (Триколор)",
+    "Кинозал 8 (Триколор)",
+    "Кинозал 9 (Триколор)",
     "Кинокнига",
     "Кинокнига HD",
     "Кинокомедия",
@@ -12100,6 +12269,8 @@
     "Клюква ТВ HD",
     "Ключ",
     "Ключ HD",
+    "Ключ ТВ",
+    "Ключ ТВ HD",
     "Кнопка",
     "Кнопка HD",
     "Колыма+",
@@ -12108,6 +12279,7 @@
     "Комедийное HD",
     "Комедийное SD",
     "Комедия",
+    "Комедия (ВГТРК)",
     "Комедия HD",
     "Компас ТВ",
     "Компас ТВ HD",
@@ -12160,6 +12332,9 @@
     "Кунел ТВ (Татарстан)",
     "Курай",
     "Курай TV",
+    "Курай TV HD",
+    "Курай ТВ",
+    "Курай ТВ HD",
     "Кус-кус",
     "Кус-кус HD",
     "Кухня ТВ",
@@ -12167,6 +12342,8 @@
     "Кіно та Серіали",
     "Кіно та Серіали HD",
     "Кіно та Серіали+ HD",
+    "КіноКазка",
+    "КіноКазка HD",
     "Көктем",
     "Көктем [KZ]",
     "Көкше",
@@ -12251,7 +12428,7 @@
     "Магия кухни",
     "Магия кухни HD",
     "Маданият тарах Тыл",
-    "Майдан",
+    "Майдан (Татарстан)",
     "Майкопское Телевидение",
     "Малыш",
     "Мама",
@@ -12324,6 +12501,7 @@
     "Ми - Україна+ HD",
     "МиГ ТВ",
     "Миллет",
+    "Миллет (Крым)",
     "Миллет HD",
     "Министерство идей",
     "Министерство идей HD",
@@ -12366,6 +12544,10 @@
     "Москва 24 HD",
     "Москва-24",
     "Москва. Доверие",
+    "Мосфильм (+2)",
+    "Мосфильм (+4)",
+    "Мосфильм Int",
+    "Мосфильм International",
     "Мосфильм. Золотая коллекция",
     "Мосфильм. Золотая коллекция (+2)",
     "Мосфильм. Золотая коллекция (+4)",
@@ -12805,6 +12987,7 @@
     "Перпетуум Мобиле HD",
     "Перший",
     "Перший Західний",
+    "Перший Західний (Львів)",
     "Перший автомобільний",
     "Пес",
     "Пес HD",
@@ -12919,7 +13102,9 @@
     "РАІ (Ивано-Франковск)",
     "РБК",
     "РБК HD",
+    "РБК ТВ",
     "РГВК (Дагестан)",
+    "РЕН ТВ UHD",
     "РЖД",
     "РЖД HD",
     "РЖД ТВ",
@@ -13257,6 +13442,8 @@
     "Сказки Зайки HD",
     "СкиФ (Витебск)",
     "СкиФ-Витебск",
+    "Смайлик",
+    "Смайлик HD",
     "Смайлик ТВ",
     "Смайлик ТВ HD",
     "Смотрим 100% Горького",
@@ -13350,6 +13537,7 @@
     "Старт Баскет HD",
     "Старт Триумф",
     "Старт Триумф HD",
+    "Страна FM",
     "Страна ФМ",
     "Страшное HD",
     "Страшное-HD",
@@ -13416,7 +13604,10 @@
     "Т24 HD",
     "ТБН Россия",
     "ТБН Россия HD",
+    "ТВ 21",
+    "ТВ 21 HD",
     "ТВ XXI",
+    "ТВ XXI HD",
     "ТВ Минск",
     "ТВ Мінск",
     "ТВ ПМР",
@@ -13579,6 +13770,7 @@
     "Такт",
     "Такт HD",
     "Тамыр",
+    "Тамыр (Уфа)",
     "Тамыр HD",
     "Тарарам!",
     "Тарарам! HD",
@@ -13613,6 +13805,7 @@
     "Телеканал 360",
     "Телеканал 86",
     "Телеканал 86 Сургут",
+    "Телеканал Радио Страна FM",
     "Телеканал Радио Страна ФМ",
     "Телеканал Футбол",
     "Телеканал Футбол HD",
@@ -13662,6 +13855,7 @@
     "Тольятти 24 HD",
     "Томское время",
     "Томское время HD",
+    "Тонус",
     "Тонус ТВ",
     "Тооку",
     "Тооку HD",
@@ -13684,6 +13878,7 @@
     "Трофей HD",
     "Трофей Premium",
     "Трофей Premium HD",
+    "Трофей [UA]",
     "Туапсе 24",
     "Туапсе24",
     "Тува 24",
@@ -13694,6 +13889,7 @@
     "Тумар [KG]",
     "Туран ТВ",
     "Туран ТВ HD",
+    "Туран ТВ [KZ]",
     "Туркестан",
     "Тюменское время",
     "Тюменское время HD",
@@ -13757,6 +13953,7 @@
     "Феникс",
     "Феникс (Усолье)",
     "Феникс (Усолье-Сибирское)",
+    "Феникс плюс Кино",
     "Феникс+ Кино",
     "Феникс+ Кино HD",
     "Феникс+Кино",
@@ -13804,6 +14001,7 @@
     "ЦТВ",
     "Центр (Красноярск)",
     "Центр Красноярск",
+    "Центральное ТВ",
     "Центральное телевидение",
     "Центральный канал",
     "Чаваш ЕН",
