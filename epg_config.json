@@ -146,6 +146,14 @@
     "RTVi HD": [
       "RTVI [EU]",
       "RTVi Европа"
+    ],
+    "GNC HD": [
+      "GNC [EU]",
+      "GNC Европа"
+    ],
+    "Investigation Discovery": [
+      "ID Investigation Discovery EU",
+      "ID Investigation Discovery Европа"
     ]
   },
   "time_shifts": {
