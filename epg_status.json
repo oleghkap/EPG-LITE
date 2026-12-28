@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-28 13:47:18 МСК",
+  "updated_at": "2026-12-28 16:00:07 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-28 13:47:45 МСК",
+      "updated_at": "2026-12-28 16:00:24 МСК",
       "window": "2026-12-28 — 2026-12-29 (2 дн.)",
       "total_ref": 1526,
       "covered": 1289,
       "by_epgone": 1108,
       "by_iptvx": 181,
       "missing_count": 237,
-      "size_gz_mb": 3.81,
+      "size_gz_mb": 3.84,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -1418,11 +1418,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Arena Sport 1×2 HD RS",
-          "tvg_id": "9283",
-          "group": "Другие Страны"
-        },
-        {
           "title": "AXS TV HD US",
           "tvg_id": "8340",
           "group": "Другие Страны"
@@ -1966,14 +1961,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-28 13:48:32 МСК",
+      "updated_at": "2026-12-28 16:00:52 МСК",
       "window": "2026-12-27 — 2026-12-29 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2064,
+      "covered": 2065,
       "by_epgone": 1589,
-      "by_iptvx": 475,
-      "missing_count": 389,
-      "size_gz_mb": 7.67,
+      "by_iptvx": 476,
+      "missing_count": 388,
+      "size_gz_mb": 7.72,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -3373,11 +3368,6 @@
         {
           "title": "Arena Fight HD RS",
           "tvg_id": "9270",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Arena Sport 1×2 HD RS",
-          "tvg_id": "9283",
           "group": "Другие Страны"
         },
         {
@@ -7250,7 +7240,10 @@
     "Megogo Футбол 2 HD",
     "Megogo Футбол 3",
     "Megogo Футбол 3 HD",
+    "Megogo Футбол 5",
+    "Megogo Футбол 5 HD",
     "Megogo Футбол Другий",
+    "Megogo Футбол П'ятий",
     "Megogo Футбол Перший",
     "Megogo Футбол Третій",
     "Melody HD [FR]",
@@ -7936,6 +7929,8 @@
     "Planeta 4K [BG]",
     "Planeta Folk HD [BG]",
     "Planeta Folk [BG]",
+    "Planeta HD (Болгария)",
+    "Planeta HD [BG]",
     "Planeta UltraHD 4K [BG]",
     "Planete+ HD [PL]",
     "Planete+ [PL]",
@@ -8215,8 +8210,11 @@
     "RT Д HD",
     "RT Д [EN]",
     "RT Д Русский",
+    "RTG",
+    "RTG HD",
     "RTG Int",
     "RTG International",
+    "RTG TV",
     "RTG Международный",
     "RTL",
     "RTL 2",
@@ -11168,6 +11166,7 @@
     "БСТ",
     "БСТ (Братск)",
     "БСТ 24 (Братск)",
+    "БТВ [MD]",
     "Баластан",
     "Балашиха ТВ",
     "Балашиха ТВ HD",
@@ -11225,6 +11224,8 @@
     "Белорецкое ТВ",
     "Белсат",
     "Белсат ТВ",
+    "Бендерское ТВ",
+    "Бенедерское телевидение",
     "Бери и Делай",
     "Бери и Делай HD",
     "Бигуди",
@@ -12567,6 +12568,8 @@
     "Пингвин Лоло",
     "Пингвин Лоло HD",
     "Планета HD",
+    "Планета HD [BG]",
+    "Планета ТВ [BG]",
     "Плюс Минус 16",
     "Плюс Плюс",
     "ПлюсПлюс",
