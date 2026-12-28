@@ -1,120 +1,20 @@
 {
-  "updated_at": "2026-12-28 12:08:15 МСК",
+  "updated_at": "2026-12-28 13:24:54 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-28 12:08:24 МСК",
+      "updated_at": "2026-12-28 13:25:08 МСК",
       "window": "2026-12-28 — 2026-12-29 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1213,
-      "by_epgone": 0,
-      "by_iptvx": 1213,
-      "missing_count": 313,
-      "size_gz_mb": 3.94,
+      "covered": 1289,
+      "by_epgone": 1108,
+      "by_iptvx": 181,
+      "missing_count": 237,
+      "size_gz_mb": 3.81,
       "missing_channels": [
-        {
-          "title": "National Geographic Wild FHD",
-          "tvg_id": "223",
-          "group": "Мой Выбор"
-        },
-        {
-          "title": "ТВ Центр +8",
-          "tvg_id": "3039",
-          "group": "Общие"
-        },
-        {
-          "title": "НТВ +8",
-          "tvg_id": "3029",
-          "group": "Общие"
-        },
-        {
-          "title": "Deutsche Welle Russian",
-          "tvg_id": "11750",
-          "group": "Общие"
-        },
-        {
-          "title": "Россия 24 +2",
-          "tvg_id": "2975",
-          "group": "Общие"
-        },
-        {
-          "title": "Россия 24 +4",
-          "tvg_id": "88036",
-          "group": "Общие"
-        },
-        {
-          "title": "BCU Reality OLD",
-          "tvg_id": "6067",
-          "group": "Кино"
-        },
-        {
-          "title": "BCU Survival OLD",
-          "tvg_id": "6164",
-          "group": "Кино"
-        },
-        {
-          "title": "CineMan Мелодрама",
-          "tvg_id": "4686",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus Comedy",
-          "tvg_id": "6136",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus History",
-          "tvg_id": "6392",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus Holiday",
-          "tvg_id": "7994",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus Inquest",
-          "tvg_id": "6137",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus Marvel",
-          "tvg_id": "6007",
-          "group": "Кино"
-        },
-        {
-          "title": "Eye Oscar HD",
-          "tvg_id": "6208",
-          "group": "Кино"
-        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
-          "group": "Кино"
-        },
-        {
-          "title": "Liberty Фантастика FHD",
-          "tvg_id": "6856",
-          "group": "Кино"
-        },
-        {
-          "title": "MYTV",
-          "tvg_id": "104",
-          "group": "Кино"
-        },
-        {
-          "title": "MYTV 2",
-          "tvg_id": "105",
-          "group": "Кино"
-        },
-        {
-          "title": "MYTV 3",
-          "tvg_id": "106",
-          "group": "Кино"
-        },
-        {
-          "title": "MYTV HIT",
-          "tvg_id": "107",
           "group": "Кино"
         },
         {
@@ -163,28 +63,8 @@
           "group": "Кино"
         },
         {
-          "title": "PG Victory HD",
-          "tvg_id": "4722",
-          "group": "Кино"
-        },
-        {
           "title": "PG РуКино HD",
           "tvg_id": "4721",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV Sky2000 HD",
-          "tvg_id": "11311",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV The X-Files",
-          "tvg_id": "4693",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV VHS HD",
-          "tvg_id": "4776",
           "group": "Кино"
         },
         {
@@ -195,11 +75,6 @@
         {
           "title": "StrahTV Громовы",
           "tvg_id": "8794",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV Интерны ТВ",
-          "tvg_id": "4694",
           "group": "Кино"
         },
         {
@@ -223,83 +98,13 @@
           "group": "Кино"
         },
         {
-          "title": "StrahTV Сваты",
-          "tvg_id": "4696",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV СССР",
-          "tvg_id": "4695",
-          "group": "Кино"
-        },
-        {
           "title": "StrahTV Страх 2.0 HD",
           "tvg_id": "8801",
           "group": "Кино"
         },
         {
-          "title": "StrahTV Страх HD",
-          "tvg_id": "4779",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV Универ ТВ",
-          "tvg_id": "4697",
-          "group": "Кино"
-        },
-        {
           "title": "StrahTV Фантастика 2.0 HD",
           "tvg_id": "8802",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV Фантастика HD",
-          "tvg_id": "4780",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP 80 S HD",
-          "tvg_id": "5114",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP BUDO HD",
-          "tvg_id": "5115",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP Cinema HD",
-          "tvg_id": "5116",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP MIX HD",
-          "tvg_id": "5118",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP USSR HD",
-          "tvg_id": "5117",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP Великолепный Век HD",
-          "tvg_id": "5113",
-          "group": "Кино"
-        },
-        {
-          "title": "VeleS Страшное",
-          "tvg_id": "8764",
-          "group": "Кино"
-        },
-        {
-          "title": "Venera.TV Советская классика 4K",
-          "tvg_id": "11600",
-          "group": "Кино"
-        },
-        {
-          "title": "VF VHS MIX",
-          "tvg_id": "4600",
           "group": "Кино"
         },
         {
@@ -373,159 +178,9 @@
           "group": "Развлекательные"
         },
         {
-          "title": "MyZen 4K",
-          "tvg_id": "2802",
-          "group": "Развлекательные"
-        },
-        {
-          "title": "StrahTV Назад в 90-e",
-          "tvg_id": "4733",
-          "group": "Развлекательные"
-        },
-        {
-          "title": "Venera.TV Экстрасенсы",
-          "tvg_id": "11589",
-          "group": "Развлекательные"
-        },
-        {
-          "title": "VF Домашний Повар",
-          "tvg_id": "5993",
-          "group": "Развлекательные"
-        },
-        {
-          "title": "History 2 FHD",
-          "tvg_id": "2356",
-          "group": "Познавательные"
-        },
-        {
-          "title": "History 2 HD orig",
-          "tvg_id": "2356",
-          "group": "Познавательные"
-        },
-        {
-          "title": "History 2 HD",
-          "tvg_id": "2356",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Liberty Авто Гир FHD",
-          "tvg_id": "5599",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Nano",
-          "tvg_id": "2428",
-          "group": "Познавательные"
-        },
-        {
-          "title": "National Geographic Wild HD orig",
-          "tvg_id": "223",
-          "group": "Познавательные"
-        },
-        {
-          "title": "National Geographic Wild HD",
-          "tvg_id": "223",
-          "group": "Познавательные"
-        },
-        {
-          "title": "National Geographic Wild orig",
-          "tvg_id": "223",
-          "group": "Познавательные"
-        },
-        {
-          "title": "National Geographic Wild",
-          "tvg_id": "223",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RTG HD orig",
-          "tvg_id": "648",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RTG HD",
-          "tvg_id": "648",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RTG TV orig",
-          "tvg_id": "2280",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RTG TV",
-          "tvg_id": "2280",
-          "group": "Познавательные"
-        },
-        {
-          "title": "StrahTV Космо HD",
-          "tvg_id": "4778",
-          "group": "Познавательные"
-        },
-        {
-          "title": "StrahTV Юнит HD",
-          "tvg_id": "4781",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Venera.TV Космос",
-          "tvg_id": "11553",
-          "group": "Познавательные"
-        },
-        {
-          "title": "VF Авто",
-          "tvg_id": "5991",
-          "group": "Познавательные"
-        },
-        {
-          "title": "VF Охота",
-          "tvg_id": "5992",
-          "group": "Познавательные"
-        },
-        {
-          "title": "VF Путешествия",
-          "tvg_id": "5994",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Кухня HD",
-          "tvg_id": "614",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Кухня orig",
-          "tvg_id": "614",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Кухня",
-          "tvg_id": "614",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Психология orig",
-          "tvg_id": "2450",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Психология",
-          "tvg_id": "2450",
-          "group": "Познавательные"
-        },
-        {
           "title": "Страна ТВ HD",
           "tvg_id": "5369",
           "group": "Познавательные"
-        },
-        {
-          "title": "BOX Be On Edge Live 1 HD",
-          "tvg_id": "6850",
-          "group": "Спорт"
-        },
-        {
-          "title": "BOX Be On Edge Live 2 HD",
-          "tvg_id": "6851",
-          "group": "Спорт"
         },
         {
           "title": "Fint Ga 1",
@@ -968,16 +623,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "CineMan ExExEx",
-          "tvg_id": "7251",
-          "group": "Взрослые"
-        },
-        {
-          "title": "CineMan ExExEx TWO",
-          "tvg_id": "7252",
-          "group": "Взрослые"
-        },
-        {
           "title": "Club Sweethearts HD",
           "tvg_id": "3155",
           "group": "Взрослые"
@@ -1298,11 +943,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "Private.com HD",
-          "tvg_id": "3214",
-          "group": "Взрослые"
-        },
-        {
           "title": "Public Agent",
           "tvg_id": "3215",
           "group": "Взрослые"
@@ -1478,16 +1118,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "SuperOne HD",
-          "tvg_id": "3266",
-          "group": "Взрослые"
-        },
-        {
-          "title": "SuperOne",
-          "tvg_id": "3266",
-          "group": "Взрослые"
-        },
-        {
           "title": "Trans Angels",
           "tvg_id": "3228",
           "group": "Взрослые"
@@ -1525,16 +1155,6 @@
         {
           "title": "Veraporn Group Sex 2",
           "tvg_id": "4949",
-          "group": "Взрослые"
-        },
-        {
-          "title": "Vivid TV Europe",
-          "tvg_id": "3233",
-          "group": "Взрослые"
-        },
-        {
-          "title": "Vixen HD",
-          "tvg_id": "3234",
           "group": "Взрослые"
         },
         {
@@ -1578,56 +1198,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "CineMan Cartoons 90",
-          "tvg_id": "4728",
-          "group": "Детские"
-        },
-        {
-          "title": "CineMan Cartoons Big",
-          "tvg_id": "4730",
-          "group": "Детские"
-        },
-        {
-          "title": "CineMan Cartoons Short",
-          "tvg_id": "4729",
-          "group": "Детские"
-        },
-        {
-          "title": "Citrus Cartoon",
-          "tvg_id": "6006",
-          "group": "Детские"
-        },
-        {
-          "title": "Liberty Дисней FHD",
-          "tvg_id": "5549",
-          "group": "Детские"
-        },
-        {
-          "title": "MM Family Guy HD",
-          "tvg_id": "6843",
-          "group": "Детские"
-        },
-        {
-          "title": "MYTV Kids",
-          "tvg_id": "108",
-          "group": "Детские"
-        },
-        {
-          "title": "StrahTV Весёлая Карусель HD",
-          "tvg_id": "4774",
-          "group": "Детские"
-        },
-        {
-          "title": "StrahTV Ералаш HD",
-          "tvg_id": "4775",
-          "group": "Детские"
-        },
-        {
-          "title": "StrahTV Кроха ТВ",
-          "tvg_id": "4731",
-          "group": "Детские"
-        },
-        {
           "title": "StrahTV Репка HD",
           "tvg_id": "8800",
           "group": "Детские"
@@ -1638,58 +1208,8 @@
           "group": "Детские"
         },
         {
-          "title": "Tiji Tv orig",
-          "tvg_id": "555",
-          "group": "Детские"
-        },
-        {
-          "title": "Tiji TV",
-          "tvg_id": "555",
-          "group": "Детские"
-        },
-        {
-          "title": "Venera.TV Детский мир 4K",
-          "tvg_id": "11599",
-          "group": "Детские"
-        },
-        {
-          "title": "Venera.TV Том и Джерри 4K",
-          "tvg_id": "11601",
-          "group": "Детские"
-        },
-        {
-          "title": "VF Мультуб",
-          "tvg_id": "5995",
-          "group": "Детские"
-        },
-        {
-          "title": "Весёлые Малыши HD",
-          "tvg_id": "11360",
-          "group": "Детские"
-        },
-        {
-          "title": "Смайл ТВ HD",
-          "tvg_id": "2442",
-          "group": "Детские"
-        },
-        {
-          "title": "Смайл ТВ orig",
-          "tvg_id": "2442",
-          "group": "Детские"
-        },
-        {
-          "title": "BOX Lo-Fi HD",
-          "tvg_id": "9234",
-          "group": "Музыка"
-        },
-        {
           "title": "CHD-TV Rock HD",
           "tvg_id": "11512",
-          "group": "Музыка"
-        },
-        {
-          "title": "Citrus Live HD",
-          "tvg_id": "7153",
           "group": "Музыка"
         },
         {
@@ -1753,38 +1273,8 @@
           "group": "Музыка"
         },
         {
-          "title": "MCM Top Russia orig",
-          "tvg_id": "2276",
-          "group": "Музыка"
-        },
-        {
-          "title": "MCM Top Russia",
-          "tvg_id": "2276",
-          "group": "Музыка"
-        },
-        {
-          "title": "MM Rock HD",
-          "tvg_id": "5128",
-          "group": "Музыка"
-        },
-        {
-          "title": "MM World Hits HD",
-          "tvg_id": "5136",
-          "group": "Музыка"
-        },
-        {
           "title": "MTV Classic",
           "tvg_id": "6426",
-          "group": "Музыка"
-        },
-        {
-          "title": "NRJ Hits HD",
-          "tvg_id": "6630",
-          "group": "Музыка"
-        },
-        {
-          "title": "SONGTV Россия HD",
-          "tvg_id": "3358",
           "group": "Музыка"
         },
         {
@@ -1823,83 +1313,8 @@
           "group": "Музыка"
         },
         {
-          "title": "VeleS Dj Set",
-          "tvg_id": "8807",
-          "group": "Музыка"
-        },
-        {
           "title": "VeleS Магнитофон",
           "tvg_id": "8808",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Britney Spears",
-          "tvg_id": "7553",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Metal",
-          "tvg_id": "6168",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Michael Jackson",
-          "tvg_id": "9230",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Modern Talking",
-          "tvg_id": "7552",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Music",
-          "tvg_id": "5986",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Rap",
-          "tvg_id": "6169",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Rock",
-          "tvg_id": "5987",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Караоке",
-          "tvg_id": "5988",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Король и Шут",
-          "tvg_id": "9228",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Легенды Ретро ФМ",
-          "tvg_id": "7573",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Музсоюз",
-          "tvg_id": "5990",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Русский Рок",
-          "tvg_id": "6171",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Хит-парад",
-          "tvg_id": "6170",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Шансон",
-          "tvg_id": "5989",
           "group": "Музыка"
         },
         {
@@ -1910,26 +1325,6 @@
         {
           "title": "Z!Rock HD",
           "tvg_id": "5291",
-          "group": "Музыка"
-        },
-        {
-          "title": "МУЗ-ТВ +6",
-          "tvg_id": "1102",
-          "group": "Музыка"
-        },
-        {
-          "title": "РУ.ТВ HD",
-          "tvg_id": "2277",
-          "group": "Музыка"
-        },
-        {
-          "title": "РУ.ТВ orig",
-          "tvg_id": "2277",
-          "group": "Музыка"
-        },
-        {
-          "title": "РУ.ТВ",
-          "tvg_id": "2277",
           "group": "Музыка"
         },
         {
@@ -2008,11 +1403,6 @@
           "group": "Региональные"
         },
         {
-          "title": "НВК Саха HD (Якутия)",
-          "tvg_id": "7699",
-          "group": "Региональные"
-        },
-        {
           "title": "ННТВ HD (Нижний Новгород)",
           "tvg_id": "5706",
           "group": "Региональные"
@@ -2023,11 +1413,6 @@
           "group": "Региональные"
         },
         {
-          "title": "НТК Калмыкия",
-          "tvg_id": "2459",
-          "group": "Региональные"
-        },
-        {
           "title": "Обком ТВ (Омск)",
           "tvg_id": "6743",
           "group": "Региональные"
@@ -2035,11 +1420,6 @@
         {
           "title": "ОТВ (Владивосток)",
           "tvg_id": "5867",
-          "group": "Региональные"
-        },
-        {
-          "title": "Первый Канал +7 (Владивосток)",
-          "tvg_id": "3026",
           "group": "Региональные"
         },
         {
@@ -2058,56 +1438,6 @@
           "group": "Региональные"
         },
         {
-          "title": "Россия 1 +5 (Иркутск)",
-          "tvg_id": "19",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +2 (Уфа)",
-          "tvg_id": "2975",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +3 (Омск)",
-          "tvg_id": "88036",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +4 (Алтай)",
-          "tvg_id": "88036",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +4 (Томск)",
-          "tvg_id": "88036",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +5 (Иркутск)",
-          "tvg_id": "88037",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +7 (Владивосток)",
-          "tvg_id": "88038",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия К +2 (Пермь)",
-          "tvg_id": "4642",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия К +3 (Омск)",
-          "tvg_id": "1100",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия К +7 (Владивосток)",
-          "tvg_id": "1101",
-          "group": "Региональные"
-        },
-        {
           "title": "Самара ГИС FHD",
           "tvg_id": "6760",
           "group": "Региональные"
@@ -2115,11 +1445,6 @@
         {
           "title": "Север HD (Нарьян-Мар)",
           "tvg_id": "7690",
-          "group": "Региональные"
-        },
-        {
-          "title": "Сибирь 24 HD",
-          "tvg_id": "9079",
           "group": "Региональные"
         },
         {
@@ -2143,33 +1468,13 @@
           "group": "Региональные"
         },
         {
-          "title": "ТВ Центр +3 (Омск)",
-          "tvg_id": "70001",
-          "group": "Региональные"
-        },
-        {
           "title": "ТВ7 (Абакан)",
           "tvg_id": "5775",
           "group": "Региональные"
         },
         {
-          "title": "Теледом ТВ HD (Санкт-Петербург)",
-          "tvg_id": "2139",
-          "group": "Региональные"
-        },
-        {
           "title": "ТЕО ТВ HD (Москва)",
           "tvg_id": "6783",
-          "group": "Региональные"
-        },
-        {
-          "title": "Тивиком HD (Улан-Удэ)",
-          "tvg_id": "6782",
-          "group": "Региональные"
-        },
-        {
-          "title": "ТНВ Планета (Татарстан)",
-          "tvg_id": "933",
           "group": "Региональные"
         },
         {
@@ -2195,11 +1500,6 @@
         {
           "title": "Эхо 24 (Новоуральск)",
           "tvg_id": "6776",
-          "group": "Региональные"
-        },
-        {
-          "title": "Эхо ТВ",
-          "tvg_id": "2479",
           "group": "Региональные"
         },
         {
@@ -2388,11 +1688,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "ESPN 2 HD US",
-          "tvg_id": "6581",
-          "group": "Другие Страны"
-        },
-        {
           "title": "ESPN Deportes HD US",
           "tvg_id": "8392",
           "group": "Другие Страны"
@@ -2513,11 +1808,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "KroneHit TV HD AT",
-          "tvg_id": "4653",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Lifetime HD US",
           "tvg_id": "8451",
           "group": "Другие Страны"
@@ -2578,16 +1868,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Outdoor Channel HD US",
-          "tvg_id": "322",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Outdoor Channel US",
-          "tvg_id": "322",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Ovation TV HD US",
           "tvg_id": "8499",
           "group": "Другие Страны"
@@ -2615,11 +1895,6 @@
         {
           "title": "RetroPlex HD US",
           "tvg_id": "8521",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Sky Sports Tennis HD 50 UK",
-          "tvg_id": "9400",
           "group": "Другие Страны"
         },
         {
@@ -2816,118 +2091,18 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-28 12:08:35 МСК",
+      "updated_at": "2026-12-28 13:25:30 МСК",
       "window": "2026-12-27 — 2026-12-29 (3 дн.)",
       "total_ref": 2453,
-      "covered": 1893,
-      "by_epgone": 0,
-      "by_iptvx": 1893,
-      "missing_count": 560,
-      "size_gz_mb": 5.42,
+      "covered": 2039,
+      "by_epgone": 1589,
+      "by_iptvx": 450,
+      "missing_count": 414,
+      "size_gz_mb": 7.54,
       "missing_channels": [
-        {
-          "title": "National Geographic Wild FHD",
-          "tvg_id": "223",
-          "group": "Мой Выбор"
-        },
-        {
-          "title": "ТВ Центр +8",
-          "tvg_id": "3039",
-          "group": "Общие"
-        },
-        {
-          "title": "НТВ +8",
-          "tvg_id": "3029",
-          "group": "Общие"
-        },
-        {
-          "title": "Deutsche Welle Russian",
-          "tvg_id": "11750",
-          "group": "Общие"
-        },
-        {
-          "title": "Россия 24 +2",
-          "tvg_id": "2975",
-          "group": "Общие"
-        },
-        {
-          "title": "Россия 24 +4",
-          "tvg_id": "88036",
-          "group": "Общие"
-        },
-        {
-          "title": "BCU Reality OLD",
-          "tvg_id": "6067",
-          "group": "Кино"
-        },
-        {
-          "title": "BCU Survival OLD",
-          "tvg_id": "6164",
-          "group": "Кино"
-        },
-        {
-          "title": "CineMan Мелодрама",
-          "tvg_id": "4686",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus Comedy",
-          "tvg_id": "6136",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus History",
-          "tvg_id": "6392",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus Holiday",
-          "tvg_id": "7994",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus Inquest",
-          "tvg_id": "6137",
-          "group": "Кино"
-        },
-        {
-          "title": "Citrus Marvel",
-          "tvg_id": "6007",
-          "group": "Кино"
-        },
-        {
-          "title": "Eye Oscar HD",
-          "tvg_id": "6208",
-          "group": "Кино"
-        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
-          "group": "Кино"
-        },
-        {
-          "title": "Liberty Фантастика FHD",
-          "tvg_id": "6856",
-          "group": "Кино"
-        },
-        {
-          "title": "MYTV",
-          "tvg_id": "104",
-          "group": "Кино"
-        },
-        {
-          "title": "MYTV 2",
-          "tvg_id": "105",
-          "group": "Кино"
-        },
-        {
-          "title": "MYTV 3",
-          "tvg_id": "106",
-          "group": "Кино"
-        },
-        {
-          "title": "MYTV HIT",
-          "tvg_id": "107",
           "group": "Кино"
         },
         {
@@ -2976,28 +2151,8 @@
           "group": "Кино"
         },
         {
-          "title": "PG Victory HD",
-          "tvg_id": "4722",
-          "group": "Кино"
-        },
-        {
           "title": "PG РуКино HD",
           "tvg_id": "4721",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV Sky2000 HD",
-          "tvg_id": "11311",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV The X-Files",
-          "tvg_id": "4693",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV VHS HD",
-          "tvg_id": "4776",
           "group": "Кино"
         },
         {
@@ -3008,11 +2163,6 @@
         {
           "title": "StrahTV Громовы",
           "tvg_id": "8794",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV Интерны ТВ",
-          "tvg_id": "4694",
           "group": "Кино"
         },
         {
@@ -3036,83 +2186,13 @@
           "group": "Кино"
         },
         {
-          "title": "StrahTV Сваты",
-          "tvg_id": "4696",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV СССР",
-          "tvg_id": "4695",
-          "group": "Кино"
-        },
-        {
           "title": "StrahTV Страх 2.0 HD",
           "tvg_id": "8801",
           "group": "Кино"
         },
         {
-          "title": "StrahTV Страх HD",
-          "tvg_id": "4779",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV Универ ТВ",
-          "tvg_id": "4697",
-          "group": "Кино"
-        },
-        {
           "title": "StrahTV Фантастика 2.0 HD",
           "tvg_id": "8802",
-          "group": "Кино"
-        },
-        {
-          "title": "StrahTV Фантастика HD",
-          "tvg_id": "4780",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP 80 S HD",
-          "tvg_id": "5114",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP BUDO HD",
-          "tvg_id": "5115",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP Cinema HD",
-          "tvg_id": "5116",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP MIX HD",
-          "tvg_id": "5118",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP USSR HD",
-          "tvg_id": "5117",
-          "group": "Кино"
-        },
-        {
-          "title": "TOP Великолепный Век HD",
-          "tvg_id": "5113",
-          "group": "Кино"
-        },
-        {
-          "title": "VeleS Страшное",
-          "tvg_id": "8764",
-          "group": "Кино"
-        },
-        {
-          "title": "Venera.TV Советская классика 4K",
-          "tvg_id": "11600",
-          "group": "Кино"
-        },
-        {
-          "title": "VF VHS MIX",
-          "tvg_id": "4600",
           "group": "Кино"
         },
         {
@@ -3138,11 +2218,6 @@
         {
           "title": "Z!Biography HD",
           "tvg_id": "8821",
-          "group": "Кино"
-        },
-        {
-          "title": "Z!Comedy HD",
-          "tvg_id": "1114",
           "group": "Кино"
         },
         {
@@ -3186,159 +2261,9 @@
           "group": "Развлекательные"
         },
         {
-          "title": "MyZen 4K",
-          "tvg_id": "2802",
-          "group": "Развлекательные"
-        },
-        {
-          "title": "StrahTV Назад в 90-e",
-          "tvg_id": "4733",
-          "group": "Развлекательные"
-        },
-        {
-          "title": "Venera.TV Экстрасенсы",
-          "tvg_id": "11589",
-          "group": "Развлекательные"
-        },
-        {
-          "title": "VF Домашний Повар",
-          "tvg_id": "5993",
-          "group": "Развлекательные"
-        },
-        {
-          "title": "History 2 FHD",
-          "tvg_id": "2356",
-          "group": "Познавательные"
-        },
-        {
-          "title": "History 2 HD orig",
-          "tvg_id": "2356",
-          "group": "Познавательные"
-        },
-        {
-          "title": "History 2 HD",
-          "tvg_id": "2356",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Liberty Авто Гир FHD",
-          "tvg_id": "5599",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Nano",
-          "tvg_id": "2428",
-          "group": "Познавательные"
-        },
-        {
-          "title": "National Geographic Wild HD orig",
-          "tvg_id": "223",
-          "group": "Познавательные"
-        },
-        {
-          "title": "National Geographic Wild HD",
-          "tvg_id": "223",
-          "group": "Познавательные"
-        },
-        {
-          "title": "National Geographic Wild orig",
-          "tvg_id": "223",
-          "group": "Познавательные"
-        },
-        {
-          "title": "National Geographic Wild",
-          "tvg_id": "223",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RTG HD orig",
-          "tvg_id": "648",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RTG HD",
-          "tvg_id": "648",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RTG TV orig",
-          "tvg_id": "2280",
-          "group": "Познавательные"
-        },
-        {
-          "title": "RTG TV",
-          "tvg_id": "2280",
-          "group": "Познавательные"
-        },
-        {
-          "title": "StrahTV Космо HD",
-          "tvg_id": "4778",
-          "group": "Познавательные"
-        },
-        {
-          "title": "StrahTV Юнит HD",
-          "tvg_id": "4781",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Venera.TV Космос",
-          "tvg_id": "11553",
-          "group": "Познавательные"
-        },
-        {
-          "title": "VF Авто",
-          "tvg_id": "5991",
-          "group": "Познавательные"
-        },
-        {
-          "title": "VF Охота",
-          "tvg_id": "5992",
-          "group": "Познавательные"
-        },
-        {
-          "title": "VF Путешествия",
-          "tvg_id": "5994",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Кухня HD",
-          "tvg_id": "614",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Кухня orig",
-          "tvg_id": "614",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Кухня",
-          "tvg_id": "614",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Психология orig",
-          "tvg_id": "2450",
-          "group": "Познавательные"
-        },
-        {
-          "title": "Психология",
-          "tvg_id": "2450",
-          "group": "Познавательные"
-        },
-        {
           "title": "Страна ТВ HD",
           "tvg_id": "5369",
           "group": "Познавательные"
-        },
-        {
-          "title": "BOX Be On Edge Live 1 HD",
-          "tvg_id": "6850",
-          "group": "Спорт"
-        },
-        {
-          "title": "BOX Be On Edge Live 2 HD",
-          "tvg_id": "6851",
-          "group": "Спорт"
         },
         {
           "title": "Fint Ga 1",
@@ -3781,16 +2706,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "CineMan ExExEx",
-          "tvg_id": "7251",
-          "group": "Взрослые"
-        },
-        {
-          "title": "CineMan ExExEx TWO",
-          "tvg_id": "7252",
-          "group": "Взрослые"
-        },
-        {
           "title": "Club Sweethearts HD",
           "tvg_id": "3155",
           "group": "Взрослые"
@@ -4111,11 +3026,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "Private.com HD",
-          "tvg_id": "3214",
-          "group": "Взрослые"
-        },
-        {
           "title": "Public Agent",
           "tvg_id": "3215",
           "group": "Взрослые"
@@ -4291,16 +3201,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "SuperOne HD",
-          "tvg_id": "3266",
-          "group": "Взрослые"
-        },
-        {
-          "title": "SuperOne",
-          "tvg_id": "3266",
-          "group": "Взрослые"
-        },
-        {
           "title": "Trans Angels",
           "tvg_id": "3228",
           "group": "Взрослые"
@@ -4338,16 +3238,6 @@
         {
           "title": "Veraporn Group Sex 2",
           "tvg_id": "4949",
-          "group": "Взрослые"
-        },
-        {
-          "title": "Vivid TV Europe",
-          "tvg_id": "3233",
-          "group": "Взрослые"
-        },
-        {
-          "title": "Vixen HD",
-          "tvg_id": "3234",
           "group": "Взрослые"
         },
         {
@@ -4391,56 +3281,6 @@
           "group": "Взрослые"
         },
         {
-          "title": "CineMan Cartoons 90",
-          "tvg_id": "4728",
-          "group": "Детские"
-        },
-        {
-          "title": "CineMan Cartoons Big",
-          "tvg_id": "4730",
-          "group": "Детские"
-        },
-        {
-          "title": "CineMan Cartoons Short",
-          "tvg_id": "4729",
-          "group": "Детские"
-        },
-        {
-          "title": "Citrus Cartoon",
-          "tvg_id": "6006",
-          "group": "Детские"
-        },
-        {
-          "title": "Liberty Дисней FHD",
-          "tvg_id": "5549",
-          "group": "Детские"
-        },
-        {
-          "title": "MM Family Guy HD",
-          "tvg_id": "6843",
-          "group": "Детские"
-        },
-        {
-          "title": "MYTV Kids",
-          "tvg_id": "108",
-          "group": "Детские"
-        },
-        {
-          "title": "StrahTV Весёлая Карусель HD",
-          "tvg_id": "4774",
-          "group": "Детские"
-        },
-        {
-          "title": "StrahTV Ералаш HD",
-          "tvg_id": "4775",
-          "group": "Детские"
-        },
-        {
-          "title": "StrahTV Кроха ТВ",
-          "tvg_id": "4731",
-          "group": "Детские"
-        },
-        {
           "title": "StrahTV Репка HD",
           "tvg_id": "8800",
           "group": "Детские"
@@ -4451,58 +3291,8 @@
           "group": "Детские"
         },
         {
-          "title": "Tiji Tv orig",
-          "tvg_id": "555",
-          "group": "Детские"
-        },
-        {
-          "title": "Tiji TV",
-          "tvg_id": "555",
-          "group": "Детские"
-        },
-        {
-          "title": "Venera.TV Детский мир 4K",
-          "tvg_id": "11599",
-          "group": "Детские"
-        },
-        {
-          "title": "Venera.TV Том и Джерри 4K",
-          "tvg_id": "11601",
-          "group": "Детские"
-        },
-        {
-          "title": "VF Мультуб",
-          "tvg_id": "5995",
-          "group": "Детские"
-        },
-        {
-          "title": "Весёлые Малыши HD",
-          "tvg_id": "11360",
-          "group": "Детские"
-        },
-        {
-          "title": "Смайл ТВ HD",
-          "tvg_id": "2442",
-          "group": "Детские"
-        },
-        {
-          "title": "Смайл ТВ orig",
-          "tvg_id": "2442",
-          "group": "Детские"
-        },
-        {
-          "title": "BOX Lo-Fi HD",
-          "tvg_id": "9234",
-          "group": "Музыка"
-        },
-        {
           "title": "CHD-TV Rock HD",
           "tvg_id": "11512",
-          "group": "Музыка"
-        },
-        {
-          "title": "Citrus Live HD",
-          "tvg_id": "7153",
           "group": "Музыка"
         },
         {
@@ -4566,38 +3356,8 @@
           "group": "Музыка"
         },
         {
-          "title": "MCM Top Russia orig",
-          "tvg_id": "2276",
-          "group": "Музыка"
-        },
-        {
-          "title": "MCM Top Russia",
-          "tvg_id": "2276",
-          "group": "Музыка"
-        },
-        {
-          "title": "MM Rock HD",
-          "tvg_id": "5128",
-          "group": "Музыка"
-        },
-        {
-          "title": "MM World Hits HD",
-          "tvg_id": "5136",
-          "group": "Музыка"
-        },
-        {
           "title": "MTV Classic",
           "tvg_id": "6426",
-          "group": "Музыка"
-        },
-        {
-          "title": "NRJ Hits HD",
-          "tvg_id": "6630",
-          "group": "Музыка"
-        },
-        {
-          "title": "SONGTV Россия HD",
-          "tvg_id": "3358",
           "group": "Музыка"
         },
         {
@@ -4636,83 +3396,8 @@
           "group": "Музыка"
         },
         {
-          "title": "VeleS Dj Set",
-          "tvg_id": "8807",
-          "group": "Музыка"
-        },
-        {
           "title": "VeleS Магнитофон",
           "tvg_id": "8808",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Britney Spears",
-          "tvg_id": "7553",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Metal",
-          "tvg_id": "6168",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Michael Jackson",
-          "tvg_id": "9230",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Modern Talking",
-          "tvg_id": "7552",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Music",
-          "tvg_id": "5986",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Rap",
-          "tvg_id": "6169",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Rock",
-          "tvg_id": "5987",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Караоке",
-          "tvg_id": "5988",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Король и Шут",
-          "tvg_id": "9228",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Легенды Ретро ФМ",
-          "tvg_id": "7573",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Музсоюз",
-          "tvg_id": "5990",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Русский Рок",
-          "tvg_id": "6171",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Хит-парад",
-          "tvg_id": "6170",
-          "group": "Музыка"
-        },
-        {
-          "title": "VF Шансон",
-          "tvg_id": "5989",
           "group": "Музыка"
         },
         {
@@ -4723,26 +3408,6 @@
         {
           "title": "Z!Rock HD",
           "tvg_id": "5291",
-          "group": "Музыка"
-        },
-        {
-          "title": "МУЗ-ТВ +6",
-          "tvg_id": "1102",
-          "group": "Музыка"
-        },
-        {
-          "title": "РУ.ТВ HD",
-          "tvg_id": "2277",
-          "group": "Музыка"
-        },
-        {
-          "title": "РУ.ТВ orig",
-          "tvg_id": "2277",
-          "group": "Музыка"
-        },
-        {
-          "title": "РУ.ТВ",
-          "tvg_id": "2277",
           "group": "Музыка"
         },
         {
@@ -4821,11 +3486,6 @@
           "group": "Региональные"
         },
         {
-          "title": "НВК Саха HD (Якутия)",
-          "tvg_id": "7699",
-          "group": "Региональные"
-        },
-        {
           "title": "ННТВ HD (Нижний Новгород)",
           "tvg_id": "5706",
           "group": "Региональные"
@@ -4836,11 +3496,6 @@
           "group": "Региональные"
         },
         {
-          "title": "НТК Калмыкия",
-          "tvg_id": "2459",
-          "group": "Региональные"
-        },
-        {
           "title": "Обком ТВ (Омск)",
           "tvg_id": "6743",
           "group": "Региональные"
@@ -4848,11 +3503,6 @@
         {
           "title": "ОТВ (Владивосток)",
           "tvg_id": "5867",
-          "group": "Региональные"
-        },
-        {
-          "title": "Первый Канал +7 (Владивосток)",
-          "tvg_id": "3026",
           "group": "Региональные"
         },
         {
@@ -4871,56 +3521,6 @@
           "group": "Региональные"
         },
         {
-          "title": "Россия 1 +5 (Иркутск)",
-          "tvg_id": "19",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +2 (Уфа)",
-          "tvg_id": "2975",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +3 (Омск)",
-          "tvg_id": "88036",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +4 (Алтай)",
-          "tvg_id": "88036",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +4 (Томск)",
-          "tvg_id": "88036",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +5 (Иркутск)",
-          "tvg_id": "88037",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия 24 +7 (Владивосток)",
-          "tvg_id": "88038",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия К +2 (Пермь)",
-          "tvg_id": "4642",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия К +3 (Омск)",
-          "tvg_id": "1100",
-          "group": "Региональные"
-        },
-        {
-          "title": "Россия К +7 (Владивосток)",
-          "tvg_id": "1101",
-          "group": "Региональные"
-        },
-        {
           "title": "Самара ГИС FHD",
           "tvg_id": "6760",
           "group": "Региональные"
@@ -4928,11 +3528,6 @@
         {
           "title": "Север HD (Нарьян-Мар)",
           "tvg_id": "7690",
-          "group": "Региональные"
-        },
-        {
-          "title": "Сибирь 24 HD",
-          "tvg_id": "9079",
           "group": "Региональные"
         },
         {
@@ -4956,33 +3551,13 @@
           "group": "Региональные"
         },
         {
-          "title": "ТВ Центр +3 (Омск)",
-          "tvg_id": "70001",
-          "group": "Региональные"
-        },
-        {
           "title": "ТВ7 (Абакан)",
           "tvg_id": "5775",
           "group": "Региональные"
         },
         {
-          "title": "Теледом ТВ HD (Санкт-Петербург)",
-          "tvg_id": "2139",
-          "group": "Региональные"
-        },
-        {
           "title": "ТЕО ТВ HD (Москва)",
           "tvg_id": "6783",
-          "group": "Региональные"
-        },
-        {
-          "title": "Тивиком HD (Улан-Удэ)",
-          "tvg_id": "6782",
-          "group": "Региональные"
-        },
-        {
-          "title": "ТНВ Планета (Татарстан)",
-          "tvg_id": "933",
           "group": "Региональные"
         },
         {
@@ -5008,11 +3583,6 @@
         {
           "title": "Эхо 24 (Новоуральск)",
           "tvg_id": "6776",
-          "group": "Региональные"
-        },
-        {
-          "title": "Эхо ТВ",
-          "tvg_id": "2479",
           "group": "Региональные"
         },
         {
@@ -5201,11 +3771,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "ESPN 2 HD US",
-          "tvg_id": "6581",
-          "group": "Другие Страны"
-        },
-        {
           "title": "ESPN Deportes HD US",
           "tvg_id": "8392",
           "group": "Другие Страны"
@@ -5326,11 +3891,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "KroneHit TV HD AT",
-          "tvg_id": "4653",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Lifetime HD US",
           "tvg_id": "8451",
           "group": "Другие Страны"
@@ -5391,16 +3951,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Outdoor Channel HD US",
-          "tvg_id": "322",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Outdoor Channel US",
-          "tvg_id": "322",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Ovation TV HD US",
           "tvg_id": "8499",
           "group": "Другие Страны"
@@ -5428,11 +3978,6 @@
         {
           "title": "RetroPlex HD US",
           "tvg_id": "8521",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Sky Sports Tennis HD 50 UK",
-          "tvg_id": "9400",
           "group": "Другие Страны"
         },
         {
@@ -5692,6 +4237,7 @@
     "100% к 1 HD",
     "11 Экспресс",
     "11 канал (Днепр)",
+    "11 канал (Усолье)",
     "11 канал [UA]",
     "12 канал (Омск)",
     "12 канал (Череповец)",
@@ -5721,6 +4267,8 @@
     "2 x 2 HD (+2)",
     "2 x 2 HD (+4)",
     "2 x 2 HD (+7)",
+    "2 канал (Могилев)",
+    "2 канал (Могилёв)",
     "2+2",
     "2+2 HD",
     "2+2 HD [UA]",
@@ -6858,7 +5406,8 @@
     "C-Inquest",
     "C-Marvel",
     "C4",
-    "C4 (Черновцы)",
+    "C4 (Чернівці)",
+    "C4 (Чернівці) HD",
     "CBBC HD [UK]",
     "CBBC [UK]",
     "CBC",
@@ -8269,6 +6818,7 @@
     "KBC Фантастика",
     "KBC Шпионское",
     "KBC+100500",
+    "KBC+100500 (18+)",
     "KBC-Animals",
     "KBC-Comics",
     "KBC-Elite Comedys",
@@ -10216,11 +8766,12 @@
     "SKY HIGH HORROR HDR",
     "SKY HIGH JETIX",
     "SKY HIGH JETIX HD",
-    "SKY HIGH JETIX HDR",
     "SKY HIGH JOKE",
     "SKY HIGH JOKE FHD",
     "SKY HIGH JUNIOR",
     "SKY HIGH JUNIOR FHD",
+    "SKY HIGH Jetix 4K HDR",
+    "SKY HIGH Jetix HDR",
     "SKY HIGH KID 0+ 4K",
     "SKY HIGH KID 0+ 4K HDR",
     "SKY HIGH KID 12+ 4K",
@@ -12103,6 +10654,7 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
+    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
@@ -12117,6 +10669,7 @@
     "VeleS Наше Кино",
     "VeleS СССР",
     "VeleS Семейный",
+    "VeleS Страшное",
     "VeleS Триллер",
     "Velilla TV Action War Films",
     "Velilla TV Action War Films HD",
@@ -13046,6 +11599,8 @@
     "Да Винчи Україна",
     "Дача",
     "Дача HD",
+    "Девон-Инфо",
+    "Девон-Инфо HD",
     "Девятка ТВ",
     "Девятка ТВ HD",
     "День 24 (Новокуйбышевск)",
@@ -13072,6 +11627,8 @@
     "Дикая рыбалка HD",
     "Дикий",
     "Дикий HD",
+    "Дикий International",
+    "Дикий Международный",
     "Дисконт",
     "Днiпро TV",
     "ДнiпроTV",
@@ -14098,6 +12655,8 @@
     "ОТС HD",
     "Обком",
     "Обком HD",
+    "Область 45",
+    "Область 45 HD",
     "Океан ТВ",
     "Океан ТВ HD",
     "Окко Спорт",
@@ -14681,6 +13240,8 @@
     "Сетанта Спорт+ Украина",
     "Сетанта Украина",
     "Сетанта+ Украина",
+    "Сибирь 24",
+    "Сибирь 24 HD",
     "Сила",
     "Сила HD",
     "Симферополь 24",
@@ -14875,6 +13436,7 @@
     "ТВ Центр Int",
     "ТВ Центр International",
     "ТВ Центр Международный",
+    "ТВ-2 (Могилев)",
     "ТВ-21+",
     "ТВ-21+ HD",
     "ТВ-21M",
@@ -14897,6 +13459,7 @@
     "ТВ-7 HD (Абакан)",
     "ТВ-ИН",
     "ТВ-ИН (Магнитогорск)",
+    "ТВ2 (Могилёв)",
     "ТВ3",
     "ТВ3 (+2)",
     "ТВ3 (+3)",
@@ -14990,6 +13553,7 @@
     "ТНТ4 HD (+7)",
     "ТНТ4 Int",
     "ТНТ4 International",
+    "ТРК Аверс",
     "ТРК Буковина",
     "ТРК Киев",
     "ТРК Київ",
@@ -15005,6 +13569,8 @@
     "ТСТ",
     "ТСТ (Черемхово)",
     "ТТС",
+    "Таврия",
+    "Таврия ТВ",
     "Тагил ТВ 24",
     "Тагил-ТВ 24",
     "Тайна",
@@ -15182,6 +13748,9 @@
     "Фантик HD",
     "Фауна",
     "Фауна HD",
+    "Феникс",
+    "Феникс (Усолье)",
+    "Феникс (Усолье-Сибирское)",
     "Феникс плюс Кино",
     "Феникс+ Кино",
     "Феникс+ Кино HD",
