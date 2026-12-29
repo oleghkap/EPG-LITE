@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-29 11:38:08 МСК",
+  "updated_at": "2026-12-29 14:22:51 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-29 11:38:35 МСК",
+      "updated_at": "2026-12-29 14:23:08 МСК",
       "window": "2026-12-29 — 2026-12-30 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1290,
+      "covered": 1288,
       "by_epgone": 1042,
-      "by_iptvx": 248,
-      "missing_count": 236,
-      "size_gz_mb": 3.88,
+      "by_iptvx": 246,
+      "missing_count": 238,
+      "size_gz_mb": 3.87,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -613,6 +613,11 @@
           "group": "Взрослые"
         },
         {
+          "title": "Brazzers HD",
+          "tvg_id": "3151",
+          "group": "Взрослые"
+        },
+        {
           "title": "Cherry Pimps",
           "tvg_id": "3154",
           "group": "Взрослые"
@@ -710,6 +715,11 @@
         {
           "title": "Dirty Wives Club",
           "tvg_id": "7726",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dorcel Club",
+          "tvg_id": "3166",
           "group": "Взрослые"
         },
         {
@@ -1328,6 +1338,11 @@
           "group": "Региональные"
         },
         {
+          "title": "АТВ Ставрополь",
+          "tvg_id": "5767",
+          "group": "Региональные"
+        },
+        {
           "title": "Радио Хит HD (Орск)",
           "tvg_id": "6191",
           "group": "Региональные"
@@ -1355,6 +1370,11 @@
         {
           "title": "A&E US",
           "tvg_id": "2347",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ABC HD US",
+          "tvg_id": "2327",
           "group": "Другие Страны"
         },
         {
@@ -1483,11 +1503,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Deluxe Dance HD DE",
-          "tvg_id": "88047",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Destination America HD US",
           "tvg_id": "8380",
           "group": "Другие Страны"
@@ -1585,6 +1600,11 @@
         {
           "title": "FYI HD US",
           "tvg_id": "8414",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Hallmark Mystery HD US",
+          "tvg_id": "2374",
           "group": "Другие Страны"
         },
         {
@@ -1906,14 +1926,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-29 11:39:21 МСК",
+      "updated_at": "2026-12-29 14:23:37 МСК",
       "window": "2026-12-28 — 2026-12-30 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2075,
+      "covered": 2071,
       "by_epgone": 1632,
-      "by_iptvx": 443,
-      "missing_count": 378,
-      "size_gz_mb": 7.31,
+      "by_iptvx": 439,
+      "missing_count": 382,
+      "size_gz_mb": 7.3,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -2516,6 +2536,11 @@
           "group": "Взрослые"
         },
         {
+          "title": "Brazzers HD",
+          "tvg_id": "3151",
+          "group": "Взрослые"
+        },
+        {
           "title": "Cherry Pimps",
           "tvg_id": "3154",
           "group": "Взрослые"
@@ -2613,6 +2638,11 @@
         {
           "title": "Dirty Wives Club",
           "tvg_id": "7726",
+          "group": "Взрослые"
+        },
+        {
+          "title": "Dorcel Club",
+          "tvg_id": "3166",
           "group": "Взрослые"
         },
         {
@@ -3231,6 +3261,11 @@
           "group": "Региональные"
         },
         {
+          "title": "АТВ Ставрополь",
+          "tvg_id": "5767",
+          "group": "Региональные"
+        },
+        {
           "title": "Радио Хит HD (Орск)",
           "tvg_id": "6191",
           "group": "Региональные"
@@ -3258,6 +3293,11 @@
         {
           "title": "A&E US",
           "tvg_id": "2347",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "ABC HD US",
+          "tvg_id": "2327",
           "group": "Другие Страны"
         },
         {
@@ -3386,11 +3426,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Deluxe Dance HD DE",
-          "tvg_id": "88047",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Destination America HD US",
           "tvg_id": "8380",
           "group": "Другие Страны"
@@ -3488,6 +3523,11 @@
         {
           "title": "FYI HD US",
           "tvg_id": "8414",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Hallmark Mystery HD US",
+          "tvg_id": "2374",
           "group": "Другие Страны"
         },
         {
@@ -5512,8 +5552,14 @@
     "Delfi.TV",
     "Delfi.TV HD",
     "Delfi.TV [LT]",
+    "Deluxe Dance HD [DE]",
+    "Deluxe Dance [DE]",
+    "Deluxe Lounge HD [DE]",
+    "Deluxe Lounge [DE]",
     "Deluxe Music HD [DE]",
     "Deluxe Music [DE]",
+    "Deluxe Rap HD [DE]",
+    "Deluxe Rap [DE]",
     "Detective Jam",
     "Detective Jam HD",
     "DetectiveJam",
@@ -6824,6 +6870,9 @@
     "Liberty Мульт UKR",
     "Liberty Мульт UKR 4K",
     "Liberty Мульт UKR HD",
+    "Liberty Мультверсия",
+    "Liberty Мультверсия FHD",
+    "Liberty Мультверсия HD",
     "Liberty Мюзикл",
     "Liberty Мюзикл 4K",
     "Liberty Наука 4K",
@@ -6912,13 +6961,28 @@
     "M+ Deportes 8 [ES]",
     "M+ Deportes HD [ES]",
     "M+ Deportes [ES]",
-    "M+ Golf HD [ES]",
+    "M+ Golf",
+    "M+ Golf HD",
     "M+ Golf [ES]",
+    "M+ LALIGA 2",
+    "M+ LALIGA 2 HD",
+    "M+ LALIGA 2 [ES]",
+    "M+ LALIGA 3",
+    "M+ LALIGA 3 HD",
+    "M+ LALIGA 3 [ES]",
+    "M+ LALIGA 4",
+    "M+ LALIGA 4 HD",
+    "M+ LALIGA 4 [ES]",
     "M+ LALIGA HD [ES]",
     "M+ LALIGA [ES]",
-    "M+ Liga de Campeones HD [ES]",
+    "M+ Liga de Campeones HD",
     "M+ Liga de Campeones [ES]",
-    "M+ Vamos HD [ES]",
+    "M+ Vamos",
+    "M+ Vamos 2",
+    "M+ Vamos 2 HD",
+    "M+ Vamos 2 [ES]",
+    "M+ Vamos 3 [ES]",
+    "M+ Vamos HD",
     "M+ Vamos [ES]",
     "M-1 Global",
     "M-1 Global HD",
@@ -8560,6 +8624,8 @@
     "Sat.1 Gold HD",
     "Sat.1 Gold [DE]",
     "Sat.1 HD",
+    "Schlager Deluxe HD [DE]",
+    "Schlager Deluxe [DE]",
     "Sci Fi HD [PL]",
     "Sci Fi [PL]",
     "Scream",
@@ -9891,7 +9957,8 @@
     "Tele 5",
     "Tele 5 HD",
     "TeleToon+ HD",
-    "Teledeporte HD [ES]",
+    "Teledeporte",
+    "Teledeporte HD",
     "Teledeporte [ES]",
     "Teletravel HD",
     "Televize Seznam",
@@ -10299,6 +10366,7 @@
     "Vantage Rock",
     "Vantage Rock HD",
     "VeleS 60FPS",
+    "VeleS Dj Set",
     "VeleS Kids",
     "VeleS Movie Hits",
     "VeleS NewYear",
