@@ -99,7 +99,7 @@ COUNTRY_CODES = (
     "IN|JP|KR|BR|AR|MX|MD"
 )
 COUNTRY_PREFIX_RE = re.compile(rf"^(?:{COUNTRY_CODES})\s*[-–—:]\s*", re.IGNORECASE)
-COUNTRY_SUFFIX_RE = re.compile(rf"\s*[\[\(]?\s*(?:{COUNTRY_CODES})\s*[\]\)]?\s*$", re.IGNORECASE)
+COUNTRY_SUFFIX_RE = re.compile(rf"(?:[\s\-–—]+|[\[\(]\s*)(?:{COUNTRY_CODES})\s*[\]\)]?\s*$", re.IGNORECASE)
 
 # Приставки-бренды провайдеров, которые отрезаются при поиске в iptvx.one
 PROVIDER_PREFIXES = ("StrahTV", "Tviksel", "Red TV", "FRESH", "PG")
@@ -230,7 +230,7 @@ def edge_country_codes(value):
     found = set()
 
     prefix = re.match(rf"^({COUNTRY_CODES})\s*[-–—:]\s*", value, re.IGNORECASE)
-    suffix = re.search(rf"\s*[\[\(]?\s*({COUNTRY_CODES})\s*[\]\)]?$", value, re.IGNORECASE)
+    suffix = re.search(rf"(?:[\s\-–—]+|[\[\(]\s*)({COUNTRY_CODES})\s*[\]\)]?$", value, re.IGNORECASE)
 
     if prefix:
         found.add(prefix.group(1).upper())
