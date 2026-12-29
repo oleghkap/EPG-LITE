@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-29 06:01:30 МСК",
+  "updated_at": "2026-12-29 09:47:00 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-29 06:01:52 МСК",
+      "updated_at": "2026-12-29 09:47:27 МСК",
       "window": "2026-12-29 — 2026-12-30 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1285,
-      "by_epgone": 1041,
-      "by_iptvx": 244,
-      "missing_count": 241,
-      "size_gz_mb": 3.76,
+      "covered": 1289,
+      "by_epgone": 1042,
+      "by_iptvx": 247,
+      "missing_count": 237,
+      "size_gz_mb": 3.79,
       "missing_channels": [
         {
           "title": "Eye Oscar HD",
@@ -148,11 +148,6 @@
           "group": "Кино"
         },
         {
-          "title": "Z!Drama HD",
-          "tvg_id": "8786",
-          "group": "Кино"
-        },
-        {
           "title": "Z!Family HD",
           "tvg_id": "8787",
           "group": "Кино"
@@ -181,21 +176,6 @@
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
-        },
-        {
-          "title": "History 2 FHD",
-          "tvg_id": "2356",
-          "group": "Познавательные"
-        },
-        {
-          "title": "History 2 HD orig",
-          "tvg_id": "2356",
-          "group": "Познавательные"
-        },
-        {
-          "title": "History 2 HD",
-          "tvg_id": "2356",
-          "group": "Познавательные"
         },
         {
           "title": "Страна ТВ HD",
@@ -1373,11 +1353,6 @@
           "group": "Региональные"
         },
         {
-          "title": "Тивиком HD (Улан-Удэ)",
-          "tvg_id": "6782",
-          "group": "Региональные"
-        },
-        {
           "title": "ТРК555 HD (Алушта)",
           "tvg_id": "6787",
           "group": "Региональные"
@@ -1390,11 +1365,6 @@
         {
           "title": "100% News UA",
           "tvg_id": "103",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "11 Канал HD (Дніпро) UA",
-          "tvg_id": "8898",
           "group": "Другие Страны"
         },
         {
@@ -1588,16 +1558,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Food Network HD",
-          "tvg_id": "2741",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Food Network HD US",
-          "tvg_id": "2057",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Fox 5 WNYW HD US",
           "tvg_id": "2328",
           "group": "Другие Страны"
@@ -1685,11 +1645,6 @@
         {
           "title": "Lifetime HD US",
           "tvg_id": "8451",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Liverpool FC TV UK",
-          "tvg_id": "9268",
           "group": "Другие Страны"
         },
         {
@@ -1966,15 +1921,20 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-29 06:02:29 МСК",
+      "updated_at": "2026-12-29 09:48:14 МСК",
       "window": "2026-12-28 — 2026-12-30 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2067,
+      "covered": 2072,
       "by_epgone": 1632,
-      "by_iptvx": 435,
-      "missing_count": 386,
-      "size_gz_mb": 7.47,
+      "by_iptvx": 440,
+      "missing_count": 381,
+      "size_gz_mb": 7.55,
       "missing_channels": [
+        {
+          "title": "Eye Oscar HD",
+          "tvg_id": "6208",
+          "group": "Кино"
+        },
         {
           "title": "Liberty Турк Фильм 4K",
           "tvg_id": "6727",
@@ -2103,11 +2063,6 @@
         {
           "title": "Z!Detective HD",
           "tvg_id": "8785",
-          "group": "Кино"
-        },
-        {
-          "title": "Z!Drama HD",
-          "tvg_id": "8786",
           "group": "Кино"
         },
         {
@@ -3316,11 +3271,6 @@
           "group": "Региональные"
         },
         {
-          "title": "Тивиком HD (Улан-Удэ)",
-          "tvg_id": "6782",
-          "group": "Региональные"
-        },
-        {
           "title": "ТРК555 HD (Алушта)",
           "tvg_id": "6787",
           "group": "Региональные"
@@ -3333,11 +3283,6 @@
         {
           "title": "100% News UA",
           "tvg_id": "103",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "11 Канал HD (Дніпро) UA",
-          "tvg_id": "8898",
           "group": "Другие Страны"
         },
         {
@@ -3531,16 +3476,6 @@
           "group": "Другие Страны"
         },
         {
-          "title": "Food Network HD",
-          "tvg_id": "2741",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Food Network HD US",
-          "tvg_id": "2057",
-          "group": "Другие Страны"
-        },
-        {
           "title": "Fox 5 WNYW HD US",
           "tvg_id": "2328",
           "group": "Другие Страны"
@@ -3628,11 +3563,6 @@
         {
           "title": "Lifetime HD US",
           "tvg_id": "8451",
-          "group": "Другие Страны"
-        },
-        {
-          "title": "Liverpool FC TV UK",
-          "tvg_id": "9268",
           "group": "Другие Страны"
         },
         {
