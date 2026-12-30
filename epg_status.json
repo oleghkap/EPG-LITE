@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-29 23:03:42 МСК",
+  "updated_at": "2026-12-30 06:55:51 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-29 23:03:58 МСК",
-      "window": "2026-12-29 — 2026-12-30 (2 дн.)",
+      "updated_at": "2026-12-30 06:56:17 МСК",
+      "window": "2026-12-30 — 2026-12-31 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1291,
-      "by_epgone": 1042,
+      "covered": 1290,
+      "by_epgone": 1041,
       "by_iptvx": 249,
-      "missing_count": 235,
-      "size_gz_mb": 3.84,
+      "missing_count": 236,
+      "size_gz_mb": 3.75,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -130,6 +130,11 @@
         {
           "title": "Z!Biography HD",
           "tvg_id": "8821",
+          "group": "Кино"
+        },
+        {
+          "title": "Z!Channel HD",
+          "tvg_id": "1113",
           "group": "Кино"
         },
         {
@@ -1188,6 +1193,16 @@
           "group": "Взрослые"
         },
         {
+          "title": "Cartoon Network HD orig",
+          "tvg_id": "601",
+          "group": "Детские"
+        },
+        {
+          "title": "Cartoon Network HD",
+          "tvg_id": "601",
+          "group": "Детские"
+        },
+        {
           "title": "StrahTV Репка HD",
           "tvg_id": "8800",
           "group": "Детские"
@@ -1195,6 +1210,11 @@
         {
           "title": "StrahTV Том и Джерри",
           "tvg_id": "8828",
+          "group": "Детские"
+        },
+        {
+          "title": "Весёлые Малыши HD",
+          "tvg_id": "11360",
           "group": "Детские"
         },
         {
@@ -1320,6 +1340,11 @@
         {
           "title": "Sochi Live HD",
           "tvg_id": "6035",
+          "group": "Региональные"
+        },
+        {
+          "title": "НТК Калмыкия",
+          "tvg_id": "2459",
           "group": "Региональные"
         },
         {
@@ -1906,14 +1931,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-29 23:04:26 МСК",
-      "window": "2026-12-28 — 2026-12-30 (3 дн.)",
+      "updated_at": "2026-12-30 06:57:04 МСК",
+      "window": "2026-12-29 — 2026-12-31 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2075,
-      "by_epgone": 1632,
-      "by_iptvx": 443,
-      "missing_count": 378,
-      "size_gz_mb": 7.24,
+      "covered": 2071,
+      "by_epgone": 1485,
+      "by_iptvx": 586,
+      "missing_count": 382,
+      "size_gz_mb": 7.69,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -3091,6 +3116,16 @@
           "group": "Взрослые"
         },
         {
+          "title": "Cartoon Network HD orig",
+          "tvg_id": "601",
+          "group": "Детские"
+        },
+        {
+          "title": "Cartoon Network HD",
+          "tvg_id": "601",
+          "group": "Детские"
+        },
+        {
           "title": "StrahTV Репка HD",
           "tvg_id": "8800",
           "group": "Детские"
@@ -3098,6 +3133,11 @@
         {
           "title": "StrahTV Том и Джерри",
           "tvg_id": "8828",
+          "group": "Детские"
+        },
+        {
+          "title": "Весёлые Малыши HD",
+          "tvg_id": "11360",
           "group": "Детские"
         },
         {
@@ -3223,6 +3263,11 @@
         {
           "title": "Sochi Live HD",
           "tvg_id": "6035",
+          "group": "Региональные"
+        },
+        {
+          "title": "НТК Калмыкия",
+          "tvg_id": "2459",
           "group": "Региональные"
         },
         {
