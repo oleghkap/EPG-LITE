@@ -1,25 +1,70 @@
 {
-  "updated_at": "2026-12-31 06:55:46 МСК",
+  "updated_at": "2027-01-01 06:55:47 МСК",
   "profiles": {
     "epg_mix": {
       "file": "epg_mix.xml.gz",
-      "updated_at": "2026-12-31 06:56:11 МСК",
-      "window": "2026-12-31 — 2027-01-01 (2 дн.)",
+      "updated_at": "2027-01-01 06:56:04 МСК",
+      "window": "2027-01-01 — 2027-01-02 (2 дн.)",
       "total_ref": 1526,
-      "covered": 1289,
-      "by_epgone": 1040,
-      "by_iptvx": 249,
-      "missing_count": 237,
-      "size_gz_mb": 3.62,
+      "covered": 1277,
+      "by_epgone": 1036,
+      "by_iptvx": 241,
+      "missing_count": 249,
+      "size_gz_mb": 3.74,
       "missing_channels": [
         {
-          "title": "Liberty Турк Фильм 4K",
-          "tvg_id": "6727",
+          "title": "Eye Criminal HD",
+          "tvg_id": "6210",
           "group": "Кино"
         },
         {
-          "title": "Liberty Фантастика FHD",
-          "tvg_id": "6856",
+          "title": "Eye Cyber HD",
+          "tvg_id": "7942",
+          "group": "Кино"
+        },
+        {
+          "title": "Eye Drive HD",
+          "tvg_id": "7911",
+          "group": "Кино"
+        },
+        {
+          "title": "Eye Family HD",
+          "tvg_id": "7908",
+          "group": "Кино"
+        },
+        {
+          "title": "Eye Frozen HD",
+          "tvg_id": "6209",
+          "group": "Кино"
+        },
+        {
+          "title": "Eye History HD",
+          "tvg_id": "7909",
+          "group": "Кино"
+        },
+        {
+          "title": "Eye Media HD",
+          "tvg_id": "6207",
+          "group": "Кино"
+        },
+        {
+          "title": "Eye Modern HD",
+          "tvg_id": "6211",
+          "group": "Кино"
+        },
+        {
+          "title": "Eye Oscar HD",
+          "tvg_id": "6208",
+          "group": "Кино"
+        },
+        {
+          "title": "Eye Western HD",
+          "tvg_id": "7910",
+          "group": "Кино"
+        },
+        {
+          "title": "Liberty Турк Фильм 4K",
+          "tvg_id": "6727",
           "group": "Кино"
         },
         {
@@ -158,6 +203,11 @@
           "group": "Кино"
         },
         {
+          "title": "Z!Fantastic HD",
+          "tvg_id": "8788",
+          "group": "Кино"
+        },
+        {
           "title": "Z!Fun HD",
           "tvg_id": "8791",
           "group": "Кино"
@@ -181,6 +231,16 @@
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
+        },
+        {
+          "title": "BOX SR Sport 1 Live HDR",
+          "tvg_id": "9305",
+          "group": "Спорт"
+        },
+        {
+          "title": "BOX SR Sport 2 Live HDR",
+          "tvg_id": "9306",
+          "group": "Спорт"
         },
         {
           "title": "Fint Ga 1",
@@ -1400,6 +1460,11 @@
         {
           "title": "Arena Fight HD RS",
           "tvg_id": "9270",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Arena Sport 1×2 HD RS",
+          "tvg_id": "9283",
           "group": "Другие Страны"
         },
         {
@@ -1936,14 +2001,14 @@
     },
     "epg_res": {
       "file": "epg_res.xml.gz",
-      "updated_at": "2026-12-31 06:56:55 МСК",
-      "window": "2026-12-30 — 2027-01-01 (3 дн.)",
+      "updated_at": "2027-01-01 06:56:32 МСК",
+      "window": "2026-12-31 — 2027-01-02 (3 дн.)",
       "total_ref": 2453,
-      "covered": 2071,
-      "by_epgone": 1485,
-      "by_iptvx": 586,
-      "missing_count": 382,
-      "size_gz_mb": 7.68,
+      "covered": 2068,
+      "by_epgone": 1484,
+      "by_iptvx": 584,
+      "missing_count": 385,
+      "size_gz_mb": 7.78,
       "missing_channels": [
         {
           "title": "Liberty Турк Фильм 4K",
@@ -2071,6 +2136,11 @@
           "group": "Кино"
         },
         {
+          "title": "Z!Crime HD",
+          "tvg_id": "1115",
+          "group": "Кино"
+        },
+        {
           "title": "Z!Detective HD",
           "tvg_id": "8785",
           "group": "Кино"
@@ -2104,6 +2174,11 @@
           "title": "MM Relax HD",
           "tvg_id": "5573",
           "group": "Развлекательные"
+        },
+        {
+          "title": "BOX SR Sport 2 Live HDR",
+          "tvg_id": "9306",
+          "group": "Спорт"
         },
         {
           "title": "Fint Ga 1",
@@ -3323,6 +3398,11 @@
         {
           "title": "Arena Fight HD RS",
           "tvg_id": "9270",
+          "group": "Другие Страны"
+        },
+        {
+          "title": "Arena Sport 1×2 HD RS",
+          "tvg_id": "9283",
           "group": "Другие Страны"
         },
         {
@@ -4334,8 +4414,6 @@
     "Arena Sport 10 HD [RS]",
     "Arena Sport 10 [HR]",
     "Arena Sport 10 [RS]",
-    "Arena Sport 1x2 HD [RS]",
-    "Arena Sport 1x2 [RS]",
     "Arena Sport 2 HD [HR]",
     "Arena Sport 2 HD [RS]",
     "Arena Sport 2 HD [SI]",
@@ -4422,6 +4500,9 @@
     "Astro SuperSport 4 HD",
     "Atameken Business",
     "Atameken Business [KZ]",
+    "Atreseries",
+    "Atreseries HD",
+    "Atreseries [ES]",
     "Auto Moto Sport Channel HD [DE]",
     "Auto Moto Sport Channel [DE]",
     "AutoMoto HD [FR]",
@@ -4662,17 +4743,11 @@
     "BOX SR Sport 1 Live HDR",
     "BOX SR Sport 10 Live 4K",
     "BOX SR Sport 10 Live HDR",
-    "BOX SR Sport 2 Live 4K",
-    "BOX SR Sport 2 Live HDR",
     "BOX SR Sport 3 Live 4K",
     "BOX SR Sport 3 Live HDR",
     "BOX SR Sport 4K",
     "BOX SR Sport 5 Live 4K",
     "BOX SR Sport 5 Live HDR",
-    "BOX SR Sport 6 Live 4K",
-    "BOX SR Sport 6 Live HDR",
-    "BOX SR Sport 7 Live 4K",
-    "BOX SR Sport 7 Live HDR",
     "BOX SR Sport HDR",
     "BOX Serial",
     "BOX Serial 4K",
@@ -4688,10 +4763,6 @@
     "BOX Sport 11 Live 4K",
     "BOX Sport 12 Live",
     "BOX Sport 12 Live HD",
-    "BOX Sport 13 Live",
-    "BOX Sport 13 Live HD",
-    "BOX Sport 14 Live",
-    "BOX Sport 14 Live HD",
     "BOX Sport 2 Live",
     "BOX Sport 2 Live HD",
     "BOX Sport 3 Live",
@@ -4702,8 +4773,6 @@
     "BOX Sport 5 Live HD",
     "BOX Sport 6 Live",
     "BOX Sport 6 Live HD",
-    "BOX Sport 7 Live",
-    "BOX Sport 7 Live HD",
     "BOX Sport 8 Live",
     "BOX Sport 8 Live HD",
     "BOX SportCast",
@@ -4724,8 +4793,6 @@
     "BOX SportCast Live 7 HD",
     "BOX SportCast Live 8",
     "BOX SportCast Live 8 HD",
-    "BOX SportCast Live 9",
-    "BOX SportCast Live 9 HD",
     "BOX Spy",
     "BOX Spy HD",
     "BOX Stories",
@@ -4997,6 +5064,8 @@
     "Bear TV Экран Премиум RU UHD",
     "Bear TV Экран Хит RU",
     "Bear TV Экран Хит RU UHD",
+    "BeeTV Series",
+    "BeeTV Series [KZ]",
     "BeeTV Вещдок",
     "BeeTV Вещдок [KZ]",
     "BeeTV Орел и Решка",
@@ -5275,8 +5344,6 @@
     "Canal+ Sport 6 [CZ]",
     "Canal+ Sport 7 HD [CZ]",
     "Canal+ Sport 7 [CZ]",
-    "Canal+ Sport 8 HD [CZ]",
-    "Canal+ Sport 8 [CZ]",
     "Canal+ Sport HD [CZ]",
     "Canal+ Sport HD [FR]",
     "Canal+ Sport HD [PL]",
@@ -6205,6 +6272,8 @@
     "Fuel TV HD",
     "FunBox UHD",
     "Funny Kids",
+    "Futbol TV HD [UZ]",
+    "Futbol TV Telekanali [UZ]",
     "GINX Esports",
     "GINX Esports TV",
     "GL Brief",
@@ -6315,8 +6384,6 @@
     "Go3 Sport 1 [LV]",
     "Go3 Sport 2 [LV]",
     "Go3 Sport 3",
-    "Go3 Sport 4",
-    "Go3 Sport 4 HD",
     "Go3 Sport Open HD [LT]",
     "Go3 Sport Open [LT]",
     "Gold Line Brief",
@@ -7053,6 +7120,18 @@
     "Luxe.TV",
     "Luxury",
     "Luxury HD",
+    "M+ Acción",
+    "M+ Acción HD",
+    "M+ Acción [ES]",
+    "M+ Cine Español",
+    "M+ Cine Español HD",
+    "M+ Cine Español [ES]",
+    "M+ Clásicos",
+    "M+ Clásicos HD",
+    "M+ Clásicos [ES]",
+    "M+ Comedia",
+    "M+ Comedia HD",
+    "M+ Comedia [ES]",
     "M+ Deportes 2 HD [ES]",
     "M+ Deportes 2 [ES]",
     "M+ Deportes 3 HD [ES]",
@@ -7069,12 +7148,27 @@
     "M+ Deportes 8 [ES]",
     "M+ Deportes HD [ES]",
     "M+ Deportes [ES]",
+    "M+ Documentales",
+    "M+ Documentales HD",
+    "M+ Documentales [ES]",
+    "M+ Drama",
+    "M+ Drama HD",
+    "M+ Drama [ES]",
+    "M+ Estrenos",
+    "M+ Estrenos HD",
+    "M+ Estrenos [ES]",
     "M+ Golf",
     "M+ Golf 2",
     "M+ Golf 2 HD",
     "M+ Golf 2 [ES]",
     "M+ Golf HD",
     "M+ Golf [ES]",
+    "M+ Hits",
+    "M+ Hits HD",
+    "M+ Hits [ES]",
+    "M+ Indie",
+    "M+ Indie HD",
+    "M+ Indie [ES]",
     "M+ LALIGA 2",
     "M+ LALIGA 2 HD",
     "M+ LALIGA 2 [ES]",
@@ -7100,6 +7194,15 @@
     "M+ Liga de Campeones 5 [ES]",
     "M+ Liga de Campeones HD",
     "M+ Liga de Campeones [ES]",
+    "M+ Navidad",
+    "M+ Navidad HD",
+    "M+ Navidad [ES]",
+    "M+ Originales",
+    "M+ Originales HD",
+    "M+ Originales [ES]",
+    "M+ Thriller",
+    "M+ Thriller HD",
+    "M+ Thriller [ES]",
     "M+ Vamos",
     "M+ Vamos 2",
     "M+ Vamos 2 HD",
@@ -7391,6 +7494,11 @@
     "Movify Series",
     "Movify Series HD",
     "Movify Vēsture",
+    "Movistar Plus",
+    "Movistar Plus HD",
+    "Movistar Plus [ES]",
+    "Movistar+",
+    "Movistar+ HD",
     "Museum 4K",
     "Museum HD",
     "Museum TV",
@@ -9095,6 +9203,7 @@
     "Sport 6 [IL]",
     "Sport Extra HD [RO]",
     "Sport Extra [RO]",
+    "Sport HD [UZ]",
     "Sport Klub 1 HD [HR]",
     "Sport Klub 1 HD [RS]",
     "Sport Klub 1 HD [SI]",
@@ -9159,6 +9268,7 @@
     "Sport TV2 [SI]",
     "Sport TV3 HD [SI]",
     "Sport TV3 [SI]",
+    "Sport [UZ]",
     "Sport en France HD [FR]",
     "Sport en France [FR]",
     "Sport+ HD [KZ]",
@@ -9341,14 +9451,6 @@
     "Swiss Sport TV [CH]",
     "SÝN Sport 1",
     "SÝN Sport 1 HD",
-    "SÝN Sport 2",
-    "SÝN Sport 2 HD",
-    "SÝN Sport 3",
-    "SÝN Sport 3 HD",
-    "SÝN Sport 4",
-    "SÝN Sport 4 HD",
-    "SÝN Sport 5",
-    "SÝN Sport 5 HD",
     "Sälem, älem!",
     "Sälem, älem! [KZ]",
     "TALIM TV",
@@ -10376,6 +10478,7 @@
     "Universmotri",
     "Universmotri.Ru",
     "Unknown Planet",
+    "UzSport",
     "V Sport 1 HD [NO]",
     "V Sport 1 HD [SE]",
     "V Sport 1 [NO]",
@@ -13205,7 +13308,9 @@
     "Синий трактор HD",
     "Сити Эдем - КиноКлассика",
     "Сити Эдем - КиноМистика",
+    "Сити Эдем - КиноСемья",
     "Сити Эдем - КиноЭкшен",
+    "Сити Эдем - Теленовелла",
     "Сказки Зайки",
     "Сказки Зайки HD",
     "СкиФ (Витебск)",
